@@ -588,7 +588,7 @@ html{scroll-padding-top:80px}
 .cf .wc{position:absolute;left:0;top:0;transform-origin:center center;will-change:transform,opacity;transition:box-shadow .5s var(--ease2)}
 .cf .wc .im{height:auto;aspect-ratio:4/3}
 .cf .wc.on{box-shadow:0 24px 60px rgba(139,92,246,.12)}
-.cf .wc:not(.on) .arr{opacity:.35}
+.cf .wc:not(.on):not(.vis) .arr{opacity:.35}
 .cf img{-webkit-user-drag:none;pointer-events:none}
 .cfd{display:flex;gap:8px;justify-content:center;align-items:center}
 .cfd button{width:8px;height:8px;border-radius:99px;background:#d6d6d6;position:relative;overflow:hidden;transition:width .45s var(--ease2),background .3s}
@@ -823,6 +823,46 @@ html.mlock,html.mlock body{overflow:hidden}
 .si .im.lv .lvsc img,.lv .lvsc img{height:auto!important;object-fit:initial!important;transform:none!important;transition:none!important}
 .si:hover .im.lv img{transform:none!important}
 
+.cf .wc.vis{box-shadow:none}
+.cf .wc.vis:hover{box-shadow:0 24px 60px rgba(139,92,246,.16)}
+@media (max-width:699.98px){.cf .wc.on{box-shadow:0 24px 60px rgba(139,92,246,.12)}}
+@media (min-width:700px){.cf .wc.on:not(:hover){box-shadow:none}}
+
+.wc .im{position:relative}
+.wc .hp{position:absolute;inset:0;overflow:hidden;opacity:0;transition:opacity .4s var(--ease2);pointer-events:none;background:#fff;border-radius:inherit}
+.wc .hp.on{opacity:1}
+.wc .hp img{position:absolute;left:0;top:0;width:100%!important;height:auto!important;object-fit:initial!important;will-change:transform}
+.wc:hover .hp img{transform:none}
+.hpt{position:absolute;top:12px;left:12px;z-index:2;font:600 11px/1 var(--fu);letter-spacing:.04em;color:#fff;background:var(--vi);padding:6px 10px;border-radius:50px}
+/* availability tag */
+.avl{display:inline-flex;align-items:center;gap:8px;margin:0 0 18px;padding:7px 14px 7px 12px;border-radius:50px;background:#fff;box-shadow:0 2px 12px rgba(0,0,0,.05);font:500 13px/1 var(--fu);color:#000}
+.avl i{width:8px;height:8px;border-radius:50%;background:#22a45d;position:relative}
+.avl i::after{content:"";position:absolute;inset:0;border-radius:50%;background:#22a45d;animation:avp 1.8s ease-out infinite}
+@keyframes avp{0%{transform:scale(1);opacity:.6}100%{transform:scale(2.8);opacity:0}}
+/* tools: 10 slots */
+.tools{grid-template-columns:repeat(5,minmax(0,1fr))!important}
+@media (max-width:1199.98px){.tools{grid-template-columns:repeat(3,minmax(0,1fr))!important}}
+@media (max-width:809.98px){.tools{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
+/* telegram mock */
+.tgm{display:flex;flex-direction:column;gap:0;padding:0!important;overflow:hidden;background:linear-gradient(160deg,#eef3fb,#f6f0ff)!important;border-radius:12px;aspect-ratio:auto!important}
+.tgh{display:flex;align-items:center;gap:10px;padding:12px 14px;background:#fff;border-bottom:1px solid rgba(0,0,0,.05)}
+.tgh b{display:block;font:600 14px/1.2 var(--fu)}.tgh span{font:400 12px/1.2 var(--fu);color:#2ea6ff}
+.tga{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;color:#fff;font:600 14px var(--fu);background:linear-gradient(135deg,#8b5cf6,#2ea6ff)}
+.tgb{flex:1;display:flex;flex-direction:column;gap:8px;padding:16px 14px;min-height:280px;justify-content:flex-end}
+.tgb>*{opacity:0;transform:translateY(10px) scale(.98);animation:tgin 12s var(--ease) infinite;animation-delay:calc(var(--i) * 1.1s)}
+@keyframes tgin{0%{opacity:0;transform:translateY(10px) scale(.98)}5%,85%{opacity:1;transform:none}92%,100%{opacity:0;transform:translateY(-6px)}}
+.tgb p{margin:0;max-width:80%;padding:9px 12px;border-radius:14px;font:400 13px/1.4 var(--fu);box-shadow:0 1px 2px rgba(0,0,0,.06)}
+.tgb p.tq-b{background:#fff;color:#000}
+.tgb p.tq-u{background:#8b5cf6;color:#fff;align-self:flex-end;border-bottom-right-radius:4px}
+.tgb p.tq-b{align-self:flex-start;border-bottom-left-radius:4px}
+.tgk{display:flex;gap:6px;flex-wrap:wrap;max-width:85%}
+.tgk span{padding:7px 10px;border-radius:10px;background:rgba(255,255,255,.75);border:1px solid rgba(139,92,246,.25);font:500 12px/1 var(--fu);color:#6d3fe0}
+.tgi{display:flex;align-items:center;justify-content:space-between;margin:0 10px 10px;padding:10px 14px;border-radius:50px;background:#fff;font:400 13px var(--fu);color:var(--mut)}
+.tgi i{width:26px;height:26px;border-radius:50%;background:#8b5cf6;display:block}
+.svim.tgm .tgb{min-height:360px}
+@media (prefers-reduced-motion:reduce){.tgb>*{opacity:1;transform:none}}
+.avl{width:fit-content;width:-moz-fit-content}
+
 </style>
 </head>
 <body>
@@ -844,7 +884,7 @@ html.mlock,html.mlock body{overflow:hidden}
 const T={
 uk:{home:"Головна",tools:"Інструменти",process:"Процес",miniY:"роки в дизайні",miniP:"запущених проєктів",about:"Про мене",work:"Роботи",services:"Послуги",blog:"Блог",contact:"Контакти",contactMe:"Написати мені",menu:"Меню",close:"Закрити",
 heroT:"UI/UX дизайн і брендинг для digital-first епохи.",heroP:"Перетворюю складні ідеї на зрозумілі інтерфейси, що працюють на результат. Допомагаю брендам будувати змістовний зв’язок з аудиторією через продумані дизайн-системи.",
-start:"Обговорити проєкт",watch:"Дивитись портфоліо",branding:"Брендинг",design:"Дизайн",
+start:"Обговорити проєкт",watch:"Дивитись портфоліо",branding:"Брендинг",design:"Дизайн",nocode:"No-code розробка",avail:"Доступна для співпраці",tGithub:"Код і версії",tVercel:"Хостинг і деплой",tSupabase:"Бази даних і акаунти",tTelegram:"Боти й сповіщення",tgBot:"бот",tgOnline:"онлайн",
 quote:"Дизайн — це не лише те, як він виглядає, а й те, як він працює. Кожен проєкт починається з глибокої стратегії й закінчується відчутним результатом.",name:"Юлія Тарасенко",role:"UI/UX дизайнерка",
 aboutS:"Про мене",aboutT:"UI/UX дизайнерка|зі стратегічним мисленням.",aboutP:"Поєдную складні бізнес-цілі та інтуїтивні потреби користувачів через продуманий дизайн і чітку візуальну айдентику.",
 s1:"Задоволених клієнтів у цифрових продуктах і брендингу. Я фокусуюсь на конверсії та зручності — не лише на естетиці.",s2:"Роки в дизайні. Працюю зі стартапами й сталими бізнесами, створюючи візуальну мову, яка резонує та масштабується.",s3:"Запущених проєктів — від лендингів до інтернет-магазинів і веб-сервісів.",stK1:"Клієнти",stK2:"Досвід",stK3:"Проєкти",more:"Більше про мене",
@@ -872,7 +912,7 @@ legalE:"/Ліцензії та повідомлення",updated:"Оновлен
 nf:"Вибачте, такої сторінки зараз немає.",nf2:"Сторінка, яку ви шукаєте, не існує або була переміщена.",back:"На головну",langL:"Мова"},
 en:{home:"Home",tools:"Tools",process:"Process",miniY:"years in design",miniP:"projects launched",about:"About",work:"Work",services:"Services",blog:"Blog",contact:"Contact",contactMe:"Contact me",menu:"Menu",close:"Close",
 heroT:"UI/UX Design & Branding for the digital-first era.",heroP:"Transforming complex ideas into intuitive, high-impact interfaces. I help brands build meaningful connections with their audience through thoughtful design systems.",
-start:"Start your project",watch:"Watch portfolio",branding:"Branding",design:"Design",
+start:"Start your project",watch:"Watch portfolio",branding:"Branding",design:"Design",nocode:"No-code development",avail:"Available for work",tGithub:"Code & versions",tVercel:"Hosting & deploys",tSupabase:"Databases & auth",tTelegram:"Bots & notifications",tgBot:"bot",tgOnline:"online",
 quote:"Design is not just what it looks like; it’s how it works. Every project starts with a deep strategy and ends with a measurable impact.",name:"Yuliia Tarasenko",role:"UI/UX designer",
 aboutS:"About me",aboutT:"UI/UX Designer|with a strategic edge.",aboutP:"I bridge the gap between complex business goals and intuitive user needs through purposeful design and clear visual identity.",
 s1:"Client satisfaction rate across diverse digital products and branding systems. I focus on conversion and usability — not just aesthetics.",s2:"Years of experience in the design industry. Working with startups and established businesses to create visual languages that resonate and scale.",s3:"Projects launched — from landing pages to online stores and web services.",stK1:"Clients",stK2:"Experience",stK3:"Projects",more:"More about me",
@@ -901,18 +941,18 @@ nf:"Apologies, the page you're seeking cannot be found at the moment.",nf2:"The 
 };
 
 const SVC={
-uk:[["UX/UI дизайн","Інтерфейси, зосереджені на користувачі, що розв’язують складні бізнес-задачі та залучають.",["Дослідження користувачів","Вайрфрейми","UI дизайн","Інтерактивні прототипи","Дизайн-системи","Юзабіліті-тестування"],"ar-cover",
+uk:[["UI/UX дизайн (Figma)","Інтерфейси, зосереджені на користувачі, що розв’язують складні бізнес-задачі та залучають.",["Дослідження користувачів","Вайрфрейми","UI дизайн","Інтерактивні прототипи","Дизайн-системи","Юзабіліті-тестування"],"ar-cover",
 "Працюю у Figma: від аналізу конкурентів і структури сторінок до вивірених макетів для десктопа, планшета й телефона. Збираю інтерактивний прототип і дизайн-систему, тож розробник отримує все, щоб зверстати без здогадок.",["Figma","FigJam","Gemini"],["Макети для всіх екранів","Клікабельний прототип","UI-кіт і стилі","ТЗ для розробника"],[["Лендинг","300"],["Багатосторінковий сайт","600"],["Інтернет-магазин","900"],["UX-аудит і редизайн","150"]],"За потреби можу перенести готовий дизайн на WordPress або OpenCart — без залучення сторонніх спеціалістів."],
-["No-code та ШІ-розробка","Швидкі адаптивні сайти, зібрані й запущені без затримок класичної розробки — з власною адмінкою.",["Адаптивна верстка","Власна адмінка","Кастомні анімації","SEO-оптимізація","Багатомовність","Підключення домену"],"lagoda-g1",
+["No-code розробка (Claude)","Швидкі адаптивні сайти, зібрані й запущені без затримок класичної розробки — з власною адмінкою.",["Адаптивна верстка","Власна адмінка","Кастомні анімації","SEO-оптимізація","Багатомовність","Підключення домену"],"lagoda-g1",
 "Збираю сайти разом з Claude: дизайн одразу перетворюється на живий код — без шаблонів і обмежень конструкторів. Додаю власну адмінку, щоб ви самі редагували тексти, ціни й фото, налаштовую мови, SEO та запускаю на Vercel.",["Claude","Vercel","Supabase","Framer"],["Робочий сайт під ключ","Адмінка для контенту","Домен і хостинг","Базове SEO"],[["Лендинг з адмінкою","500"],["Корпоративний сайт з адмінкою й мовами","900"],["Веб-сервіс з кабінетом","1500"]],"Для окремих технічних задач залучаю розробника (особливі умови конфіденційності, збереження даних, онлайн-оплати тощо)."],
-["Брендинг та айдентика","Цілісна візуальна мова, що передає душу вашого бренду й закріплює його позицію на ринку.",["Бренд-стратегія","Логотип і варіації","Типографічна система","Кольорова палітра","Брендбук","Шаблони для маркетингу"],"svc-brand",
-"Починаю з характеру бренду: цінності, аудиторія, конкуренти. Далі — логотип, шрифтова пара, палітра й графічні елементи, які разом складаються у впізнавану систему. Усе фіксую в брендбуку, щоб бренд виглядав однаково на сайті, в соцмережах і на упаковці.",["Figma","Gemini","GPT"],["Логотип і варіації","Брендбук","Шаблони для соцмереж","Носії та мокапи"],[["Логотип","200"],["Айдентика й брендбук","500"],["Шаблони для соцмереж","100"]],""]],
-en:[["UX/UI Design","User-centric interfaces designed to solve complex business challenges and drive engagement.",["User Research","Wireframing","UI Design","Interactive Prototyping","Design Systems","Usability Testing"],"ar-cover",
+["Telegram-боти","Боти для замовлень, бонусів і підтримки клієнтів — прямо в Telegram, де вже є ваша аудиторія.",["Сценарій і тексти","Каталог і заявки","Бонусна система","Розсилки й нагадування","Запис і бронювання","Зв’язок із сайтом"],"",
+"Продумую сценарій розмови, кнопки й тексти так, щоб клієнт без підказок дійшов до замовлення чи запису. Потім збираю бота разом з Claude і підключаю до вашого сайту або таблиці: бот приймає заявки, нараховує бонуси, нагадує про акції й записи, а ви керуєте всім з простої адмінки.",["Claude","Telegram Bot API","Supabase","Vercel"],["Робочий бот під ключ","Сценарій і тексти","Адмінка для керування","Інструкція для команди"],[["Бот-візитка / FAQ","150"],["Бот із каталогом і заявками","400"],["Бонусна система й зв’язок із сайтом","700"]],"Для онлайн-оплат у боті чи роботи з чутливими персональними даними залучаю розробника."]],
+en:[["UI/UX Design (Figma)","User-centric interfaces designed to solve complex business challenges and drive engagement.",["User Research","Wireframing","UI Design","Interactive Prototyping","Design Systems","Usability Testing"],"ar-cover",
 "I work in Figma: from competitor research and page structure to polished layouts for desktop, tablet and mobile. I build an interactive prototype and a design system, so the developer gets everything needed to build without guesswork.",["Figma","FigJam","Gemini"],["Layouts for every screen","Clickable prototype","UI kit and styles","Developer spec"],[["Landing page","300"],["Multi-page website","600"],["Online store","900"],["UX audit & redesign","150"]],"If needed, I can also move the finished design to WordPress or OpenCart — no extra specialists involved."],
-["No Code & AI Development","High-performance, responsive websites built and launched without traditional coding delays — with their own admin panel.",["Responsive Layouts","Custom admin panel","Custom Animations","SEO Optimization","Multilingual","Domain Integration"],"lagoda-g1",
+["No-code Development (Claude)","High-performance, responsive websites built and launched without traditional coding delays — with their own admin panel.",["Responsive Layouts","Custom admin panel","Custom Animations","SEO Optimization","Multilingual","Domain Integration"],"lagoda-g1",
 "I build websites together with Claude: the design turns straight into real code — no templates, no website-builder limits. I add a custom admin panel so you can edit texts, prices and photos yourself, set up languages and SEO, and launch on Vercel.",["Claude","Vercel","Supabase","Framer"],["Turnkey website","Content admin panel","Domain and hosting","SEO basics"],[["Landing page with admin","500"],["Corporate site with admin & languages","900"],["Web service with user accounts","1500"]],"For specific technical tasks I bring in a developer (special privacy requirements, data storage, online payments, etc.)."],
-["Branding & Identity","Cohesive visual languages that define your brand’s soul and secure your market presence.",["Brand Strategy","Logo Suite","Typography System","Color Palette","Brand Manual","Marketing Asset Templates"],"svc-brand",
-"I start with the brand’s character: values, audience, competitors. Then come the logo, type pairing, palette and graphic elements that add up to a recognisable system. Everything goes into a brand manual, so the brand looks the same on the site, on social media and on packaging.",["Figma","Gemini","GPT"],["Logo and variations","Brand manual","Social media templates","Brand assets and mockups"],[["Logo","200"],["Identity & brand manual","500"],["Social media templates","100"]],""]]};
+["Telegram Bots","Bots for orders, loyalty points and customer support — right inside Telegram, where your audience already is.",["Flow & copy","Catalogue & requests","Loyalty points","Broadcasts & reminders","Booking","Website connection"],"",
+"I design the conversation flow, buttons and copy so a customer reaches an order or booking without help. Then I build the bot with Claude and connect it to your website or spreadsheet: it takes requests, awards points, reminds about offers and bookings, and you manage everything from a simple admin panel.",["Claude","Telegram Bot API","Supabase","Vercel"],["Turnkey working bot","Flow and copy","Admin panel","Team guide"],[["Business-card / FAQ bot","150"],["Bot with catalogue & requests","400"],["Loyalty system & website sync","700"]],"For in-bot payments or sensitive personal data I bring in a developer."]]};
 
 const PROC={
 uk:[["01","Аналіз і стратегія","Починаємо з глибоких консультацій та аналізу ринку. Зібравши ключові дані, визначаємо стратегічну дорожню карту під ваші бізнес-цілі."],
@@ -1074,12 +1114,12 @@ function foot(){
 const tt2=s=>{const [x,y]=String(s).split('|');return esc(x)+(y?` <span class="mt">${esc(y)}</span>`:'')};
 const sh=(n,label,title,extra='',desc='')=>{const [x,y]=String(title).split('|');return `<div class="sh sh2l ap"><div class="lt">${label?`<p class="lbl">${esc(label)}</p>`:''}<h2>${esc(x)}${y?`<br><span class="mt">${esc(y)}</span>`:''}</h2></div><div class="side">${desc?`<p class="mut">${esc(desc)}</p>`:''}${extra}</div></div>`};
 const ph=(e,h,d,action='')=>`<div class="ph"><div class="l"><p class="ap">${esc(e)}</p>${words(h,'sw',.06,'h1')}</div><div class="r">${words(d,'sc',.03,'p')}${action?`<div class="ap">${action}</div>`:''}</div></div>`;
-const wcard=(p,i)=>{const d=p[L];return `<button class="wc hv ap" type="button" data-p="${i}" aria-haspopup="dialog"><div class="im">${img(p.k+'-cover',d.n)}</div><div class="mt"><p class="sm mut y">/${p.y}</p><div class="tx"><h6>${esc(d.n)}</h6><p class="sm mut">${esc(d.c)}</p><span class="st" style="--c:${ST[p.st]}">${t(p.st)}</span></div>${arr()}</div></button>`};
+const wcard=(p,i)=>{const d=p[L];return `<button class="wc hv ap" type="button" data-p="${i}" aria-haspopup="dialog"><div class="im">${img(p.k+'-cover',d.n)}<div class="hp" data-k="${p.k}" aria-hidden="true"><span class="hpt">preview</span></div></div><div class="mt"><p class="sm mut y">/${p.y}</p><div class="tx"><h6>${esc(d.n)}</h6><p class="sm mut">${esc(d.c)}</p><span class="st" style="--c:${ST[p.st]}">${t(p.st)}</span></div>${arr()}</div></button>`};
 const TICK=[1,2,3,4,5,6,7];
 const cta=()=>`<section class="sec cta"><div class="wrap"><div class="cin"><div><p class="lbl ap">${t('ctaS')}</p><h2 class="ap">${t('ctaT')}</h2><p class="mut ap">${t('ctaP')}</p></div><div class="ap">${btn(t('start'),TG,'',1)}</div></div>
 <div class="tick ap" aria-hidden="true"><ul>${[...TICK,...TICK].map(n=>`<li>${img('tick-'+n)}</li>`).join('')}</ul></div></div></section>`;
 function svcItem(s,i,open,page){return `<div class="si${open?' open':''}"><div class="no">${I.ast}<h4>0${i+1}</h4></div>
-<div class="mid"><div class="mc"><h4 class="ttl"${page?'':' role="button" tabindex="0"'}>${esc(s[0])} <span class="pp">${t('from')} $${Math.min(...s[7].map(x=>+x[1]))}</span></h4><div class="hid"><div>${lvH(PVS[i][0],'im')}<p class="mut">${esc(s[1])}</p></div></div></div>
+<div class="mid"><div class="mc"><h4 class="ttl"${page?'':' role="button" tabindex="0"'}>${esc(s[0])} <span class="pp">${t('from')} $${Math.min(...s[7].map(x=>+x[1]))}</span></h4><div class="hid"><div>${PVS[i]?lvH(PVS[i][0],'im'):tgH('im')}<p class="mut">${esc(s[1])}</p></div></div></div>
 <div class="inc hid"><div><p class="lead">${esc(s[4])}</p><div class="grp"><p class="sm mut">${t('includes')}</p><div class="chips">${s[2].map(c=>`<span>${esc(c)}</span>`).join('')}</div></div>
 <div class="g2c"><div class="grp"><p class="sm mut">${t('toolsL')}</p><div class="tch">${s[5].map(c=>`<span>${esc(c)}</span>`).join('')}</div></div><div class="grp"><p class="sm mut">${t('resultL')}</p><ul class="dl">${s[6].map(c=>`<li>${esc(c)}</li>`).join('')}</ul></div></div>${s[8]?`<p class="note"><span>i</span>${esc(s[8])}</p>`:''}<button type="button" class="more3" data-svc="${i}">${t('open')} ${I.arr2}</button></div></div></div>
 ${page?'':`<button class="tg" type="button" aria-expanded="${open}" aria-label="${esc(s[0])}">${I.tg}</button>`}</div>`}
@@ -1089,8 +1129,8 @@ const lab=n=>`<div style="display:flex;gap:10px;align-items:center"><span class=
 const R={};
 R.home=()=>{
   const sl=['beauty-lady','lagoda','del-olivo','code','plastiza'].map(id=>P.find(p=>p.id===id));
-  return `<header class="hero" id="s-home"><div class="wrap"><div class="hl"><div class="t"><div>${words(t('heroT'),'sw',.06,'h1')}${chars(t('heroP'))}</div><div class="ctas ap">${btn(t('start'),TG,'',1)}${btn(t('watch'),'#work','ghost')}</div></div>
-  <div class="hb ap"><div class="tags"><p>${t('branding')}</p><p>${t('design')}</p></div><div class="r"><p class="sm">2021 - 2026</p>${cp()}</div></div></div>
+  return `<header class="hero" id="s-home"><div class="wrap"><div class="hl"><div class="t"><div><p class="avl ap"><i></i>${t('avail')}</p>${words(t('heroT'),'sw',.06,'h1')}${chars(t('heroP'))}</div><div class="ctas ap">${btn(t('start'),TG,'',1)}${btn(t('watch'),'#work','ghost')}</div></div>
+  <div class="hb ap"><div class="tags"><p>${t('branding')}</p><p>${t('design')}</p><p>${t('nocode')}</p></div><div class="r"><p class="sm">2021 - 2026</p>${cp()}</div></div></div>
   <div class="mosaic"><button class="m ap" type="button" data-open="beauty-lady">${img('hero-phone','Beauty Lady',false)}</button><div class="m mq ap"><p class="qt">${(([x,...y])=>`${esc(x)}. <span>${esc(y.join('. '))}</span>`)(t('quote').split('. '))}</p><div class="me">${img('avatar',t('name'),false)}<div><p>${t('name')}</p><p class="mut">${t('role')}</p></div></div></div>
   <div class="r2"><button class="m slides ap" type="button" data-open="${sl[0].id}" id="sld">${sl.map((p,i)=>`<img src="img/${p.k}-cover.jpg" alt="${esc(p[L].n)}" class="${i?'':'on'}" data-id="${p.id}" data-n="${esc(p[L].n)}" data-y="${p.y}">`).join('')}<div class="sh2"><div class="chip"><span id="sn">${esc(sl[0][L].n)}</span><span>/</span><span id="sy">${sl[0].y}</span></div></div></button><div class="m ap">${img('hero-portrait','',false)}</div></div></div></div></header>
   <section class="sec" id="s-about"><div class="wrap">
@@ -1102,7 +1142,7 @@ R.home=()=>{
   <section class="sec" id="s-services"><div class="wrap"><div class="sh sh2l ap"><div class="lt"><p class="lbl">${t('svcS')}</p><h2>${(([x,y])=>`${esc(x)}<br><span class="mt">${esc(y)}</span>`)(t('svcT2').split('|'))}</h2></div><div class="side"><p class="mut">${esc(t('svcP'))}</p>${btn(t('start'),TG,'',1)}</div></div>
   <div class="acc ap" id="acc">${SVC[L].map((s,i)=>svcItem(s,i,i===0)).join('')}</div></div></section>
   <section class="sec" id="s-tools"><div class="wrap">${sh('00/03',t('toolsS'),t('toolsT'),'',t('toolsP'))}
-<div style="display:flex;flex-direction:column;gap:40px"><div class="tools">${[['Figma','i-figma','tFigma'],['Framer','i-framer','tFramer'],['Claude','','tClaude','C','#D97757'],['GPT','i-gpt','tGpt'],['Gemini','i-gemini','tGemini']].map((x,i)=>`<div class="tool ap" style="--d:${i*.4}s">${x[1]?img(x[1],x[0]):`<span class="mono" style="--b:${x[4]}">${x[3]}</span>`}<div><h6>${x[0]}</h6><p class="sm">${t(x[2])}</p></div></div>`).join('')}<div class="tool more ap"><span class="mono plusm">+</span><div><h6>${t('more2')}</h6><p class="sm">${t('more3t')}</p></div></div></div>
+<div style="display:flex;flex-direction:column;gap:40px"><div class="tools">${[['Figma','i-figma','tFigma'],['Framer','i-framer','tFramer'],['Claude','','tClaude','C','#D97757'],['GPT','i-gpt','tGpt'],['Gemini','i-gemini','tGemini'],['GitHub','','tGithub','GH','#24292f'],['Vercel','','tVercel','▲','#000'],['Supabase','','tSupabase','S','#3ECF8E'],['Telegram','','tTelegram','✈','#2AABEE']].map((x,i)=>`<div class="tool ap" style="--d:${i*.4}s">${x[1]?img(x[1],x[0]):`<span class="mono" style="--b:${x[4]}">${x[3]}</span>`}<div><h6>${x[0]}</h6><p class="sm">${t(x[2])}</p></div></div>`).join('')}<div class="tool more ap"><span class="mono plusm">+</span><div><h6>${t('more2')}</h6><p class="sm">${t('more3t')}</p></div></div></div>
 <div class="res"><div class="rh ap"><p class="sm mut">${t('resS')}</p><h6>${t('resT')}</h6></div><div class="rg">${RES.map((r,i)=>`<div class="rc ap" style="--d:${(i%4)*.5}s"><span class="mono" style="--b:${r[2]}">${esc(r[1])}</span><div><h6>${esc(r[0])}</h6><p class="sm mut">${esc(L==='uk'?r[3]:r[4])}</p></div></div>`).join('')}<div class="rc more ap" style="--d:1.5s"><span class="mono plusm">+</span><div><h6>${t('more2')}</h6><p class="sm mut">${t('more2d')}</p></div></div></div></div></div></div></section>
   <section class="sec" id="s-process"><div class="wrap">${sh('00/04',t('procS'),t('procT'))}<div class="g4">${PROC[L].map((p,i)=>`<div class="pc ap"><i class="glow"></i><div class="hd"><span class="pn">${p[0]}</span><span class="pl"><i style="width:${(i+1)*25}%"></i></span></div><div class="pb"><h6>${esc(p[1])}</h6><p>${esc(p[2])}</p></div></div>`).join('')}</div></div></section>
   ${cta()}`;
@@ -1111,12 +1151,12 @@ R.legal=k=>{const d=LEGAL[k][L];return `<section class="sec top legal"><div clas
 R.nf=()=>`<section class="sec top"><div class="wrap"><div class="nf"><p class="n ap">404</p>${words(t('nf'),'sw',.05,'h2')}<p class="mut ap">${t('nf2')}</p><div class="ap">${btn(t('back'),'#home')}</div></div></div></section>`;
 const body=b=>b.map(([k,v])=>k==='ul'?`<ul>${v.map(x=>`<li><p>${rich(x)}</p></li>`).join('')}</ul>`:`<${k}>${rich(v)}</${k}>`).join('');
 
-const SID=['ux','dev','brand'];
+const SID=['ux','dev','bot'];
 const hook=(n,b)=>`<div class="hk ap"><i class="glow"></i><div><h6>${t('hk'+n+'t')}</h6><p>${t('hk'+n+'d')}</p></div><a class="hkb" href="${TG}" target="_blank" rel="noopener"><span>${esc(b||t('tgB'))}</span>${I.arr2}</a></div>`;
 const svcBody=(i,page)=>{const s=SVC[L][i];const others=SVC[L].map((x,j)=>[x,j]).filter(([,j])=>j!==i);
 return `<div class="sv">
 <div class="svh"><div class="svl"><p class="lbl">${t('svcS')} · 0${i+1}</p>${page?words(s[0],'sw',.06,'h1'):`<h2 class="svt">${esc(s[0])}</h2>`}<p class="svs">${esc(s[1])}</p><p class="pfrom">${t('from')} <b>$${Math.min(...s[7].map(x=>+x[1]))}</b></p></div><div class="svr"><p>${esc(s[4])}</p><div class="ctas">${btn(t('start'),TG,'',1)}</div></div></div>
-${lvH(PVS[i][0],'svim ap')}${hook(1)}
+${PVS[i]?lvH(PVS[i][0],'svim ap'):tgH('svim ap')}${hook(1)}
 <div class="svg3"><div class="svc ap"><p class="sm mut">${t('includes')}</p><div class="chips">${s[2].map(c=>`<span>${esc(c)}</span>`).join('')}</div></div>
 <div class="svc ap"><p class="sm mut">${t('toolsL')}</p><div class="tch">${s[5].map(c=>`<span>${esc(c)}</span>`).join('')}</div></div>
 <div class="svc ap"><p class="sm mut">${t('resultL')}</p><ul class="dl">${s[6].map(c=>`<li>${esc(c)}</li>`).join('')}</ul></div></div>
@@ -1125,10 +1165,17 @@ ${lvH(PVS[i][0],'svim ap')}${hook(1)}
 ${hook(3)}<div class="svo ap"><p class="sm mut">${t('otherSvc')}</p><div class="svol">${others.map(([x,j])=>`<button type="button" class="svob" ${page?`data-go="service-${SID[j]}"`:`data-svc="${j}"`}><span class="ddn">0${j+1}</span><b>${esc(x[0])}</b><span class="dda">${I.ar}</span></button>`).join('')}</div></div>
 </div>`};
 R.svc=i=>`<section class="sec top svcpage"><div class="wrap">${svcBody(i,true)}</div></section>${cta()}`;
-const PVS=[['bl'],['pl'],['code']];
+const PVS=[['bl'],['pl'],null];
 const DOM={ar:'artecon.es',bl:'beautylady.ua',pl:'plastiza.org',lagoda:'lagoda-site-mu.vercel.app',olivo:'del-olivo-delta.vercel.app',code:'code-matrix.space'};
 const zz=ms=>new Promise(r=>setTimeout(r,ms));
+
+/* telegram bot mock */
+const TGM={uk:[['b','Вітаємо! 👋 Я бот магазину. Чим допомогти?'],['k',['🛍 Каталог','🎁 Бонуси','📅 Запис']],['u','🎁 Бонуси'],['b','Ваш баланс: <b>1 250 ₴</b><br>+124 ₴ нараховано за замовлення №10482'],['b','🔥 Новинка: гель-лаки — 24 відтінки. Показати?'],['u','Так, показати']],
+en:[['b','Hi! 👋 I’m the store bot. How can I help?'],['k',['🛍 Catalogue','🎁 Points','📅 Booking']],['u','🎁 Points'],['b','Your balance: <b>1,250 pts</b><br>+124 pts for order #10482'],['b','🔥 New: gel polishes — 24 shades. Show them?'],['u','Yes, show me']]};
+const tgH=(cls='')=>`<div class="tgm pv ${cls}" aria-hidden="true"><div class="tgh"><span class="tga">B</span><div><b>Brand Bot</b><span>${t('tgBot')} · ${t('tgOnline')}</span></div></div><div class="tgb">${TGM[L].map((m,i)=>m[0]==='k'?`<div class="tgk" style="--i:${i}">${m[1].map(x=>`<span>${x}</span>`).join('')}</div>`:`<p class="tq-${m[0]}" style="--i:${i}">${m[1]}</p>`).join('')}</div><div class="tgi"><span>Message</span><i></i></div></div>`;
+
 /* live mini-browser */
+const HOV=matchMedia('(hover: hover)').matches;
 const CAN_EMBED=/^(https?|file):$/.test(location.protocol)&&!/claude|anthropic/i.test(location.hostname);
 const PK=k=>P.find(p=>p.k===k);
 const IC={rl:'<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M13.5 8a5.5 5.5 0 1 1-1.6-3.9M13.5 2.5v3h-3"/></svg>',
@@ -1158,8 +1205,9 @@ function initLV(){document.querySelectorAll('.lv:not([data-run])').forEach(el=>{
       const bar=document.createElement('i');bar.className='lvpr';f.appendChild(bar);
       const step=ts=>{if(!el.isConnected)return;const max=sc.scrollHeight-sc.clientHeight;const dt=last?ts-last:0;last=ts;
         if(!el._vis){if(el._reset){y=0;sc.scrollTop=0;phase='hold';until=ts+1600;el._reset=false}}
-        else if(sc.matches(':hover')||ts<(sc._idle||0)){y=sc.scrollTop}
-        else if(phase==='hold'){if(ts>until)phase='down'}
+        else if(HOV&&!(el.closest('.si')||el).matches(':hover')){if(!sc._rest){sc._rest=true;y=0;sc.scrollTo({top:0,behavior:'smooth'});phase='hold';sc.classList.remove('fade')}until=ts+350}
+        else if(ts<(sc._idle||0)){y=sc.scrollTop;sc._rest=false}
+        else if(phase==='hold'){sc._rest=false;if(ts>until)phase='down'}
         else if(phase==='down'){y=Math.min(max,y+dt*0.12);sc.scrollTop=y;if(y>=max){phase='end';until=ts+1800}}
         else if(phase==='end'){if(ts>until){sc.classList.add('fade');phase='fade';until=ts+450}}
         else if(phase==='fade'){if(ts>until){y=0;sc.scrollTop=0;sc.classList.remove('fade');phase='hold';until=ts+1600}}
@@ -1172,6 +1220,19 @@ function initLV(){document.querySelectorAll('.lv:not([data-run])').forEach(el=>{
   el.addEventListener('click',e=>{const b=e.target.closest('.lvb');if(!b||b.tagName==='A')return;e.stopPropagation();
     if(b.classList.contains('lvr')){build();return}if(b.dataset.m&&b.dataset.m!==mode){mode=b.dataset.m;build()}});
 })}
+
+
+/* hover autoscroll on project cards */
+if(matchMedia('(hover: hover)').matches){
+  document.addEventListener('mouseover',e=>{const w=e.target.closest('.cf .wc');if(!w||w.contains(e.relatedTarget))return;const hp=w.querySelector('.hp');if(!hp)return;
+    let im=hp.querySelector('img');if(!im){im=new Image();im.alt='';im.draggable=false;im.src=`img/pg-${hp.dataset.k}.jpg`;hp.appendChild(im)}
+    const run=()=>{if(!w.matches(':hover'))return;hp.classList.add('on');const dist=Math.max(0,im.offsetHeight-hp.clientHeight);
+      im.style.transition='none';im.style.transform='translateY(0)';void im.offsetWidth;
+      im.style.transition=`transform ${Math.max(3,dist/90)}s cubic-bezier(.45,.05,.55,.95) .5s`;im.style.transform=`translateY(${-dist}px)`};
+    if(im.complete&&im.naturalWidth)run();else im.onload=run});
+  document.addEventListener('mouseout',e=>{const w=e.target.closest('.cf .wc');if(!w||w.contains(e.relatedTarget))return;const hp=w.querySelector('.hp');if(!hp)return;
+    hp.classList.remove('on');const im=hp.querySelector('img');if(im){im.style.transition='transform .6s var(--ease2)';im.style.transform='translateY(0)'}});
+}
 
 function initPV(){initLV()}
 async function runPV(el){
@@ -1234,8 +1295,8 @@ function makeCF(root,dotSel,itemSel,start,opt={}){
     if(S.st){cards.forEach(c=>{c.style.width='';c.style.transform='';c.style.opacity='';c.style.zIndex='';c.style.pointerEvents='';c.classList.remove('on')});root.style.height='';return}
     S.gap=S.mob?10:20;S.cw=S.mob?(opt.full?Wc:Math.min(S.W*0.84,420)):(Wc-2*S.gap)/3;cards.forEach(c=>c.style.width=S.cw+'px');root.style.height=(Math.max(...cards.map(c=>c.offsetHeight))+PADY*2)+'px';draw()};
   const draw=()=>{if(S.st)return;const step=S.cw+S.gap;cards.forEach((c,i)=>{let o=((i-S.pos)%n+n)%n;if(o>n/2)o-=n;const a=Math.abs(o);
-    const sc=1-Math.min(a,2)*(S.mob?.1:.07);const op=a<=1?1-.12*a:Math.max(0,.88-(a-1)*.55);
-    c.style.transform=`translate(${S.W/2-S.cw/2+o*step}px,${PADY}px) scale(${sc})`;c.style.opacity=op;c.style.zIndex=20-Math.round(a*2);c.classList.toggle('on',a<.5);c.style.pointerEvents=a>1.6?'none':''});
+    const flat=!S.mob&&a<=1.001;const sc=flat?1:1-Math.min(a,2)*(S.mob?.1:.07);const op=flat?1:(a<=1?1-.12*a:Math.max(0,.88-(a-1)*.55));
+    c.style.transform=`translate(${S.W/2-S.cw/2+o*step}px,${PADY}px) scale(${sc})`;c.style.opacity=op;c.style.zIndex=20-Math.round(a*2);c.classList.toggle('on',a<.5);c.classList.toggle('vis',!S.mob&&a<1.2);c.style.pointerEvents=a>1.6?'none':''});
     const k=((Math.round(S.target)%n)+n)%n;dots.forEach((d,i)=>d.classList.toggle('on',i===k))};
   const tick=()=>{const d=S.target-S.pos;if(!S.drag){S.pos=Math.abs(d)<.0008?S.target:S.pos+d*.085}draw();S.R=requestAnimationFrame(tick)};
   const restartDot=()=>{const d=document.querySelector(dotSel+' button.on');if(d){d.classList.remove('run');void d.offsetWidth;d.classList.add('run')}};
@@ -1249,7 +1310,7 @@ function makeCF(root,dotSel,itemSel,start,opt={}){
   addEventListener('pointermove',mv);addEventListener('pointerup',up);addEventListener('pointercancel',up);
   root.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();S.go(1)}if(e.key==='ArrowLeft'){e.preventDefault();S.go(-1)}});
   root.addEventListener('dragstart',e=>e.preventDefault());
-  root.addEventListener('click',e=>{if(S.st)return;const c=e.target.closest(itemSel);if(!c||c.dataset.drag==='1')return;if(!c.classList.contains('on')){e.stopPropagation();S.to(cards.indexOf(c))}},true);
+  root.addEventListener('click',e=>{if(S.st)return;const c=e.target.closest(itemSel);if(!c||c.dataset.drag==='1')return;if(!c.classList.contains('on')&&!c.classList.contains('vis')){e.stopPropagation();S.to(cards.indexOf(c))}},true);
   dots.forEach(d=>d.addEventListener('click',()=>S.to(+d.dataset.i)));
   let io=null;if('IntersectionObserver' in window){io=new IntersectionObserver(es=>{S.vis=es[0].isIntersecting});io.observe(root)}
   const ro=new ResizeObserver(layout);ro.observe(root);layout();tick();restart();
