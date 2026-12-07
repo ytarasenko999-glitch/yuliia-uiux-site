@@ -890,6 +890,7 @@ html.cc #cur{display:contents}
 #cur.m-open .cd,#cur.m-drag .cd,#cur.m-scroll .cd,#cur.m-chat .cd,#cur.m-copy .cd{opacity:0}
 #cur.m-text .cd,#cur.m-text .cr,#cur.m-hide .cd,#cur.m-hide .cr{opacity:0}
 #cur.dn.m-open .cr,#cur.dn.m-chat .cr{transform-origin:center;width:70px;height:70px;margin:-35px 0 0 -35px}
+.shb .x{margin-left:auto}
 
 </style>
 </head>
@@ -907,7 +908,7 @@ html.cc #cur{display:contents}
       <div class="mf"><dl id="mF"></dl><div class="btns" id="mBtns"></div></div></div>
   </div>
 </div>
-<div class="shv" id="shv" aria-hidden="true"><div class="shp" role="dialog" aria-modal="true"><div class="shb"><span class="grab"></span><span class="pvt" id="pvt">Попередній перегляд</span><a class="pgb" id="pgb" href="#home"><span class="pgl">Переглянути сторінку</span><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2 7h10M8 3l4 4-4 4"/></svg></a><button class="x" id="shx" type="button" aria-label="Закрити"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M2 2l10 10M12 2 2 12"/></svg></button></div><div class="shc" id="shc"></div></div></div>
+<div class="shv" id="shv" aria-hidden="true"><div class="shp" role="dialog" aria-modal="true"><div class="shb"><span class="grab"></span><span class="pvt" id="pvt">Попередній перегляд</span><button class="x" id="shx" type="button" aria-label="Закрити"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M2 2l10 10M12 2 2 12"/></svg></button></div><div class="shc" id="shc"></div></div></div>
 <div class="toast" id="toast" role="status"></div>
 <script>
 const T={
@@ -1194,7 +1195,6 @@ ${PVS[i]?lvH(PVS[i][0],'svim ap'):tgH('svim ap')}${hook(1)}
 <div class="svp"><div class="svph ap"><p class="lbl">${t('procS')}</p><h3>${(([x,y])=>`${esc(x)} <span class="mt">${esc(y)}</span>`)(t('procT').split('|'))}</h3></div><div class="g4">${PROC[L].map((p,k)=>`<div class="pc ap"><i class="glow"></i><div class="hd"><span class="pn">${p[0]}</span><span class="pl"><i style="width:${(k+1)*25}%"></i></span></div><div class="pb"><h6>${esc(p[1])}</h6><p>${esc(p[2])}</p></div></div>`).join('')}</div></div>
 ${hook(3)}<div class="svo ap"><p class="sm mut">${t('otherSvc')}</p><div class="svol">${others.map(([x,j])=>`<button type="button" class="svob" ${page?`data-go="service-${SID[j]}"`:`data-svc="${j}"`}><span class="ddn">0${j+1}</span><b>${esc(x[0])}</b><span class="dda">${I.ar}</span></button>`).join('')}</div></div>
 </div>`};
-R.svc=i=>`<section class="sec top svcpage"><div class="wrap">${svcBody(i,true)}</div></section>${cta()}`;
 const PVS=[['bl'],['pl'],null];
 const DOM={ar:'artecon.es',bl:'beautylady.ua',pl:'plastiza.org',lagoda:'lagoda-site-mu.vercel.app',olivo:'del-olivo-delta.vercel.app',code:'code-matrix.space'};
 const zz=ms=>new Promise(r=>setTimeout(r,ms));
@@ -1281,19 +1281,20 @@ async function runPV(el){
 }
 /* service sheet */
 let shI=null,shLast=null;
-function openSheet(i){shI=i;shLast=document.activeElement;menu(false);const sv=$('#shv');$('#shc').innerHTML=svcBody(i,false);$('#pgb').setAttribute('href','#service-'+SID[i]);$('#pgb .pgl').textContent=t('viewPage');$('#pvt').textContent=t('preview');$('#shx').setAttribute('aria-label',t('close'));$('#shc').scrollTop=0;sv.classList.add('on');sv.setAttribute('aria-hidden','false');document.documentElement.classList.add('mlock');requestAnimationFrame(()=>$('#shc').querySelectorAll('.ap,.sw').forEach(e=>e.classList.add('in')));initPV();setTimeout(()=>$('#shx').focus(),50)}
+function openSheet(i){shI=i;shLast=document.activeElement;menu(false);const sv=$('#shv');$('#shc').innerHTML=svcBody(i,false);$('#pvt').textContent=t('preview');$('#shx').setAttribute('aria-label',t('close'));$('#shc').scrollTop=0;sv.classList.add('on');sv.setAttribute('aria-hidden','false');document.documentElement.classList.add('mlock');requestAnimationFrame(()=>$('#shc').querySelectorAll('.ap,.sw').forEach(e=>e.classList.add('in')));initPV();setTimeout(()=>$('#shx').focus(),50)}
 function closeSheet(){if(shI===null)return;shI=null;const sv=$('#shv');sv.classList.remove('on');sv.setAttribute('aria-hidden','true');document.documentElement.classList.remove('mlock');if(shLast&&document.contains(shLast))shLast.focus()}
 /* router */
 let slideT=null,io=null;
 const SECS=['home','about','services','work','tools','process'];let curPage=null,spy=null;
 function render(scroll){
-  const h=(location.hash||'#home').slice(1)||'home';
+  let h=(location.hash||'#home').slice(1)||'home';
+  if(h.startsWith('service-')){const k=SID.indexOf(h.slice(8));try{history.replaceState(null,'','#services')}catch(_){}h='services';if(k>=0)setTimeout(()=>openSheet(k),400)}
   document.documentElement.lang=L==='uk'?'uk':'en';
-  const page=SECS.includes(h)?'home':(h==='privacy'||h==='terms')?h:(h.startsWith('service-')&&SID.includes(h.slice(8)))?h:'nf';
+  const page=SECS.includes(h)?'home':(h==='privacy'||h==='terms')?h:'nf';
   if(scroll==='keep'||page!==curPage){
     let html,ttl='';
-    if(page==='home')html=R.home();else if(page==='nf'){html=R.nf();ttl='404'}else if(page.startsWith('service-')){const k=SID.indexOf(page.slice(8));html=R.svc(k);ttl=SVC[L][k][0]}else{html=R.legal(page);ttl=LEGAL[page][L].t}
-    nav(page.startsWith('service-')?'services':h);foot();
+    if(page==='home')html=R.home();else if(page==='nf'){html=R.nf();ttl='404'}else{html=R.legal(page);ttl=LEGAL[page][L].t}
+    nav(h);foot();
     $('#app').innerHTML=`<div class="page">${html}</div>`;
     document.title=(ttl?ttl+' — ':'')+(L==='uk'?'Юлія Тарасенко · UI/UX дизайнерка':'Yuliia Tarasenko · UI/UX Designer');
     curPage=page;reveal();slides();slider();spyOn();initPV();
@@ -1390,7 +1391,6 @@ document.addEventListener('click',e=>{
   const gg=e.target.closest('[data-go]');if(gg){location.hash=gg.dataset.go;return}
   const ms=e.target.closest('.mst');if(ms){const p=ms.parentElement;const o=p.classList.toggle('open');ms.setAttribute('aria-expanded',o);return}
   if(e.target.id==='shv'||e.target.closest('#shx')){closeSheet();return}
-  if(e.target.closest('#pgb')){closeSheet();return}
   const op=e.target.closest('[data-open]');if(op){openM(P.findIndex(p=>p.id===op.dataset.open));return}
   const sb=e.target.closest('.sb');if(sb){step(+sb.dataset.s);return}
   const w=e.target.closest('.wc[data-p]');if(w){if(w.dataset.drag==='1')return;openM(+w.dataset.p);return}
