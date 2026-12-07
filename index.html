@@ -1227,7 +1227,7 @@ function initLV(){document.querySelectorAll('.lv:not([data-run])').forEach(el=>{
   const stopAuto=()=>{if(auto){cancelAnimationFrame(auto);auto=null}};
   const build=()=>{f.innerHTML='';stopAuto();v.classList.toggle('mob',mode==='m');el.querySelectorAll('.lvs .lvb').forEach(b=>b.classList.toggle('on',b.dataset.m===mode));
     ld.classList.add('on');
-    if(live){fr=document.createElement('iframe');fr.src=p.url;fr.title=DOM[k];fr.setAttribute('loading','lazy');fr.setAttribute('referrerpolicy','no-referrer-when-downgrade');
+    if(live){fr=document.createElement('iframe');fr.src=p.url;fr.title=DOM[k];fr.setAttribute('referrerpolicy','no-referrer-when-downgrade');
       const done=()=>{ld.classList.remove('on');fit()};fr.onload=done;try{new ResizeObserver(fit).observe(fr)}catch(_){}setTimeout(done,9000);f.appendChild(fr);fit();return}
     fr=null;const sc=document.createElement('div');sc.className='lvsc';sc.tabIndex=0;const im=new Image();im.alt=DOM[k];im.draggable=false;
     im.src=`img/${mode==='m'?'mob':'pg'}-${k}.jpg`;im.onload=()=>{ld.classList.remove('on');
@@ -1247,7 +1247,8 @@ function initLV(){document.querySelectorAll('.lv:not([data-run])').forEach(el=>{
     ['wheel','touchstart','pointerdown','keydown'].forEach(ev=>sc.addEventListener(ev,()=>{sc._idle=performance.now()+6000},{passive:true}));
     sc.appendChild(im);f.appendChild(sc)};
   new ResizeObserver(fit).observe(v);
-  const io=new IntersectionObserver(es=>{const on=es.some(e=>e.isIntersecting&&e.intersectionRatio>.35&&e.boundingClientRect.height>40);if(on&&!started){started=true;build()}if(!on&&el._vis)el._reset=true;el._vis=on},{threshold:[0,.35,.6]});io.observe(el);
+  const io=new IntersectionObserver(es=>{const e=es[es.length-1];const vis=e.isIntersecting&&e.intersectionRect.height>40;if(vis&&!started){started=true;build()}const on=vis&&e.intersectionRatio>.35;if(!on&&el._vis)el._reset=true;el._vis=on},{threshold:[0,.05,.35,.6]});io.observe(el);
+  setTimeout(()=>{if(!started&&el.isConnected){const r=el.getBoundingClientRect();if(r.height>40&&r.bottom>0&&r.top<innerHeight){started=true;build()}}},1500);
   el.addEventListener('click',e=>{const b=e.target.closest('.lvb');if(!b||b.tagName==='A')return;e.stopPropagation();
     if(b.classList.contains('lvr')){build();return}if(b.dataset.m&&b.dataset.m!==mode){mode=b.dataset.m;build()}});
 })}
