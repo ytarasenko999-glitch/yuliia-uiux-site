@@ -864,6 +864,12 @@ html.mlock,html.mlock body{overflow:hidden}
 .avl{width:fit-content;width:-moz-fit-content}
 @media (max-width:809.98px){.cfw:has(#jcf){display:none!important}#s-about{padding-bottom:10px}}
 
+.lvv.mob .lvf iframe{border-radius:0;box-shadow:none}
+.lvv.mob{background:#f1f1f1}
+
+.wc .yr{align-self:flex-start;padding:5px 10px;border-radius:50px;background:var(--bg);font:500 12px/1 var(--fu);color:var(--mut);margin-bottom:-2px}
+.wc .mt .tx{gap:8px}
+
 </style>
 </head>
 <body>
@@ -1115,7 +1121,7 @@ function foot(){
 const tt2=s=>{const [x,y]=String(s).split('|');return esc(x)+(y?` <span class="mt">${esc(y)}</span>`:'')};
 const sh=(n,label,title,extra='',desc='')=>{const [x,y]=String(title).split('|');return `<div class="sh sh2l ap"><div class="lt">${label?`<p class="lbl">${esc(label)}</p>`:''}<h2>${esc(x)}${y?`<br><span class="mt">${esc(y)}</span>`:''}</h2></div><div class="side">${desc?`<p class="mut">${esc(desc)}</p>`:''}${extra}</div></div>`};
 const ph=(e,h,d,action='')=>`<div class="ph"><div class="l"><p class="ap">${esc(e)}</p>${words(h,'sw',.06,'h1')}</div><div class="r">${words(d,'sc',.03,'p')}${action?`<div class="ap">${action}</div>`:''}</div></div>`;
-const wcard=(p,i)=>{const d=p[L];return `<button class="wc hv ap" type="button" data-p="${i}" aria-haspopup="dialog"><div class="im">${img(p.k+'-cover',d.n)}<div class="hp" data-k="${p.k}" aria-hidden="true"><span class="hpt">preview</span></div></div><div class="mt"><p class="sm mut y">/${p.y}</p><div class="tx"><h6>${esc(d.n)}</h6><p class="sm mut">${esc(d.c)}</p><span class="st" style="--c:${ST[p.st]}">${t(p.st)}</span></div>${arr()}</div></button>`};
+const wcard=(p,i)=>{const d=p[L];return `<button class="wc hv ap" type="button" data-p="${i}" aria-haspopup="dialog"><div class="im">${img(p.k+'-cover',d.n)}<div class="hp" data-k="${p.k}" aria-hidden="true"><span class="hpt">preview</span></div></div><div class="mt"><div class="tx"><span class="yr">${p.y}</span><h6>${esc(d.n)}</h6><p class="sm mut">${esc(d.c)}</p><span class="st" style="--c:${ST[p.st]}">${t(p.st)}</span></div>${arr()}</div></button>`};
 const TICK=[1,2,3,4,5,6,7];
 const cta=()=>`<section class="sec cta"><div class="wrap"><div class="cin"><div><p class="lbl ap">${t('ctaS')}</p><h2 class="ap">${t('ctaT')}</h2><p class="mut ap">${t('ctaP')}</p></div><div class="ap">${btn(t('start'),TG,'',1)}</div></div>
 <div class="tick ap" aria-hidden="true"><ul>${[...TICK,...TICK].map(n=>`<li>${img('tick-'+n)}</li>`).join('')}</ul></div></div></section>`;
@@ -1192,13 +1198,14 @@ function initLV(){document.querySelectorAll('.lv:not([data-run])').forEach(el=>{
   const k=el.dataset.k,p=PK(k),v=el.querySelector('.lvv'),f=el.querySelector('.lvf'),ld=el.querySelector('.lvl');
   let mode=innerWidth<700?'m':'d',fr=null,started=false,auto=null;
   const live=CAN_EMBED&&p&&p.emb!==false;
-  const fit=()=>{if(!fr)return;const W=v.clientWidth,H=v.clientHeight,m=mode==='m',pad=m?14:0,vw=m?390:(W<700?1024:1280);const s=Math.min(1,W/vw,m?(H-pad*2)/700:9);
-    fr.style.width=vw+'px';fr.style.height=((H-pad*2)/s)+'px';fr.style.transform=`scale(${s})`;fr.style.left=m?((W-vw*s)/2)+'px':'0';fr.style.top=pad+'px'};
+  const fit=()=>{if(!fr)return;const W=v.clientWidth,H=v.clientHeight,m=mode==='m',vw=m?390:(W<700?1024:1280);fr.style.width=vw+'px';
+    const aw=Math.max(vw,fr.offsetWidth||vw);const s=Math.min(1,W/aw);
+    fr.style.height=(H/s)+'px';fr.style.transform=`scale(${s})`;fr.style.left='0';fr.style.top='0'};
   const stopAuto=()=>{if(auto){cancelAnimationFrame(auto);auto=null}};
   const build=()=>{f.innerHTML='';stopAuto();v.classList.toggle('mob',mode==='m');el.querySelectorAll('.lvs .lvb').forEach(b=>b.classList.toggle('on',b.dataset.m===mode));
     ld.classList.add('on');
     if(live){fr=document.createElement('iframe');fr.src=p.url;fr.title=DOM[k];fr.setAttribute('loading','lazy');fr.setAttribute('referrerpolicy','no-referrer-when-downgrade');
-      const done=()=>ld.classList.remove('on');fr.onload=done;setTimeout(done,9000);f.appendChild(fr);fit();return}
+      const done=()=>{ld.classList.remove('on');fit()};fr.onload=done;try{new ResizeObserver(fit).observe(fr)}catch(_){}setTimeout(done,9000);f.appendChild(fr);fit();return}
     fr=null;const sc=document.createElement('div');sc.className='lvsc';sc.tabIndex=0;const im=new Image();im.alt=DOM[k];im.draggable=false;
     im.src=`img/${mode==='m'?'mob':'pg'}-${k}.jpg`;im.onload=()=>{ld.classList.remove('on');
       if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
