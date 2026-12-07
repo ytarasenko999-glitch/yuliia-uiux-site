@@ -892,14 +892,6 @@ html.cc #cur{display:contents}
 #cur.dn.m-open .cr,#cur.dn.m-chat .cr{transform-origin:center;width:70px;height:70px;margin:-35px 0 0 -35px}
 .shb .x{margin-left:auto}
 
-/* hero: 3 cards */
-@media (min-width:810px){
- .mosaic.m3{grid-template-columns:438fr 214fr}
- .mosaic.m3 .r2{display:contents}
- .mosaic.m3 .mq{grid-column:1;grid-row:1}
- .mosaic.m3 .r2>.m:last-child{grid-column:2;grid-row:1}
- .mosaic.m3 .r2>.slides{grid-column:1/-1;grid-row:2}
-}
 
 </style>
 </head>
@@ -1171,7 +1163,7 @@ R.home=()=>{
   const sl=['beauty-lady','lagoda','del-olivo','code','plastiza'].map(id=>P.find(p=>p.id===id));
   return `<header class="hero" id="s-home"><div class="wrap"><div class="hl"><div class="t"><div><p class="avl ap"><i></i>${t('avail')}</p>${words(t('heroT'),'sw',.06,'h1')}${chars(t('heroP'))}</div><div class="ctas ap">${btn(t('start'),TG,'',1)}${btn(t('watch'),'#work','ghost')}</div></div>
   <div class="hb ap"><div class="tags"><p>${t('design')}</p><p>${t('nocode')}</p><p>${t('tgbots')}</p></div><div class="r"><p class="sm">2021 - 2026</p>${cp()}</div></div></div>
-  <div class="mosaic m3"><div class="m mq ap"><p class="qt">${(([x,...y])=>`${esc(x)}. <span>${esc(y.join('. '))}</span>`)(t('quote').split('. '))}</p><div class="me">${img('avatar',t('name'),false)}<div><p>${t('name')}</p><p class="mut">${t('role')}</p></div></div></div>
+  <div class="mosaic"><button class="m ap" type="button" data-open="beauty-lady">${img('hero-phone','Beauty Lady',false)}</button><div class="m mq ap"><p class="qt">${(([x,...y])=>`${esc(x)}. <span>${esc(y.join('. '))}</span>`)(t('quote').split('. '))}</p><div class="me">${img('avatar',t('name'),false)}<div><p>${t('name')}</p><p class="mut">${t('role')}</p></div></div></div>
   <div class="r2"><button class="m slides ap" type="button" data-open="${sl[0].id}" id="sld">${sl.map((p,i)=>`<img src="img/${p.k}-cover.jpg" alt="${esc(p[L].n)}" class="${i?'':'on'}" data-id="${p.id}" data-n="${esc(p[L].n)}" data-y="${p.y}">`).join('')}<div class="sh2"><div class="chip"><span id="sn">${esc(sl[0][L].n)}</span><span>/</span><span id="sy">${sl[0].y}</span></div></div></button><div class="m ap">${img('hero-portrait','',false)}</div></div></div></div></header>
   <section class="sec" id="s-about"><div class="wrap">
   <div class="ab2"><div class="stat k ap"><i class="glow"></i><div class="stt"><p class="n" data-to="99" data-s="%">0%</p><span class="pill">${t('stK1')}</span></div><p>${t('s1')}</p></div>
