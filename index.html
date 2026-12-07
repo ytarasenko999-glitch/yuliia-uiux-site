@@ -892,6 +892,15 @@ html.cc #cur{display:contents}
 #cur.dn.m-open .cr,#cur.dn.m-chat .cr{transform-origin:center;width:70px;height:70px;margin:-35px 0 0 -35px}
 .shb .x{margin-left:auto}
 
+/* hero: 3 cards */
+@media (min-width:810px){
+ .mosaic.m3{grid-template-columns:438fr 214fr}
+ .mosaic.m3 .r2{display:contents}
+ .mosaic.m3 .mq{grid-column:1;grid-row:1}
+ .mosaic.m3 .r2>.m:last-child{grid-column:2;grid-row:1}
+ .mosaic.m3 .r2>.slides{grid-column:1/-1;grid-row:2}
+}
+
 </style>
 </head>
 <body>
@@ -1162,13 +1171,13 @@ R.home=()=>{
   const sl=['beauty-lady','lagoda','del-olivo','code','plastiza'].map(id=>P.find(p=>p.id===id));
   return `<header class="hero" id="s-home"><div class="wrap"><div class="hl"><div class="t"><div><p class="avl ap"><i></i>${t('avail')}</p>${words(t('heroT'),'sw',.06,'h1')}${chars(t('heroP'))}</div><div class="ctas ap">${btn(t('start'),TG,'',1)}${btn(t('watch'),'#work','ghost')}</div></div>
   <div class="hb ap"><div class="tags"><p>${t('design')}</p><p>${t('nocode')}</p><p>${t('tgbots')}</p></div><div class="r"><p class="sm">2021 - 2026</p>${cp()}</div></div></div>
-  <div class="mosaic"><button class="m ap" type="button" data-open="beauty-lady">${img('hero-phone','Beauty Lady',false)}</button><div class="m mq ap"><p class="qt">${(([x,...y])=>`${esc(x)}. <span>${esc(y.join('. '))}</span>`)(t('quote').split('. '))}</p><div class="me">${img('avatar',t('name'),false)}<div><p>${t('name')}</p><p class="mut">${t('role')}</p></div></div></div>
+  <div class="mosaic m3"><div class="m mq ap"><p class="qt">${(([x,...y])=>`${esc(x)}. <span>${esc(y.join('. '))}</span>`)(t('quote').split('. '))}</p><div class="me">${img('avatar',t('name'),false)}<div><p>${t('name')}</p><p class="mut">${t('role')}</p></div></div></div>
   <div class="r2"><button class="m slides ap" type="button" data-open="${sl[0].id}" id="sld">${sl.map((p,i)=>`<img src="img/${p.k}-cover.jpg" alt="${esc(p[L].n)}" class="${i?'':'on'}" data-id="${p.id}" data-n="${esc(p[L].n)}" data-y="${p.y}">`).join('')}<div class="sh2"><div class="chip"><span id="sn">${esc(sl[0][L].n)}</span><span>/</span><span id="sy">${sl[0].y}</span></div></div></button><div class="m ap">${img('hero-portrait','',false)}</div></div></div></div></header>
   <section class="sec" id="s-about"><div class="wrap">
   <div class="ab2"><div class="stat k ap"><i class="glow"></i><div class="stt"><p class="n" data-to="99" data-s="%">0%</p><span class="pill">${t('stK1')}</span></div><p>${t('s1')}</p></div>
   <div class="whoc ap"><i class="glow"></i><div class="jt"><p class="lb">${t('whoS')}</p><span class="jn">${t('name')}</span></div><p class="wt">${esc(t('who1'))} <span>${esc(t('who2'))}</span> ${esc(t('who3'))}</p>
   <div class="mini"><div><p class="n" data-to="4" data-s="+">0+</p><p class="sm mut">${t('miniY')}</p></div><div class="ap">${btn(t('start'),TG,'',1)}</div></div></div></div>
-  <div class="cfw ap"><div class="cf jcf" id="jcf" tabindex="0" aria-roledescription="carousel">${[1,2,3].map(n=>`<div class="jc${n===2?' dark':''}"><i class="glow"></i><div class="jt"><p class="lb">${t('j'+n)}</p><span class="jn">0${n}</span></div><span class="jg">${I.ast}</span><p>${t('j'+n+'t')}</p></div>`).join('')}</div><div class="cfd" id="jcfd">${[1,2,3].map(n=>`<button type="button" data-i="${n-1}" aria-label="${esc(t('j'+n))}"></button>`).join('')}</div></div></div></section>
+  ${SHOW_J?`<div class="cfw ap"><div class="cf jcf" id="jcf" tabindex="0" aria-roledescription="carousel">${[1,2,3].map(n=>`<div class="jc${n===2?' dark':''}"><i class="glow"></i><div class="jt"><p class="lb">${t('j'+n)}</p><span class="jn">0${n}</span></div><span class="jg">${I.ast}</span><p>${t('j'+n+'t')}</p></div>`).join('')}</div><div class="cfd" id="jcfd">${[1,2,3].map(n=>`<button type="button" data-i="${n-1}" aria-label="${esc(t('j'+n))}"></button>`).join('')}</div></div>`:''}</div></section>
   <section class="sec" id="s-work"><div class="wrap">${sh('00/02',t('workS'),t('workT'),`<div class="slnav"><button class="sb" type="button" data-s="-1" aria-label="${t('prev')}"><span>${I.al}${I.al}</span></button><button class="sb" type="button" data-s="1" aria-label="${t('next')}"><span>${I.arr2}${I.arr2}</span></button></div>`)}<div class="cfw ap"><div class="cf" id="cf" tabindex="0" aria-roledescription="carousel">${P.map(wcard).join('')}</div><div class="cfd" id="cfd">${P.map((p,i)=>`<button type="button" data-i="${i}" aria-label="${esc(p[L].n)}"></button>`).join('')}</div></div></div></section>
   <section class="sec" id="s-services"><div class="wrap"><div class="sh sh2l ap"><div class="lt"><p class="lbl">${t('svcS')}</p><h2>${(([x,y])=>`${esc(x)}<br><span class="mt">${esc(y)}</span>`)(t('svcT2').split('|'))}</h2></div><div class="side"><p class="mut">${esc(t('svcP'))}</p>${btn(t('start'),TG,'',1)}</div></div>
   <div class="acc ap" id="acc">${SVC[L].map((s,i)=>svcItem(s,i,i===0)).join('')}</div></div></section>
@@ -1197,6 +1206,8 @@ ${hook(3)}<div class="svo ap"><p class="sm mut">${t('otherSvc')}</p><div class="
 </div>`};
 const PVS=[['bl'],['pl'],null];
 const DOM={ar:'artecon.es',bl:'beautylady.ua',pl:'plastiza.org',lagoda:'lagoda-site-mu.vercel.app',olivo:'del-olivo-delta.vercel.app',code:'code-matrix.space'};
+/* Journey cards (Мій шлях / Моя місія / Моя філософія) are hidden for now; set to true to show them again. Texts: T.*.j1..j3, j1t..j3t */
+const SHOW_J=false;
 const zz=ms=>new Promise(r=>setTimeout(r,ms));
 
 /* telegram bot mock */
