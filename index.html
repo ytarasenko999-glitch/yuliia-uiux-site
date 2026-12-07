@@ -870,6 +870,27 @@ html.mlock,html.mlock body{overflow:hidden}
 .wc .yr{align-self:flex-start;padding:5px 10px;border-radius:50px;background:var(--bg);font:500 12px/1 var(--fu);color:var(--mut);margin-bottom:-2px}
 .wc .mt .tx{gap:8px}
 
+/* custom cursor */
+#cur{display:none}
+html.cc,html.cc *{cursor:none!important}
+html.cc input,html.cc textarea,html.cc select,html.cc [contenteditable],html.cc iframe{cursor:auto!important}
+html.cc #cur{display:contents}
+#cur .cd,#cur .cr{position:fixed;left:0;top:0;pointer-events:none;will-change:transform;z-index:2147483000}
+#cur .cd{width:6px;height:6px;margin:-3px 0 0 -3px;border-radius:50%;background:#fff;mix-blend-mode:difference;transition:opacity .2s,width .25s,height .25s,margin .25s}
+#cur .cr{width:34px;height:34px;margin:-17px 0 0 -17px;border-radius:50%;border:1.5px solid #fff;mix-blend-mode:difference;display:grid;place-items:center;transition:width .35s var(--ease),height .35s var(--ease),margin .35s var(--ease),background .3s,border-color .3s,opacity .25s}
+#cur .cr b{font:600 12px/1 var(--fu);color:#fff;opacity:0;white-space:nowrap;transition:opacity .2s;letter-spacing:.01em}
+#cur.off .cd,#cur.off .cr{opacity:0}
+#cur.dn .cr{width:26px;height:26px;margin:-13px 0 0 -13px}
+#cur.m-link .cr{width:54px;height:54px;margin:-27px 0 0 -27px}
+#cur.m-link .cd{width:4px;height:4px;margin:-2px 0 0 -2px}
+#cur.m-open .cr,#cur.m-drag .cr,#cur.m-scroll .cr,#cur.m-chat .cr,#cur.m-copy .cr{width:84px;height:84px;margin:-42px 0 0 -42px;background:var(--vi);border-color:var(--vi);mix-blend-mode:normal;box-shadow:0 10px 30px rgba(139,92,246,.35)}
+#cur.m-drag .cr,#cur.m-scroll .cr{width:70px;height:70px;margin:-35px 0 0 -35px;background:rgba(17,17,17,.85);border-color:transparent;backdrop-filter:blur(6px);box-shadow:none}
+#cur.m-chat .cr,#cur.m-copy .cr{width:76px;height:76px;margin:-38px 0 0 -38px}
+#cur.m-open .cr b,#cur.m-drag .cr b,#cur.m-scroll .cr b,#cur.m-chat .cr b,#cur.m-copy .cr b{opacity:1}
+#cur.m-open .cd,#cur.m-drag .cd,#cur.m-scroll .cd,#cur.m-chat .cd,#cur.m-copy .cd{opacity:0}
+#cur.m-text .cd,#cur.m-text .cr,#cur.m-hide .cd,#cur.m-hide .cr{opacity:0}
+#cur.dn.m-open .cr,#cur.dn.m-chat .cr{transform-origin:center;width:70px;height:70px;margin:-35px 0 0 -35px}
+
 </style>
 </head>
 <body>
@@ -877,6 +898,7 @@ html.mlock,html.mlock body{overflow:hidden}
 <nav class="nav" id="nav"></nav>
 <main id="app"></main>
 <footer class="foot" id="foot"></footer>
+<div id="cur" aria-hidden="true"><i class="cd"></i><i class="cr"><b></b></i></div>
 <div class="ov" id="ov" aria-hidden="true">
   <div class="md" role="dialog" aria-modal="true" aria-labelledby="mT">
     <button class="x" id="mX" type="button" aria-label="Закрити"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M2 2l10 10M12 2 2 12"/></svg></button>
@@ -891,7 +913,7 @@ html.mlock,html.mlock body{overflow:hidden}
 const T={
 uk:{home:"Головна",tools:"Інструменти",process:"Процес",miniY:"роки в дизайні",miniP:"запущених проєктів",about:"Про мене",work:"Роботи",services:"Послуги",blog:"Блог",contact:"Контакти",contactMe:"Написати мені",menu:"Меню",close:"Закрити",
 heroT:"UI/UX дизайн і no-code розробка для digital-first епохи.",heroP:"Перетворюю складні ідеї на зрозумілі інтерфейси, що працюють на результат. Допомагаю брендам будувати змістовний зв’язок з аудиторією через продумані дизайн-системи.",
-start:"Обговорити проєкт",watch:"Дивитись портфоліо",branding:"Брендинг",design:"Дизайн",nocode:"No-code розробка",tgbots:"Telegram-боти",avail:"Доступна для співпраці",tGithub:"Код і версії",tVercel:"Хостинг і деплой",tSupabase:"Бази даних і акаунти",tTelegram:"Боти й сповіщення",tgBot:"бот",tgOnline:"онлайн",
+start:"Обговорити проєкт",watch:"Дивитись портфоліо",branding:"Брендинг",design:"Дизайн",nocode:"No-code розробка",curOpen:"Відкрити",curDrag:"Гортай",curScroll:"Гортай",curChat:"Написати",curCopy:"Копіювати",tgbots:"Telegram-боти",avail:"Доступна для співпраці",tGithub:"Код і версії",tVercel:"Хостинг і деплой",tSupabase:"Бази даних і акаунти",tTelegram:"Боти й сповіщення",tgBot:"бот",tgOnline:"онлайн",
 quote:"Дизайн — це не лише те, як він виглядає, а й те, як він працює. Кожен проєкт починається з глибокої стратегії й закінчується відчутним результатом.",name:"Юлія Тарасенко",role:"UI/UX дизайнерка",
 aboutS:"Про мене",aboutT:"UI/UX дизайнерка|зі стратегічним мисленням.",aboutP:"Поєдную складні бізнес-цілі та інтуїтивні потреби користувачів через продуманий дизайн і чітку візуальну айдентику.",
 s1:"Задоволених клієнтів у цифрових продуктах і брендингу. Я фокусуюсь на конверсії та зручності — не лише на естетиці.",s2:"Роки в дизайні. Працюю зі стартапами й сталими бізнесами, створюючи візуальну мову, яка резонує та масштабується.",s3:"Запущених проєктів — від лендингів до інтернет-магазинів і веб-сервісів.",stK1:"Клієнти",stK2:"Досвід",stK3:"Проєкти",more:"Більше про мене",
@@ -919,7 +941,7 @@ legalE:"/Ліцензії та повідомлення",updated:"Оновлен
 nf:"Вибачте, такої сторінки зараз немає.",nf2:"Сторінка, яку ви шукаєте, не існує або була переміщена.",back:"На головну",langL:"Мова"},
 en:{home:"Home",tools:"Tools",process:"Process",miniY:"years in design",miniP:"projects launched",about:"About",work:"Work",services:"Services",blog:"Blog",contact:"Contact",contactMe:"Contact me",menu:"Menu",close:"Close",
 heroT:"UI/UX Design & No-code Development for the digital-first era.",heroP:"Transforming complex ideas into intuitive, high-impact interfaces. I help brands build meaningful connections with their audience through thoughtful design systems.",
-start:"Start your project",watch:"Watch portfolio",branding:"Branding",design:"Design",nocode:"No-code development",tgbots:"Telegram bots",avail:"Available for work",tGithub:"Code & versions",tVercel:"Hosting & deploys",tSupabase:"Databases & auth",tTelegram:"Bots & notifications",tgBot:"bot",tgOnline:"online",
+start:"Start your project",watch:"Watch portfolio",branding:"Branding",design:"Design",nocode:"No-code development",curOpen:"Open",curDrag:"Drag",curScroll:"Scroll",curChat:"Message",curCopy:"Copy",tgbots:"Telegram bots",avail:"Available for work",tGithub:"Code & versions",tVercel:"Hosting & deploys",tSupabase:"Databases & auth",tTelegram:"Bots & notifications",tgBot:"bot",tgOnline:"online",
 quote:"Design is not just what it looks like; it’s how it works. Every project starts with a deep strategy and ends with a measurable impact.",name:"Yuliia Tarasenko",role:"UI/UX designer",
 aboutS:"About me",aboutT:"UI/UX Designer|with a strategic edge.",aboutP:"I bridge the gap between complex business goals and intuitive user needs through purposeful design and clear visual identity.",
 s1:"Client satisfaction rate across diverse digital products and branding systems. I focus on conversion and usability — not just aesthetics.",s2:"Years of experience in the design industry. Working with startups and established businesses to create visual languages that resonate and scale.",s3:"Projects launched — from landing pages to online stores and web services.",stK1:"Clients",stK2:"Experience",stK3:"Projects",more:"More about me",
@@ -1070,6 +1092,7 @@ apprL:["**Interactive matrix:** every position is clickable and opens its interp
 takeL:["**Building for yourself is the best school:** from idea and design to database and deployment.","**A free core attracts:** the main value is available without sign-up.","**Launch in stages:** Ukrainian and manual subscriptions first, payments and more languages next."]}}
 ];
 
+const PORD=['bl','pl','lagoda','olivo','ar','code'];P.sort((a,b)=>PORD.indexOf(a.k)-PORD.indexOf(b.k));
 const LEGAL={
 privacy:{uk:{t:"Політика конфіденційності",b:[["h3","Вступ"],["p","Ласкаво просимо на сайт-портфоліо Юлії Тарасенко. Я ціную вашу приватність і дбаю про безпеку ваших даних. Ця політика пояснює, яку інформацію я можу отримувати, коли ви користуєтеся сайтом або звертаєтеся до мене, і як я її використовую."],["h3","Яку інформацію я отримую"],["ul",["**Контактні дані:** ім’я, email, нікнейм у Telegram чи номер телефону — лише якщо ви самі надсилаєте їх, коли звертаєтеся щодо співпраці.","**Дані про використання:** знеособлена технічна інформація — тип браузера, пристрій, відвідані сторінки, — якщо на сайті ввімкнено аналітику.","**Налаштування:** вибрана мова інтерфейсу зберігається у вашому браузері, щоб наступного разу сайт відкрився нею ж."]],["h3","Як я використовую інформацію"],["p","Отримані дані я використовую для таких цілей:"],["ul",["Відповісти на ваш запит і обговорити проєкт","Надавати й покращувати свої послуги","Аналізувати, як люди користуються сайтом, щоб зробити його зручнішим"]],["h3","Передача даних"],["p","Я не продаю й не передаю ваші дані третім особам, окрім таких випадків:"],["ul",["За вашою згодою або на ваше прохання","Щоб виконати вимоги закону чи відповісти на законний запит","Сервісам, які забезпечують роботу сайту (хостинг, аналітика), — у межах, необхідних для їхньої роботи"]],["h3","Безпека даних"],["p","Я вживаю розумних заходів, щоб захистити ваші дані від несанкціонованого доступу, зміни чи знищення. Однак жоден спосіб передачі даних через інтернет чи їх зберігання не є на 100% безпечним."],["h3","Ваші права"],["p","Ви маєте право:"],["ul",["Дізнатися, які ваші дані я маю, і оновити їх","Попросити видалити ваші дані","Відмовитися від будь-яких повідомлень від мене"]],["h3","Зміни до політики"],["p","Я можу періодично оновлювати цю політику. Актуальна версія завжди доступна на цій сторінці."],["h3","Контакти"],["p","Якщо у вас є питання щодо цієї політики, напишіть мені на ytarasenko999@gmail.com або в Telegram @yuliia_uiux."]]},
 en:{t:"Privacy Policy",b:[["h3","Introduction"],["p","Welcome to Yuliia Tarasenko’s portfolio website. I value your privacy and care about the security of your data. This policy explains what information I may receive when you use the site or contact me, and how I use it."],["h3","Information I Collect"],["ul",["**Contact details:** your name, email, Telegram handle or phone number — only if you send them yourself when reaching out about a project.","**Usage data:** anonymised technical information such as browser type, device and pages visited, if analytics is enabled on the site.","**Preferences:** your chosen interface language is stored in your browser so the site opens in it next time."]],["h3","How I Use Your Information"],["p","I use the information I receive for the following purposes:"],["ul",["Replying to your enquiry and discussing your project","Providing and improving my services","Understanding how the site is used to make it more convenient"]],["h3","Data Sharing and Disclosure"],["p","I do not sell or share your data with third parties, except:"],["ul",["With your consent or at your direction","To comply with legal obligations or respond to lawful requests","With services that run the site (hosting, analytics), only as far as needed for them to work"]],["h3","Data Security"],["p","I take reasonable measures to protect your data from unauthorised access, alteration or destruction. However, no method of transmission over the internet or electronic storage is 100% secure."],["h3","Your Rights"],["p","You have the right to:"],["ul",["Know what data I hold about you and update it","Request the deletion of your data","Opt out of any messages from me"]],["h3","Changes to This Policy"],["p","I may update this policy from time to time. The current version is always available on this page."],["h3","Contact"],["p","If you have any questions about this policy, email me at ytarasenko999@gmail.com or message @yuliia_uiux on Telegram."]]}},
@@ -1376,6 +1399,30 @@ document.addEventListener('click',e=>{
 window.addEventListener('hashchange',()=>{closeM();closeSheet();menu(false);render()});
 document.addEventListener('click',e=>{const l=e.target.closest('a[href^="#"]');if(l&&l.getAttribute('href')===location.hash){e.preventDefault();render()}});
 render();
+
+/* custom cursor */
+(()=>{if(!matchMedia('(hover: hover) and (pointer: fine)').matches)return;
+const cur=document.getElementById('cur');if(!cur)return;const dot=cur.querySelector('.cd'),ring=cur.querySelector('.cr'),lab=ring.querySelector('b');
+document.documentElement.classList.add('cc');
+let x=-100,y=-100,rx=-100,ry=-100,shown=false,mode='',RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const MODES=[
+ ['.cf .wc','open','curOpen'],['.cf','drag','curDrag'],
+ ['.lvsc,.tgm','scroll','curScroll'],
+ ['.hkb,.tgl,a[href*="t.me"]','chat','curChat'],
+ ['[data-cp]','copy','curCopy'],
+ ['input,textarea,select,[contenteditable]','text',null],
+ ['iframe','hide',null],
+ ['a,button,[role=button],.ttl,label,.sb,.lvb','link',null]];
+const setMode=(m,k)=>{if(m===mode)return;mode=m;cur.className=(m?'m-'+m:'')+(shown?'':' off');lab.textContent=k?t(k):''};
+document.addEventListener('mousemove',e=>{x=e.clientX;y=e.clientY;if(!shown){shown=true;rx=x;ry=y;cur.classList.remove('off')}},{passive:true});
+document.addEventListener('mouseover',e=>{const el=e.target;for(const [sel,m,k] of MODES){if(el.closest&&el.closest(sel)){setMode(m,k);return}}setMode('',null)});
+document.addEventListener('mouseleave',()=>{shown=false;cur.classList.add('off')});
+document.addEventListener('mousedown',()=>cur.classList.add('dn'));document.addEventListener('mouseup',()=>cur.classList.remove('dn'));
+window.addEventListener('blur',()=>{shown=false;cur.classList.add('off')});
+const loop=()=>{const k=RM?1:.2;rx+=(x-rx)*k;ry+=(y-ry)*k;dot.style.transform=`translate(${x}px,${y}px)`;ring.style.transform=`translate(${rx}px,${ry}px)`;requestAnimationFrame(loop)};loop();
+cur.classList.add('off');
+})();
+
 }
 
 </script>
