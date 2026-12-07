@@ -810,6 +810,18 @@ html.mlock,html.mlock body{overflow:hidden}
 .lvv.mob .lvsc img{max-width:none;width:min(300px,70%)}
 @container (max-width:420px){.lv .pvd{display:none}}
 .si .im.lv{container-type:inline-size}
+/* preview polish */
+.lvsc{scrollbar-width:none;transition:opacity .45s var(--ease2);cursor:grab}
+.lvsc::-webkit-scrollbar{display:none}
+.lvsc.fade{opacity:0}
+.lvpr{position:absolute;left:0;right:0;bottom:0;height:3px;background:var(--vi);transform-origin:0 50%;transform:scaleX(0);z-index:2;pointer-events:none;opacity:.85}
+.lvv{box-shadow:inset 0 0 0 1px rgba(0,0,0,.05)}
+.si .im.lv .lvh{display:none}
+.si .im.lv{padding:8px 8px 8px}
+.si .im.lv .lvv{aspect-ratio:16/11}
+.lvf iframe{transition:opacity .3s}
+.si .im.lv .lvsc img,.lv .lvsc img{height:auto!important;object-fit:initial!important;transform:none!important;transition:none!important}
+.si:hover .im.lv img{transform:none!important}
 
 </style>
 </head>
@@ -1141,13 +1153,22 @@ function initLV(){document.querySelectorAll('.lv:not([data-run])').forEach(el=>{
       const done=()=>ld.classList.remove('on');fr.onload=done;setTimeout(done,9000);f.appendChild(fr);fit();return}
     fr=null;const sc=document.createElement('div');sc.className='lvsc';sc.tabIndex=0;const im=new Image();im.alt=DOM[k];im.draggable=false;
     im.src=`img/${mode==='m'?'mob':'pg'}-${k}.jpg`;im.onload=()=>{ld.classList.remove('on');
-      if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;let last=0,y=0,wait=performance.now()+1200,dir=1;
-      const step=ts=>{if(!el.isConnected)return;if(ts>wait){const max=sc.scrollHeight-sc.clientHeight;y+=dir*(ts-(last||ts))*0.035;
-        if(y>=max){y=max;dir=-1;wait=ts+1600}else if(y<=0){y=0;dir=1;wait=ts+1600}sc.scrollTop=y}last=ts;auto=requestAnimationFrame(step)};auto=requestAnimationFrame(step)};
-    ['wheel','touchstart','pointerdown','keydown'].forEach(ev=>sc.addEventListener(ev,stopAuto,{passive:true}));
+      if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+      let y=0,last=0,phase='hold',until=performance.now()+1600;
+      const bar=document.createElement('i');bar.className='lvpr';f.appendChild(bar);
+      const step=ts=>{if(!el.isConnected)return;const max=sc.scrollHeight-sc.clientHeight;const dt=last?ts-last:0;last=ts;
+        if(!el._vis){if(el._reset){y=0;sc.scrollTop=0;phase='hold';until=ts+1600;el._reset=false}}
+        else if(sc.matches(':hover')||ts<(sc._idle||0)){y=sc.scrollTop}
+        else if(phase==='hold'){if(ts>until)phase='down'}
+        else if(phase==='down'){y=Math.min(max,y+dt*0.12);sc.scrollTop=y;if(y>=max){phase='end';until=ts+1800}}
+        else if(phase==='end'){if(ts>until){sc.classList.add('fade');phase='fade';until=ts+450}}
+        else if(phase==='fade'){if(ts>until){y=0;sc.scrollTop=0;sc.classList.remove('fade');phase='hold';until=ts+1600}}
+        bar.style.transform=`scaleX(${max>0?sc.scrollTop/max:0})`;auto=requestAnimationFrame(step)};
+      auto=requestAnimationFrame(step)};
+    ['wheel','touchstart','pointerdown','keydown'].forEach(ev=>sc.addEventListener(ev,()=>{sc._idle=performance.now()+6000},{passive:true}));
     sc.appendChild(im);f.appendChild(sc)};
   new ResizeObserver(fit).observe(v);
-  const io=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)&&!started){started=true;build();io.disconnect()}},{rootMargin:'200px'});io.observe(el);
+  const io=new IntersectionObserver(es=>{const on=es.some(e=>e.isIntersecting&&e.intersectionRatio>.35&&e.boundingClientRect.height>40);if(on&&!started){started=true;build()}if(!on&&el._vis)el._reset=true;el._vis=on},{threshold:[0,.35,.6]});io.observe(el);
   el.addEventListener('click',e=>{const b=e.target.closest('.lvb');if(!b||b.tagName==='A')return;e.stopPropagation();
     if(b.classList.contains('lvr')){build();return}if(b.dataset.m&&b.dataset.m!==mode){mode=b.dataset.m;build()}});
 })}
