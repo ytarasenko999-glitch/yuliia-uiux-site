@@ -1,0 +1,1293 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Юлія Тарасенко · UI/UX дизайнерка</title>
+<meta name="description" content="Портфоліо UI/UX дизайнерки Юлії Тарасенко: сайти, інтернет-магазини та веб-сервіси.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;700&family=Manrope:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+/*
+VOICE: the Framer portfolio of @yuliia_uiux, one-to-one — calm, airy, black on soft grey.
+IDEA: a designer's studio sheet — white cards on #f5f5f5 with crisp numbered sections (00/01…).
+PICTURE: real device mockups of the live projects, the hero mosaic and the work ticker.
+COLOUR and TYPE: #f5f5f5 ground, #000 ink, #5a5a5a muted, white cards; Lufga→Onest for text, Manrope for UI.
+LAYOUT: fixed nav, numbered sections in a 1440 container, 1200 / 810 breakpoints like the Framer file.
+*/
+:root{--bg:#f5f5f5;--ink:#000;--mut:#5a5a5a;--card:#fff;--line:rgba(0,0,0,.1);--ease:cubic-bezier(.59,.25,.12,1.17);--ease2:cubic-bezier(.44,0,.56,1);
+--fh:"Lufga","Onest",system-ui,sans-serif;--fu:"Manrope",system-ui,sans-serif;--pad:40px;--sec:100px}
+:root[data-theme=dark]{color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.4 var(--fh);overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3,h4,h5,h6,p{margin:0}
+h1{font:500 48px/1.2 var(--fh)}h2{font:500 44px/1.2 var(--fh)}h3{font:400 36px/1.2 var(--fh)}h4{font:400 28px/1.2 var(--fh)}h6{font:500 20px/1.2 var(--fh)}
+a{color:inherit;text-decoration:none}img{display:block;max-width:100%}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+:focus-visible{outline:2px solid #000;outline-offset:3px;border-radius:6px}
+.mut{color:var(--mut)}.sm{font-size:14px;line-height:1.4}
+.wrap{width:100%;max-width:1440px;margin:0 auto}
+.sec{padding:var(--sec) var(--pad);display:flex;justify-content:center}
+.sec>.wrap{display:flex;flex-direction:column;gap:64px}
+
+/* nav */
+.nav{position:fixed;inset:0 0 auto;z-index:40;background:var(--bg);padding:20px var(--pad)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:20px;height:37px}
+.logo{font:400 16px/1.2 var(--fh);width:170px}
+.links{display:flex;gap:30px;align-items:center}
+.links a{font:500 16px/1.2 var(--fu);display:flex;align-items:center;gap:3px;transition:color .3s}
+.links a::before{content:"";width:4px;height:4px;border-radius:50%;background:var(--mut);display:none}
+.links a.on{color:var(--mut)}.links a.on::before{display:block}
+.links a:hover{color:var(--mut)}
+.nr{display:flex;align-items:center;gap:10px;justify-content:flex-end;width:auto}
+.lang{display:flex;gap:2px;background:#e9e9e9;border-radius:8px;padding:3px}
+.lang button{font:600 12px/1 var(--fu);padding:8px 9px;border-radius:6px;color:var(--mut);transition:.25s}
+.lang button[aria-pressed=true]{background:#fff;color:#000;box-shadow:0 1px 2px rgba(0,0,0,.08)}
+.mbtn{display:none;align-items:center;gap:6px;font:500 16px/1.2 var(--fu)}
+.burg{width:16px;height:14px;position:relative}
+.burg i{position:absolute;left:0;right:0;height:1.5px;background:#000;transition:transform .35s var(--ease2),opacity .2s,top .35s var(--ease2)}
+.burg i:nth-child(1){top:1px}.burg i:nth-child(2){top:6px}.burg i:nth-child(3){top:11px}
+.nav.open .burg i:nth-child(1){top:6px;transform:rotate(45deg)}.nav.open .burg i:nth-child(2){opacity:0}.nav.open .burg i:nth-child(3){top:6px;transform:rotate(-45deg)}
+.nav .mpanel{display:none}
+
+/* buttons: text roll + dot */
+.btn{display:inline-flex;align-items:center;gap:10px;padding:10px 16px;border-radius:8px;background:#000;color:#fff;font:500 14px/1.2 var(--fu);white-space:nowrap;border:1px solid #000;overflow:hidden;height:37px;flex:none}
+.btn.ghost{background:transparent;color:#000}
+.roll{display:block;height:17px;overflow:hidden}
+.roll>span{display:block;transition:transform .5s var(--ease2)}
+.roll>span>span{display:block;height:17px;line-height:17px}
+.btn:hover .roll>span{transform:translateY(-17px)}
+.dot{width:8px;height:8px;border-radius:50%;background:currentColor;opacity:.75;transition:transform .4s var(--ease2),opacity .3s}
+.btn.ghost .dot{display:none}
+.btn:hover .dot{transform:scale(1.3);opacity:1}
+
+/* arrow circle */
+.arr{width:22px;height:22px;border-radius:50%;background:#000;color:#fff;display:grid;place-items:center;opacity:.75;overflow:hidden;position:relative;flex:none;transition:opacity .3s}
+.arr svg{width:11px;height:11px;position:absolute;transition:transform .45s var(--ease2)}
+.arr svg+svg{transform:translate(-160%,160%)}
+.hv:hover .arr{opacity:1}.hv:hover .arr svg:first-child{transform:translate(160%,-160%)}.hv:hover .arr svg+svg{transform:none}
+.arr.sm2{width:15px;height:15px}.arr.sm2 svg{width:9px;height:9px}
+.arr.ln{background:transparent;color:#000;opacity:0}.hv:hover .arr.ln{opacity:1}
+.tl{display:inline-flex;align-items:center;gap:5px;font:500 14px/1.2 var(--fu)}
+
+/* section head */
+.sh{display:flex;gap:20px;padding-top:44px;position:relative;align-items:flex-start}
+.sh::before{content:"";position:absolute;left:0;right:0;top:0;height:1px;background:var(--line)}
+.sh .num{width:265px;display:flex;align-items:center;gap:10px;flex:none}
+.plus{width:22px;height:22px;border-radius:50%;background:#000;display:grid;place-items:center;flex:none}
+.plus svg{width:12px;height:12px}
+.sh .bd{flex:1;display:flex;flex-direction:column;gap:20px}
+.sh .row{display:flex;justify-content:space-between;align-items:flex-end;gap:80px}
+.sh h2{max-width:465px}.sh .row>p{max-width:265px}
+.sh.c{justify-content:center;text-align:center;padding-top:0}.sh.c::before{display:none}
+
+/* page head (inner pages) */
+.ph{display:flex;justify-content:space-between;align-items:flex-end;gap:40px}
+.ph .l{display:flex;flex-direction:column;gap:10px;max-width:792px}
+.ph .r{width:432px;display:flex;flex-direction:column;gap:30px;align-items:flex-start}
+.ph .r p{color:var(--mut)}
+.top{padding-top:177px}
+
+/* hero */
+.hero{padding:137px var(--pad) 100px;display:flex;justify-content:center}
+.hero .wrap{display:flex;justify-content:space-between;align-items:center;gap:40px}
+.hl{width:547px;display:flex;flex-direction:column;gap:150px;flex:none}
+.hl .t{display:flex;flex-direction:column;gap:50px}
+.hl .t>div:first-child{display:flex;flex-direction:column;gap:20px}
+.hl .t p{color:var(--mut)}
+.ctas{display:flex;gap:10px;flex-wrap:wrap}
+.hb{display:flex;justify-content:space-between;align-items:flex-end}
+.hb .tags{display:flex;flex-direction:column;gap:10px;color:var(--mut)}
+.hb .r{display:flex;flex-direction:column;gap:10px;align-items:flex-end}
+.mosaic{width:662px;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:271px 271px;gap:10px}
+.mosaic .m{border-radius:15px;overflow:hidden;position:relative;background:#e8e8e8}
+.mosaic img{width:100%;height:100%;object-fit:cover}
+.mq{background:#fff!important;padding:20px;display:flex;flex-direction:column;justify-content:space-between}
+.mq p{color:rgba(0,0,0,.6)}
+.me{display:flex;gap:10px;align-items:center}.me img{width:44px;height:44px;border-radius:50%}
+.r2{grid-column:1/-1;display:grid;grid-template-columns:438fr 214fr;gap:10px}
+.slides img{position:absolute;inset:0;opacity:0;transition:opacity 1s var(--ease2),transform 6s linear;transform:scale(1.04)}
+.slides img.on{opacity:1;transform:scale(1)}
+.slides .sh2{position:absolute;inset:0;background:rgba(0,0,0,.2);display:flex;justify-content:flex-end;align-items:flex-start;padding:20px}
+.chip{background:rgba(255,255,255,.2);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);color:#fff;border-radius:8px;padding:8px 16px;display:flex;gap:3px}
+
+/* about block (home) */
+.ab{display:flex;gap:20px}
+.ab>div{flex:1;display:flex;gap:20px}
+.ab .c1{display:flex;gap:20px}
+.ab .tall{flex:1;border-radius:15px;overflow:hidden;height:670px}
+.ab .tall img,.ab .wide img{width:100%;height:100%;object-fit:cover;transition:transform .8s var(--ease2)}
+.ab .tall:hover img{transform:scale(1.03)}
+.stack{flex:1;display:flex;flex-direction:column;gap:20px}
+.stat{border-radius:15px;padding:25px;display:flex;flex-direction:column;justify-content:space-between;height:325px;background:#fff}
+.stat .n{font:500 44px/1.2 var(--fh)}
+.stat.k{background:#000;color:#fff}.stat.g{background:rgba(0,0,0,.05)}
+.ab .c2{flex-direction:column}
+.ab .wide{border-radius:15px;overflow:hidden;height:325px}
+.ab .row{display:flex;gap:20px;align-items:flex-end}
+.ab .row .stat{width:370px;flex:none}
+.ab .row>div:last-child{flex:1;display:flex;justify-content:flex-end}
+
+/* services accordion */
+.acc{display:flex;flex-direction:column}
+.si{border-radius:15px;padding:50px 0;display:flex;gap:20px;align-items:flex-start;transition:background .5s var(--ease2),padding .5s var(--ease2)}
+.si.open{background:#fff;padding:50px 30px}
+.si .no{width:170px;display:flex;gap:0;align-items:flex-start;flex:none}
+.si .no svg{width:14px;height:14px;margin-right:0;opacity:0;transition:opacity .3s}
+.si.open .no svg,.svc-page .si .no svg{opacity:1}
+.si .mid{flex:1;display:flex;gap:20px;min-width:0}.si:not(.open) .mid{gap:0}
+.si .mc{flex:1;max-width:586px;display:flex;flex-direction:column}
+.si .hid{display:grid;grid-template-rows:0fr;transition:grid-template-rows .6s var(--ease2),opacity .4s;opacity:0}
+.si.open .hid{grid-template-rows:1fr;opacity:1}
+.si .hid>div{overflow:hidden;min-height:0;display:flex;flex-direction:column;gap:30px}.si .mc .hid>div>:first-child{margin-top:30px}
+.si .im{border-radius:10px;overflow:hidden;aspect-ratio:586/330}
+.si .im img{width:100%;height:100%;object-fit:cover}
+.si .inc{width:428px;flex:none}.si .inc>div{gap:20px}
+.chips{display:flex;flex-wrap:wrap;gap:10px}
+.chips span{background:var(--bg);border-radius:50px;padding:6px 12px;font-size:14px;line-height:1.4}
+.tg{width:34px;height:34px;border-radius:50%;border:1px solid #000;display:grid;place-items:center;flex:none;transition:background .4s,color .4s,transform .5s var(--ease2)}
+.tg svg{width:16px;height:16px}
+.si.open .tg{background:#000;color:#fff;transform:rotate(45deg)}
+.si>button.head{all:unset}
+.si .ttl{cursor:pointer}
+
+/* work cards */
+.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.wc{background:#fff;border-radius:15px;overflow:hidden;display:flex;flex-direction:column;cursor:pointer;text-align:left;width:100%}
+.wc .im{height:483px;overflow:hidden;border-radius:15px;background:#eaeaea}
+.wc .im img{width:100%;height:100%;object-fit:cover;transition:transform .8s var(--ease2)}
+.wc:hover .im img{transform:scale(1.04)}
+.wc .mt{display:flex;gap:20px;padding:15px 20px;align-items:flex-start}
+.wc .mt .y{width:38px;flex:none}
+.wc .mt .tx{flex:1;display:flex;flex-direction:column;gap:10px}
+.st{display:inline-flex;align-items:center;gap:6px;font-size:13px;color:var(--mut)}
+.st::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--c)}
+
+/* blog cards */
+.bc{background:#fff;border-radius:15px;padding:10px;display:flex;flex-direction:column;gap:10px}
+.bc .im{height:345px;border-radius:15px;overflow:hidden}
+.bc .im img{width:100%;height:100%;object-fit:cover;transition:transform .8s var(--ease2)}
+.bc:hover .im img{transform:scale(1.05)}
+.bc .bt{padding:15px;display:flex;flex-direction:column;gap:20px}
+.bc .bt>div{display:flex;flex-direction:column;gap:10px}
+.clamp{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+
+/* CTA + ticker */
+.cta .wrap{gap:50px;align-items:center}
+.cta .cin{max-width:550px;display:flex;flex-direction:column;gap:30px;align-items:center;text-align:center}
+.cta .cin>div{display:flex;flex-direction:column;gap:20px;align-items:center}
+.cta .cin p{max-width:440px}
+.lab{display:flex;gap:10px;align-items:center}
+.tick{width:100%;overflow:hidden;-webkit-mask:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
+.tick ul{display:flex;gap:10px;margin:0;padding:0;list-style:none;width:max-content;animation:tk 45s linear infinite}
+.tick:hover ul{animation-play-state:paused}
+.tick li{width:250px;height:250px;border-radius:15px;overflow:hidden;flex:none}
+.tick img{width:100%;height:100%;object-fit:cover}
+@keyframes tk{to{transform:translateX(calc(-50% - 5px))}}
+
+/* footer */
+.foot{padding:100px 10px 20px;display:flex;justify-content:center}
+.foot .wrap{border-radius:15px;padding:50px 30px;display:flex;flex-direction:column;gap:50px}
+.fr{display:flex;justify-content:space-between;gap:40px}
+.fl{width:400px;display:flex;flex-direction:column;gap:20px}
+.fl p{max-width:320px}
+.fc{display:flex;gap:50px}
+.fc>div{display:flex;flex-direction:column;gap:10px}
+.fc ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
+.fc .ct{display:flex;flex-direction:column;gap:5px}
+
+/* about page */
+.who{display:flex;gap:30px;align-items:flex-start;max-width:825px}
+.who .dv{width:83px;height:33px;display:flex;align-items:center;flex:none}.who .dv i{display:block;width:100%;height:1px;background:#000}
+.who p{font:400 28px/1.2 var(--fh)}.who p span{color:rgba(0,0,0,.5)}
+.cards3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.cards3>div{background:#fff;border-radius:15px;padding:25px;height:300px;display:flex;flex-direction:column;justify-content:space-between}
+.cards3 .lb{font:500 16px/1.2 var(--fu);color:var(--mut)}
+.tools{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+.tool{background:rgba(255,255,255,.8);border-radius:10px;padding:24px 8px;display:flex;flex-direction:column;gap:24px;align-items:center;text-align:center;transition:transform .5s var(--ease2),background .3s}
+.tool:hover{transform:translateY(-4px);background:#fff}
+.tool img{width:44px;height:44px;border-radius:8px;box-shadow:0 4px 4px rgba(0,0,0,.25)}
+.tool>div{display:flex;flex-direction:column;gap:4px}
+.bars{display:flex;flex-direction:column;gap:12px;padding-bottom:24px}
+.bar{display:flex;align-items:center;gap:10px}
+.bar>p{width:144px;flex:none}.bar>p:last-child{text-align:right}
+.track{flex:1;height:16px;border-radius:8px;background:#f8f8ff;overflow:hidden}
+.track i{display:block;height:100%;width:0;border-radius:8px;background:linear-gradient(90deg,#c893fd,#93fdeb);transition:width 1.6s var(--ease2)}
+
+/* process cards */
+.g4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
+.pc{background:#fff;border-radius:15px;padding:25px;height:300px;display:flex;flex-direction:column;justify-content:space-between}
+.pc .hd{display:flex;gap:20px;justify-content:space-between}
+.pc .hd>div{display:flex;flex-direction:column;gap:5px}
+.pc h6{font-size:18px}
+.pc .ar{width:18px;height:18px;border-radius:50%;background:#000;color:#fff;display:grid;place-items:center;flex:none}.pc .ar svg{width:9px;height:9px}
+.pc>p{color:rgba(0,0,0,.6)}
+
+/* case page */
+.ch{display:flex;gap:50px;align-items:stretch}
+.ch .im{width:886px;max-width:62%;height:664px;border-radius:15px;overflow:hidden;flex:none}
+.ch .im img{width:100%;height:100%;object-fit:cover}
+.ch .tx{flex:1;display:flex;flex-direction:column;justify-content:space-between}
+.ch .tx>div{display:flex;flex-direction:column;gap:20px}
+.tags{display:flex;gap:20px;flex-wrap:wrap}
+.ap2{display:flex;gap:100px}
+.facts{width:670px;display:grid;grid-template-columns:1fr 1fr;gap:50px;flex:none;align-content:start}
+.facts>div{display:flex;flex-direction:column;gap:10px}
+.facts .full{grid-column:1/-1}
+.big{display:flex;align-items:flex-end;gap:5px}.big b{font:500 48px/1.2 var(--fh)}.big span{color:var(--mut);padding-bottom:10px}
+.facts>div.dur{gap:0}
+.ap2>p{max-width:503px}
+.gal{display:flex;flex-direction:column;gap:20px}
+.gal .r{display:flex;gap:20px}
+.gal .r>div{border-radius:15px;overflow:hidden;height:401px;background:#e6e6e6}
+.gal .r>div img{width:100%;height:100%;object-fit:cover;transition:transform .8s var(--ease2)}
+.gal .r>div:hover img{transform:scale(1.03)}
+.gal .a>div:first-child{flex:532}.gal .a>div:last-child{flex:888}
+.gal .b>div{flex:1;height:358px}
+.cl{display:flex;gap:100px;align-items:stretch}
+.cl>div:first-child{flex:1;display:flex;flex-direction:column;gap:20px;padding-top:44px;position:relative}
+.cl>div:first-child::before{content:"";position:absolute;left:0;right:0;top:0;height:1px;background:var(--line)}
+.cl .pic{flex:1;border-radius:15px;overflow:hidden;min-height:475px}
+.cl .pic img{width:100%;height:100%;object-fit:cover}
+.cl .pic.t{min-height:700px}
+.blk{display:flex;flex-direction:column;gap:10px}
+.blk h6{color:var(--mut)}
+.rich p+ul,.rich ul+p{margin-top:0}
+.rich ul{margin:0;padding-left:20px}
+.rich li{margin:0}
+.rich strong{font-weight:700}
+
+/* post page */
+.post{max-width:850px;margin:0 auto;display:flex;flex-direction:column;gap:30px}
+.post .meta{display:flex;gap:20px}.post .meta>div{flex:1;display:flex;flex-direction:column;gap:10px}
+.cover{width:100%;height:771px;border-radius:15px;overflow:hidden}.cover img{width:100%;height:100%;object-fit:cover}
+.body{max-width:850px;margin:0 auto;width:100%}
+.body p{margin:0 0 22px}
+.body h5{font:700 24px/1.2 var(--fu);margin:40px 0 20px}
+.body h3{font:400 36px/1.2 var(--fh);margin:40px 0 20px}.body>h3:first-child{margin-top:0}
+.body ul{margin:0 0 22px;padding-left:20px}
+.body li p{margin:0}
+.legal .post{text-align:center}
+
+/* 404 */
+.nf{min-height:70vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:20px}
+.nf .n{font:500 160px/1 var(--fh);letter-spacing:-.04em}
+
+/* modal */
+.ov{position:fixed;inset:0;z-index:60;background:rgba(0,0,0,.45);backdrop-filter:blur(6px);display:none;align-items:center;justify-content:center;padding:24px}
+.ov.on{display:flex;animation:fd .3s var(--ease2)}
+@keyframes fd{from{opacity:0}}
+.md{background:var(--bg);border-radius:15px;width:min(1100px,100%);max-height:100%;overflow:auto;position:relative;animation:up .5s var(--ease)}
+@keyframes up{from{transform:translateY(24px);opacity:.001}}
+.x{position:absolute;top:14px;right:14px;z-index:3;width:44px;height:44px;border-radius:50%;background:#fff;display:grid;place-items:center;box-shadow:0 2px 10px rgba(0,0,0,.12)}
+.x svg{width:14px;height:14px}
+.gl{position:relative;padding:10px 10px 0}
+.trk{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;border-radius:12px}
+.trk::-webkit-scrollbar{display:none}
+.trk figure{flex:0 0 100%;margin:0;scroll-snap-align:start}
+.trk img{width:100%;aspect-ratio:16/10;object-fit:cover}
+.gn{position:absolute;left:26px;right:26px;bottom:16px;display:flex;gap:8px;align-items:center}
+.gn button{width:44px;height:44px;border-radius:50%;background:#fff;display:grid;place-items:center;box-shadow:0 2px 10px rgba(0,0,0,.12)}
+.gn button svg{width:14px;height:14px}
+.dots{display:flex;gap:6px;margin-right:auto;background:rgba(0,0,0,.35);backdrop-filter:blur(8px);padding:8px 10px;border-radius:99px}
+.dots i{width:6px;height:6px;border-radius:99px;background:rgba(255,255,255,.55);transition:.35s var(--ease2)}.dots i.on{width:18px;background:#fff}
+.mb{padding:30px;display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:30px}
+.mb .l{display:flex;flex-direction:column;gap:16px}
+.mb ul{margin:0;padding-left:20px;color:var(--mut);display:grid;gap:4px}
+.mf{background:#fff;border-radius:15px;padding:22px;display:flex;flex-direction:column;gap:14px;align-self:start}
+.mf dl{margin:0;display:grid;gap:12px}.mf dl>div{display:grid;grid-template-columns:100px minmax(0,1fr);gap:10px;font-size:15px}
+.mf dt{color:var(--mut)}.mf dd{margin:0}
+.mf .btns{display:flex;flex-direction:column;gap:8px;margin-top:6px}.mf .btns .btn{justify-content:center;width:100%}
+
+/* reveal animations */
+.ap{opacity:.001;transform:translateY(7px);transition:opacity 1s var(--ease),transform 1s var(--ease)}
+.ap.in{opacity:1;transform:none}
+.sw .w{display:inline-block;opacity:.001;filter:blur(7px);transform:translateY(10px);transition:opacity .8s var(--ease),filter .8s var(--ease),transform .8s var(--ease)}
+.sw.in .w{opacity:1;filter:none;transform:none}
+.sc .w{display:inline-block;opacity:.001;transform:translateY(7px);transition:opacity .7s var(--ease),transform .7s var(--ease)}
+.sc.in .w{opacity:1;transform:none}
+.page{animation:pg .5s var(--ease2)}
+@keyframes pg{from{opacity:0}}
+
+/* tablet */
+@media (max-width:1199.98px){
+  :root{--pad:30px;--sec:80px}
+  .links{gap:20px}.logo{width:auto}
+  .hero{padding-top:117px}
+  .hero .wrap{flex-direction:column;align-items:stretch;gap:60px}
+  .hl,.mosaic{width:100%}.hl{gap:60px}
+  .mosaic{grid-template-rows:300px 300px}
+  .ab{flex-direction:column}
+  .sh .num{width:160px}
+  .si .no{width:90px}.si .inc{width:300px}
+  .wc .im{height:auto;aspect-ratio:710/483}
+  .bc .im{height:auto;aspect-ratio:447/345}
+  .g4,.tools{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .ch{flex-direction:column}.ch .im{width:100%;max-width:none;height:auto;aspect-ratio:886/664}.ch .tx{gap:30px}
+  .ap2,.cl{flex-direction:column;gap:50px}.facts{width:100%}
+  .cover{height:auto;aspect-ratio:1440/771}
+  .ph .r{width:360px}
+  .top{padding-top:150px}
+}
+/* phone */
+@media (max-width:809.98px){
+  :root{--pad:15px;--sec:60px}
+  h1{font-size:32px}h2{font-size:30px}h4{font-size:24px}h6{font-size:18px}h3{font-size:28px}
+  .sec>.wrap{gap:60px}
+  .nav{padding:20px 15px}.nav .wrap{height:25px}
+  .links,.nr .btn{display:none}.mbtn{display:flex}
+  .nav.open{bottom:auto;box-shadow:0 20px 40px rgba(0,0,0,.06)}
+  .nav.open .mpanel{display:flex;flex-direction:column;align-items:flex-start;height:auto;flex-direction:column;gap:22px;padding:30px 0 10px;animation:fd .35s var(--ease2)}
+  .mpanel a.l{font:500 16px/1.2 var(--fu);display:flex;align-items:center;gap:3px}
+  .mpanel a.l.on{color:var(--mut)}.mpanel a.l.on::before{content:"";width:4px;height:4px;border-radius:50%;background:var(--mut)}
+  .mpanel .btn{align-self:flex-start;margin-top:10px}
+  .hero{padding:105px 15px 60px}
+  .hl{gap:50px}.hb{flex-direction:column;align-items:stretch;gap:30px}
+  .hb .tags{flex-direction:row;gap:10px}.hb .r{flex-direction:row;justify-content:space-between;align-items:center}
+  .mosaic{display:flex;flex-direction:column;gap:10px}.mosaic>.m,.r2>.m{height:250px}
+  .r2{display:flex;flex-direction:column}.r2 .m:last-child{display:none}
+  .sh{flex-direction:column;gap:20px}.sh .num{width:auto}
+  .sh .row{flex-direction:column;align-items:flex-start;gap:20px}.sh .row>p{max-width:none}
+  .ph{flex-direction:column;align-items:flex-start;gap:30px}.ph .r{width:100%}
+  .top{padding-top:105px}
+  .ab>div,.ab .c1{flex-direction:column}.ab .tall{height:300px;flex:none}
+  .stat{height:300px;padding:20px}.stat .n{font-size:30px}
+  .ab .row{flex-direction:column;align-items:stretch;gap:50px}.ab .row .stat{width:auto;height:288px}
+  .si{flex-direction:column;gap:30px;padding:30px 0;position:relative}.si.open{padding:30px 15px}
+  .si .no{width:auto}.si .mid{flex-direction:column;gap:30px}.si .inc{width:auto}
+  .si .tg{position:absolute;right:15px;top:30px}.si:not(.open) .tg{right:0}
+  .g2,.g3,.g4,.cards3{grid-template-columns:minmax(0,1fr)}
+  .wc .im{aspect-ratio:345/235}
+  .wc .mt h6{font-size:18px}
+  .tools{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .bar>p{width:70px}
+  .who{flex-direction:column;gap:20px}.who p{font-size:22px}
+  .cards3>div{height:auto;min-height:240px;gap:40px}
+  .pc{height:auto;min-height:260px;gap:40px}
+  .fr{flex-direction:column;gap:40px}.fl{width:auto}.fc{gap:40px;flex-wrap:wrap}
+  .foot{padding:60px 15px 15px}.foot .wrap{padding:30px 0}
+  .tick li{width:200px;height:200px}
+  .gal .r{flex-direction:column}.gal .r>div{height:240px!important;flex:none!important}
+  .cl .pic,.cl .pic.t{min-height:320px}
+  .facts{grid-template-columns:1fr;gap:30px}
+  .post .meta{flex-direction:column}
+  .nf .n{font-size:110px}
+  .ov{padding:0;align-items:flex-end}.md{border-radius:15px 15px 0 0;max-height:94vh}
+  .mb{grid-template-columns:1fr;padding:20px}.trk img{aspect-ratio:4/3}
+}
+@media (prefers-reduced-motion:reduce){*,*::before{animation:none!important;transition:none!important}.ap,.sw .w,.sc .w{opacity:1!important;transform:none!important;filter:none!important}html{scroll-behavior:auto}}
+.toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,20px);background:#000;color:#fff;padding:12px 20px;border-radius:8px;font:500 14px/1.2 var(--fu);opacity:0;pointer-events:none;transition:.35s var(--ease2);z-index:80}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+.svc-page .si{background:#fff;padding:50px 30px}
+@media (max-width:809.98px){.svc-page .si{padding:30px 15px}}
+.bars.in .track i{width:var(--w)}
+
+/* tools + resources hover */
+.tool,.rc{transition:transform .6s var(--ease),background .3s,box-shadow .5s var(--ease2)}
+.tool img,.tool .mono,.rc .mono{transition:transform .6s var(--ease)}
+.tool:hover{transform:translateY(-8px) rotate(-1.5deg);background:#fff;box-shadow:0 18px 40px rgba(0,0,0,.07)}
+.tool:hover img,.tool:hover .mono{transform:translateY(-4px) rotate(-8deg) scale(1.08)}
+.mono{width:44px;height:44px;border-radius:8px;background:var(--b,#000);color:#fff;display:grid;place-items:center;font:600 17px/1 var(--fu);box-shadow:0 4px 4px rgba(0,0,0,.25);flex:none;letter-spacing:-.02em}
+.res{display:flex;flex-direction:column;gap:20px}
+.rh{display:flex;flex-direction:column;gap:6px}
+.rg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.rc{background:rgba(255,255,255,.8);border-radius:10px;padding:20px;display:flex;gap:14px;align-items:center;animation:fl 6s ease-in-out infinite;animation-delay:var(--d,0s)}
+.rc>div{display:flex;flex-direction:column;gap:3px}.rc h6{font-size:18px}
+.rc:hover{animation-play-state:paused;transform:translateY(-6px) scale(1.03);background:#fff;box-shadow:0 18px 40px rgba(0,0,0,.08)}
+.rc:hover .mono{transform:rotate(12deg) scale(1.12)}
+.rc.more{background:transparent;border:1px dashed rgba(0,0,0,.25)}
+.rc.more:hover{background:#fff;border-color:transparent}
+.plusm{background:#000;font-size:22px;font-weight:500}
+@keyframes fl{0%,100%{translate:0 0}50%{translate:0 -4px}}
+/* footer orb */
+.foot .wrap{position:relative;overflow:hidden;isolation:isolate}
+.foot .wrap>*:not(.orb){position:relative;z-index:1}
+.orb{position:absolute;inset:0;z-index:0;pointer-events:none}
+.orb i{position:absolute;width:340px;height:340px;border-radius:50%;filter:blur(70px);opacity:.55;background:conic-gradient(from 0deg,#ff7ac8,#b98bff,#7d6bff,#ffa6d9,#c48cff,#ff7ac8);animation:orb1 22s ease-in-out infinite,hue 9s ease-in-out infinite;left:0;top:0}
+.orb i+i{width:240px;height:240px;opacity:.45;background:conic-gradient(from 90deg,#a78bfa,#f0abfc,#93c5fd,#f9a8d4,#a78bfa);animation:orb2 27s ease-in-out infinite,hue 12s ease-in-out infinite reverse}
+@keyframes orb1{0%{transform:translate(-10%,10%) scale(1)}25%{transform:translate(55vw,-20%) scale(1.15)}50%{transform:translate(80vw,40%) scale(.9)}75%{transform:translate(25vw,60%) scale(1.1)}100%{transform:translate(-10%,10%) scale(1)}}
+@keyframes orb2{0%{transform:translate(70vw,50%)}33%{transform:translate(20vw,-10%) scale(1.2)}66%{transform:translate(45vw,70%) scale(.85)}100%{transform:translate(70vw,50%)}}
+@keyframes hue{0%,100%{filter:blur(70px) hue-rotate(-20deg)}50%{filter:blur(70px) hue-rotate(30deg)}}
+@media (max-width:1199.98px){.tools{grid-template-columns:repeat(3,minmax(0,1fr))}.rg{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:809.98px){.tools{grid-template-columns:repeat(2,minmax(0,1fr))}.rg{grid-template-columns:minmax(0,1fr)}.orb i{width:220px;height:220px}.orb i+i{width:160px;height:160px}}
+@media (prefers-reduced-motion:reduce){.rc{animation:none}.orb i{animation:none}}
+
+/* journey cards */
+.cards3>.jc{position:relative;overflow:hidden;isolation:isolate;height:320px;transition:transform .6s var(--ease),box-shadow .5s var(--ease2),background .4s}
+.jc>*{position:relative;z-index:1}
+.jt{display:flex;justify-content:space-between;align-items:center}
+.jn{font:400 14px/1 var(--fh);color:var(--mut);border:1px solid rgba(0,0,0,.15);border-radius:50px;padding:6px 10px;transition:.4s var(--ease2)}
+.jg{width:40px;height:40px;border-radius:50%;background:var(--bg);display:grid;place-items:center;margin-top:auto;margin-bottom:22px;transition:transform .7s var(--ease),background .4s}
+.jg svg{width:16px;height:16px}
+.jc .glow{position:absolute;z-index:0;width:260px;height:260px;right:-90px;bottom:-110px;border-radius:50%;filter:blur(60px);opacity:0;background:conic-gradient(#ff7ac8,#b98bff,#7d6bff,#ffa6d9,#ff7ac8);transition:opacity .6s var(--ease2),transform .9s var(--ease)}
+.jc:hover{transform:translateY(-8px);box-shadow:0 22px 50px rgba(0,0,0,.08)}
+.jc:hover .jg{transform:rotate(90deg) scale(1.1)}
+.jc:hover .glow{opacity:.35;transform:translate(-30px,-30px) scale(1.15)}
+.jc:hover .jn{background:#000;color:#fff;border-color:#000}
+.jc.dark{background:#000;color:#fff}
+.jc.dark .lb{color:rgba(255,255,255,.6)}
+.jc.dark .jn{color:rgba(255,255,255,.7);border-color:rgba(255,255,255,.25)}
+.jc.dark .jg{background:rgba(255,255,255,.1)}.jc.dark .jg svg path{stroke:#fff}
+.jc.dark .glow{opacity:.45}
+.jc.dark:hover .glow{opacity:.8}
+.jc.dark:hover .jn{background:#fff;color:#000;border-color:#fff}
+.rc.more{grid-column:span 2}
+@media (max-width:1199.98px){.rc.more{grid-column:auto}}
+@media (max-width:809.98px){.cards3>.jc{height:auto;min-height:280px}}
+
+/* home stats */
+.stat{position:relative;overflow:hidden;isolation:isolate;transition:transform .6s var(--ease),box-shadow .5s var(--ease2)}
+.stat>*{position:relative;z-index:1}
+.stat .glow{position:absolute;z-index:0;width:280px;height:280px;right:-100px;top:-120px;border-radius:50%;filter:blur(60px);opacity:0;background:conic-gradient(#ff7ac8,#b98bff,#7d6bff,#ffa6d9,#ff7ac8);transition:opacity .6s var(--ease2),transform 1s var(--ease)}
+.stat.k .glow{opacity:.5}
+.stat:hover{transform:translateY(-8px);box-shadow:0 22px 50px rgba(0,0,0,.08)}
+.stat:hover .glow{opacity:.35;transform:translate(-40px,40px) scale(1.2)}
+.stat.k:hover .glow{opacity:.85}
+.stt{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.stat .n{font-size:72px;line-height:1;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.pill{font:500 13px/1 var(--fu);padding:7px 11px;border-radius:50px;border:1px solid rgba(0,0,0,.15);color:var(--mut);white-space:nowrap;transition:.4s var(--ease2)}
+.stat.k .pill{border-color:rgba(255,255,255,.25);color:rgba(255,255,255,.75)}
+.stat:hover .pill{background:#000;color:#fff;border-color:#000}.stat.k:hover .pill{background:#fff;color:#000;border-color:#fff}
+.stat.w>p:last-child{font-size:18px;line-height:1.35;max-width:300px}
+.ab .wide{position:relative;display:block}
+.ab .wide:hover img{transform:scale(1.04)}
+.wl{position:absolute;left:16px;bottom:16px;display:flex;align-items:center;gap:10px;background:rgba(255,255,255,.25);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);color:#fff;border-radius:8px;padding:8px 10px 8px 14px;font-size:15px;opacity:0;transform:translateY(8px);transition:.5s var(--ease)}
+.ab .wide:hover .wl{opacity:1;transform:none}
+.ab .wide .arr{opacity:1}
+/* work slider */
+.slnav{display:flex;gap:10px;align-items:center}
+.sb{width:37px;height:37px;border-radius:8px;border:1px solid #000;display:grid;place-items:center;transition:background .3s,color .3s,opacity .3s}
+.sb svg{width:14px;height:14px}.sb:hover:not(:disabled){background:#000;color:#fff}.sb:disabled{opacity:.25;cursor:default}
+.sl{display:flex;flex-direction:column;gap:24px}
+.slt{display:grid;grid-auto-flow:column;grid-auto-columns:calc((100% - 40px)/3);gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain}
+.slt::-webkit-scrollbar{display:none}
+.slt>.wc{scroll-snap-align:start}
+.slt .wc .im{height:auto;aspect-ratio:4/3}
+.slp{height:2px;background:var(--line);border-radius:2px;overflow:hidden}
+.slp i{display:block;height:100%;background:#000;border-radius:2px;transition:transform .2s linear}
+@media (max-width:1199.98px){.slt{grid-auto-columns:calc((100% - 20px)/2)}.stat .n{font-size:60px}}
+@media (max-width:809.98px){.slt{grid-auto-columns:86%}.stat .n{font-size:48px}.slnav{flex-wrap:wrap}.wl{opacity:1;transform:none}}
+
+button.m{padding:0;border:0;cursor:pointer;display:block;width:100%;text-align:left}.ab .wide{border:0;padding:0;cursor:pointer;width:100%}
+
+/* section heads v2 */
+.sh{display:grid;grid-template-columns:245px minmax(0,1fr) minmax(0,330px);gap:20px 40px;align-items:end;padding-top:28px}
+.sh .num{align-self:start;display:flex;flex-direction:column;align-items:flex-start;gap:14px;width:auto}
+.nt{display:flex;gap:10px;align-items:center}
+.lbl{font:500 13px/1 var(--fu);color:var(--mut);border:1px solid rgba(0,0,0,.14);border-radius:50px;padding:7px 12px}
+.sh h2{max-width:none;font-size:clamp(34px,3.4vw,52px);line-height:1.04;letter-spacing:-.03em;text-wrap:balance}
+.sh h2 .mt{color:#a6a6a6}
+.side{display:flex;flex-direction:column;gap:18px;align-items:flex-start}
+.side>p{font-size:15px;line-height:1.45;max-width:330px}
+.sh.wide{align-items:start}.sh.wide>.who{grid-column:2/-1;max-width:none}
+/* services v2 */
+.si .inc{width:auto;flex:1}
+.si .mid{gap:40px}
+.si .lead{font-size:17px;line-height:1.45}
+.inc>div{gap:26px!important}
+.grp{display:flex;flex-direction:column;gap:12px}
+.g2c{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.tch{display:flex;flex-wrap:wrap;gap:8px}
+.tch span{background:#000;color:#fff;border-radius:50px;padding:6px 12px;font-size:14px;line-height:1.4;transition:transform .4s var(--ease)}
+.tch span:hover{transform:translateY(-3px)}
+.dl{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.dl li{display:flex;gap:10px;align-items:center;font-size:15px}
+.dl li::before{content:"";width:16px;height:16px;border-radius:50%;flex:none;background:#000 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4.5 8.2l2.3 2.3 4.7-4.9' fill='none' stroke='%23fff' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/16px no-repeat}
+.si .chips span{transition:background .3s}.si .chips span:hover{background:#ebebeb}
+.si .im img{transition:transform .9s var(--ease2)}.si:hover .im img{transform:scale(1.03)}
+.acc .si:not(.open){cursor:pointer}
+.acc .si:not(.open):hover{background:rgba(255,255,255,.55);padding-left:30px;padding-right:30px}
+.acc .si:not(.open):hover .tg{background:#000;color:#fff}
+.si .ttl{transition:transform .5s var(--ease)}
+.acc .si:not(.open):hover .ttl{transform:translateX(6px)}
+@media (max-width:1199.98px){.sh{grid-template-columns:160px minmax(0,1fr)}.sh .side{grid-column:2/-1}.g2c{grid-template-columns:1fr}}
+@media (max-width:809.98px){.sh{grid-template-columns:minmax(0,1fr);gap:18px}.sh .side,.sh.wide>.who{grid-column:auto}.sh .num{flex-direction:row;align-items:center;justify-content:space-between}.sh h2{font-size:30px}.si .mid{gap:24px}.acc .si:not(.open):hover{padding-left:0;padding-right:0;background:none}}
+
+/* about v2 */
+html{scroll-padding-top:80px}
+.ab2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.08fr);gap:20px}
+.ab2 .stat{height:auto;min-height:380px}
+.whoc{position:relative;overflow:hidden;isolation:isolate;background:#fff;border-radius:15px;padding:30px;display:flex;flex-direction:column;gap:34px;transition:transform .6s var(--ease),box-shadow .5s var(--ease2)}
+.whoc>*{position:relative;z-index:1}
+.whoc .glow{position:absolute;z-index:0;width:320px;height:320px;right:-120px;bottom:-160px;border-radius:50%;filter:blur(70px);opacity:0;background:conic-gradient(#ff7ac8,#b98bff,#7d6bff,#ffa6d9,#ff7ac8);transition:opacity .6s,transform 1s var(--ease)}
+.whoc:hover{transform:translateY(-6px);box-shadow:0 22px 50px rgba(0,0,0,.07)}.whoc:hover .glow{opacity:.3;transform:translate(-40px,-40px)}
+.whoc .lb{font:500 16px/1.2 var(--fu);color:var(--mut)}
+.wt{font:400 28px/1.25 var(--fh);letter-spacing:-.01em}.wt span{color:rgba(0,0,0,.42)}
+.mini{display:flex;gap:40px;align-items:flex-end;margin-top:auto;padding-top:24px;border-top:1px solid var(--line)}
+.mini>div:not(.ap){display:flex;flex-direction:column;gap:4px}
+.mini .n{font:500 44px/1 var(--fh);letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.mini>.ap{margin-left:auto}
+.mini .ap .btn{transform:none}
+@media (max-width:1199.98px){.ab2{grid-template-columns:minmax(0,1fr)}.ab2 .stat{min-height:300px}}
+@media (max-width:809.98px){.whoc{padding:20px}.wt{font-size:21px}.mini{flex-wrap:wrap;gap:24px}.mini>.ap{margin-left:0;width:100%}.mini .n{font-size:36px}}
+
+.sh.sh2l{grid-template-columns:minmax(0,1fr) minmax(0,330px);gap:20px 60px}
+.sh2l .lt{display:flex;flex-direction:column;align-items:flex-start;gap:22px}
+.sh2l h2{max-width:780px}
+@media (max-width:1199.98px){.sh.sh2l{grid-template-columns:minmax(0,1fr)}.sh.sh2l .side{grid-column:auto}}
+
+/* services v3: aligned head, white blocks, violet accents */
+:root{--vi:#8b5cf6;--vi2:#b98bff}
+.sh.sh2l{align-items:start}
+.sh2l .side{padding-top:2px}
+.acc{gap:10px}
+.acc .si,.acc .si.open{background:#fff;padding:30px;border-radius:15px;box-shadow:inset 0 0 0 1px transparent;transition:box-shadow .45s var(--ease2),background .45s,padding .45s var(--ease2)}
+.acc .si:not(.open):hover{background:#fff;padding-left:30px;padding-right:30px;box-shadow:0 18px 40px rgba(139,92,246,.16)}
+.acc .si:not(.open):hover .tg,.acc .si.open .tg{background:var(--vi);border-color:var(--vi);color:#fff}
+.acc .si:not(.open):hover .ttl,.acc .si:not(.open):hover .no h4{color:var(--vi)}
+.acc .si .no h4,.acc .si .ttl{transition:color .35s,transform .5s var(--ease)}
+.acc .si.open{box-shadow:none}
+.si .no svg path{stroke:var(--vi)}
+.dl li::before{background-color:var(--vi)}
+.tch span{background:#111}.tch span:hover{background:var(--vi)}
+.si .chips span:hover{background:rgba(139,92,246,.12);color:#5b34c9}
+@media (max-width:809.98px){.acc .si,.acc .si.open{padding:20px 15px}.acc .si .tg{right:15px!important;top:20px}.acc .si:not(.open):hover{padding-left:15px;padding-right:15px}}
+
+/* heads v3 everywhere */
+.sh.sh2l{padding-top:28px}
+/* round slider arrows */
+.slnav{gap:10px;margin-top:auto}
+.sh2l .side{height:100%}
+.sb{width:52px;height:52px;border-radius:50%;border:1px solid rgba(0,0,0,.14);background:#fff;overflow:hidden;position:relative;transition:background .35s,border-color .35s,transform .5s var(--ease),box-shadow .4s}
+.sb>span{position:absolute;inset:0;display:block}
+.sb svg{position:absolute;left:50%;top:50%;width:16px;height:16px;margin:-8px 0 0 -8px;transition:transform .5s var(--ease)}
+.sb[data-s="1"] svg+svg{transform:translateX(-40px)}.sb[data-s="-1"] svg+svg{transform:translateX(40px)}
+.sb:hover:not(:disabled){background:var(--vi);border-color:var(--vi);color:#fff;transform:scale(1.06);box-shadow:0 10px 26px rgba(139,92,246,.3)}
+.sb[data-s="1"]:hover:not(:disabled) svg:first-child{transform:translateX(40px)}.sb[data-s="1"]:hover:not(:disabled) svg+svg{transform:none}
+.sb[data-s="-1"]:hover:not(:disabled) svg:first-child{transform:translateX(-40px)}.sb[data-s="-1"]:hover:not(:disabled) svg+svg{transform:none}
+.sb:disabled{opacity:.35;cursor:default}
+.sh2l .side:has(.slnav){align-items:flex-end;justify-content:flex-end}
+/* draggable bar */
+.slp{height:14px;background:none;position:relative;cursor:pointer;touch-action:none;overflow:visible}
+.slp::before{content:"";position:absolute;left:0;right:0;top:6px;height:2px;background:var(--line);border-radius:2px}
+.slp i{position:absolute;left:0;top:4px;height:6px;border-radius:6px;background:#000;transition:height .25s,top .25s,background .25s;cursor:grab}
+.slp:hover i,.slp.drag i{top:2px;height:10px;background:var(--vi)}
+.slp.drag i{cursor:grabbing}
+.slt{cursor:grab;user-select:none}.slt.grab{cursor:grabbing}.slt.grab .wc{pointer-events:none}
+.slt img{-webkit-user-drag:none}
+/* process cards v2 */
+.pc{position:relative;overflow:hidden;isolation:isolate;transition:transform .6s var(--ease),box-shadow .5s var(--ease2)}
+.pc>*{position:relative;z-index:1}
+.pc .hd{align-items:center}
+.pn{font:500 44px/1 var(--fh);letter-spacing:-.03em;color:#d4d4d4;transition:color .4s}
+.pl{width:64px;height:4px;border-radius:4px;background:#efefef;overflow:hidden}.pl i{display:block;height:100%;background:#000;border-radius:4px;transition:background .4s}
+.pb{display:flex;flex-direction:column;gap:12px}.pb p{color:rgba(0,0,0,.6)}
+.pc .glow{position:absolute;z-index:0;width:240px;height:240px;right:-90px;top:-110px;border-radius:50%;filter:blur(60px);opacity:0;background:conic-gradient(#ff7ac8,#b98bff,#7d6bff,#ffa6d9,#ff7ac8);transition:opacity .6s,transform 1s var(--ease)}
+.pc:hover{transform:translateY(-8px);box-shadow:0 20px 44px rgba(139,92,246,.14)}
+.pc:hover .pn{color:var(--vi)}.pc:hover .pl i{background:var(--vi)}.pc:hover .glow{opacity:.35;transform:translate(-30px,30px)}
+.pc h6{transition:color .4s}.pc:hover h6{color:#000}
+@media (max-width:809.98px){.sb{width:44px;height:44px}.sh2l .side:has(.slnav){align-items:flex-start}}
+
+/* coverflow carousel */
+.cfw{display:flex;flex-direction:column;gap:28px}
+.cf{position:relative;overflow:hidden;touch-action:pan-y;cursor:grab;user-select:none;outline:none;padding:0}
+.cf.grab{cursor:grabbing}.cf.grab .wc{pointer-events:none}
+.cf .wc{position:absolute;left:0;top:0;transform-origin:center center;will-change:transform,opacity;transition:box-shadow .5s var(--ease2)}
+.cf .wc .im{height:auto;aspect-ratio:4/3}
+.cf .wc.on{box-shadow:0 24px 60px rgba(139,92,246,.12)}
+.cf .wc:not(.on) .arr{opacity:.35}
+.cf img{-webkit-user-drag:none;pointer-events:none}
+.cfd{display:flex;gap:8px;justify-content:center;align-items:center}
+.cfd button{width:8px;height:8px;border-radius:99px;background:#d6d6d6;position:relative;overflow:hidden;transition:width .45s var(--ease2),background .3s}
+.cfd button:hover{background:#bdbdbd}
+.cfd button.on{width:44px;background:rgba(139,92,246,.22)}
+.cfd button.on::after{content:"";position:absolute;inset:0;background:var(--vi);border-radius:inherit;transform-origin:left;transform:scaleX(0)}
+.cfd button.on.run::after{animation:dotfill 4.2s linear forwards}
+.cf.paused~.cfd button.on::after,.cfw:has(.cf.paused) .cfd button.on::after{animation-play-state:paused}
+@keyframes dotfill{to{transform:scaleX(1)}}
+@media (max-width:809.98px){.cf{margin:0 -15px}}
+@media (prefers-reduced-motion:reduce){.cfd button.on::after{animation:none;transform:none}}
+
+.mbg{position:fixed;inset:0;z-index:39;background:rgba(0,0,0,.22);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);opacity:0;pointer-events:none;transition:opacity .4s var(--ease2)}
+.mbg.on{opacity:1;pointer-events:auto}
+html.mlock,html.mlock body{overflow:hidden}
+@media (min-width:810px){.mbg{display:none}}
+
+/* nav dropdown */
+.dd{position:relative}
+.dd>a{display:flex;align-items:center;gap:4px}
+.chev{width:10px;height:10px;transition:transform .35s var(--ease2)}
+.dd:hover .chev,.dd:focus-within .chev{transform:rotate(180deg)}
+.ddm{position:absolute;left:50%;top:100%;padding-top:16px;transform:translate(-50%,8px);opacity:0;pointer-events:none;transition:opacity .3s var(--ease2),transform .4s var(--ease)}
+.dd:hover .ddm,.dd:focus-within .ddm{opacity:1;transform:translate(-50%,0);pointer-events:auto}
+.ddi{width:400px;background:#fff;border-radius:15px;padding:8px;box-shadow:0 24px 60px rgba(0,0,0,.12);display:flex;flex-direction:column}
+.ddb{display:grid;grid-template-columns:32px minmax(0,1fr) 18px;gap:12px;align-items:center;text-align:left;padding:14px;border-radius:10px;transition:background .25s}
+.ddb b{display:block;font:500 16px/1.2 var(--fh)}.ddb small{display:block;margin-top:4px;font-size:13px;line-height:1.35;color:var(--mut)}
+.ddn{font:500 13px/1 var(--fu);color:#bdbdbd;transition:color .25s}
+.dda{width:18px;height:18px;border-radius:50%;background:#f1f1f1;display:grid;place-items:center;transition:.3s var(--ease)}.dda svg{width:9px;height:9px}
+.ddb:hover{background:rgba(139,92,246,.07)}.ddb:hover .ddn{color:var(--vi)}.ddb:hover .dda{background:var(--vi);color:#fff;transform:rotate(45deg)}
+/* mobile sub-list */
+.msub{display:flex;flex-direction:column}
+.mst{display:flex;align-items:center;gap:8px;font:500 16px/1.2 var(--fu);text-align:left}
+.mpl{width:22px;height:22px;border-radius:50%;border:1px solid rgba(0,0,0,.2);display:grid;place-items:center;transition:transform .4s var(--ease),background .3s,color .3s}.mpl svg{width:11px;height:11px}
+.msub.open .mpl{transform:rotate(45deg);background:var(--vi);border-color:var(--vi);color:#fff}
+.msl{display:grid;grid-template-rows:0fr;transition:grid-template-rows .45s var(--ease2)}.msub.open .msl{grid-template-rows:1fr}
+.msl>div{overflow:hidden;min-height:0;display:flex;flex-direction:column;gap:4px}
+.msb{display:grid;grid-template-columns:28px minmax(0,1fr) 18px;gap:10px;align-items:center;text-align:left;padding:12px;margin-top:4px;border-radius:10px;background:#fff;font:400 15px/1.2 var(--fh)}
+.msub.open .msl>div{padding-top:10px}
+/* service sheet */
+.shv{position:fixed;inset:0;z-index:70;background:rgba(0,0,0,.25);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);opacity:0;pointer-events:none;transition:opacity .4s var(--ease2)}
+.shv.on{opacity:1;pointer-events:auto}
+.shp{position:absolute;left:50%;bottom:0;width:min(1180px,100%);height:min(90vh,100%);transform:translate(-50%,104%);background:var(--bg);border-radius:22px 22px 0 0;display:flex;flex-direction:column;overflow:hidden;transition:transform .6s cubic-bezier(.22,1,.36,1);box-shadow:0 -20px 60px rgba(0,0,0,.15)}
+.shv.on .shp{transform:translate(-50%,0)}
+.shb{position:relative;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:18px 18px 10px}
+.grab{position:absolute;left:50%;top:8px;width:40px;height:4px;border-radius:4px;background:rgba(0,0,0,.15);transform:translateX(-50%)}
+.pgb{display:inline-flex;align-items:center;gap:10px;height:40px;padding:0 16px;border-radius:50px;background:#fff;font:500 14px/1 var(--fu);box-shadow:0 2px 10px rgba(0,0,0,.06);transition:background .3s,color .3s}
+.pgb svg{width:14px;height:14px;transition:transform .4s var(--ease)}.pgb:hover{background:var(--vi);color:#fff}.pgb:hover svg{transform:translateX(4px)}
+.shb .x{position:static;width:40px;height:40px;box-shadow:0 2px 10px rgba(0,0,0,.06)}
+.shc{flex:1;overflow-y:auto;overscroll-behavior:contain;padding:10px 40px 60px}
+/* service body */
+.sv{display:flex;flex-direction:column;gap:48px}
+.svh{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:40px;align-items:end}
+.svl{display:flex;flex-direction:column;gap:18px;align-items:flex-start}
+.svt{font-size:clamp(34px,4vw,56px);line-height:1.02;letter-spacing:-.03em}
+.svcpage h1{font-size:clamp(38px,5vw,72px);line-height:1;letter-spacing:-.03em}
+.svs{color:var(--mut);max-width:460px}
+.svr{display:flex;flex-direction:column;gap:22px}.svr>p{font-size:18px;line-height:1.45}
+.svim{border-radius:15px;overflow:hidden;aspect-ratio:16/7;background:#e9e9e9}.svim img{width:100%;height:100%;object-fit:cover}
+.svg3{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:20px}
+.svc{background:#fff;border-radius:15px;padding:24px;display:flex;flex-direction:column;gap:16px}
+.svc .chips span{background:var(--bg)}
+.svp{display:flex;flex-direction:column;gap:24px}.svph{display:flex;flex-direction:column;gap:14px;align-items:flex-start}.svph h3{font:500 34px/1.1 var(--fh);letter-spacing:-.02em}.svph .mt{color:#a6a6a6}
+.svo{display:flex;flex-direction:column;gap:14px}.svol{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.svob{display:grid;grid-template-columns:32px minmax(0,1fr) 22px;gap:12px;align-items:center;text-align:left;background:#fff;border-radius:15px;padding:22px;font:500 20px/1.2 var(--fh);transition:transform .5s var(--ease),box-shadow .4s}
+.svob .dda{width:22px;height:22px}.svob:hover{transform:translateY(-4px);box-shadow:0 18px 40px rgba(139,92,246,.14)}.svob:hover .ddn{color:var(--vi)}.svob:hover .dda{background:var(--vi);color:#fff;transform:rotate(45deg)}
+@media (max-width:1199.98px){.svh{grid-template-columns:1fr;align-items:start}.svg3{grid-template-columns:1fr 1fr}.svg3 .svc:first-child{grid-column:1/-1}}
+@media (max-width:809.98px){.shp{height:94vh;border-radius:18px 18px 0 0}.shc{padding:6px 15px 40px}.svg3,.svol{grid-template-columns:1fr}.svim{aspect-ratio:4/3}.svr>p{font-size:16px}.svph h3{font-size:26px}.sv{gap:36px}}
+
+.msub{align-self:stretch}
+
+/* sheet as rounded preview */
+.shp{bottom:14px;width:min(1180px,calc(100% - 28px));height:min(88vh,calc(100% - 28px));border-radius:28px;transform:translate(-50%,110%);box-shadow:0 30px 80px rgba(0,0,0,.25),0 0 0 1px rgba(255,255,255,.6) inset}
+.shb{padding:16px 16px 10px 16px}
+.pvt{position:absolute;left:50%;top:22px;transform:translateX(-50%);font:500 12px/1 var(--fu);color:var(--mut);background:rgba(0,0,0,.05);padding:7px 12px;border-radius:50px;white-space:nowrap}
+.grab{top:7px}
+@media (max-width:809.98px){.shp{bottom:10px;width:calc(100% - 20px);height:calc(100% - 70px);border-radius:24px}.pvt{display:none}}
+/* hooks */
+.hk{position:relative;overflow:hidden;isolation:isolate;display:flex;align-items:center;justify-content:space-between;gap:24px;background:#000;color:#fff;border-radius:15px;padding:26px 28px}
+.hk>*{position:relative;z-index:1}.hk>div{display:flex;flex-direction:column;gap:6px}.hk p{color:rgba(255,255,255,.7);max-width:560px}
+.hk .glow{position:absolute;z-index:0;width:300px;height:300px;right:-80px;top:-150px;border-radius:50%;filter:blur(70px);opacity:.55;background:conic-gradient(#ff7ac8,#b98bff,#7d6bff,#ffa6d9,#ff7ac8);transition:opacity .5s,transform 1s var(--ease)}
+.hk:hover .glow{opacity:.85;transform:translate(-40px,20px)}
+.hkb{display:inline-flex;align-items:center;gap:10px;height:44px;padding:0 20px;border-radius:50px;background:#fff;color:#000;font:500 14px/1 var(--fu);white-space:nowrap;flex:none;transition:background .3s,color .3s}
+.hkb svg{width:14px;height:14px;transition:transform .4s var(--ease)}.hkb:hover{background:var(--vi);color:#fff}.hkb:hover svg{transform:translateX(4px)}
+@media (max-width:809.98px){.hk{flex-direction:column;align-items:flex-start;padding:22px}}
+/* pricing */
+.pfrom{font:400 15px/1 var(--fu);color:var(--mut)}.pfrom b{font:500 28px/1 var(--fh);color:var(--vi);margin-left:4px}
+.svpr{display:flex;flex-direction:column;gap:20px}
+.pr{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
+.prc{background:#fff;border-radius:15px;padding:22px;display:flex;flex-direction:column;justify-content:space-between;gap:28px;min-height:150px;transition:transform .5s var(--ease),box-shadow .4s}
+.prc:hover{transform:translateY(-5px);box-shadow:0 18px 40px rgba(139,92,246,.14)}
+.prv{font:500 34px/1 var(--fh);letter-spacing:-.02em}.prv span{font:400 14px/1 var(--fu);color:var(--mut);margin-right:2px}
+.prc:hover .prv{color:var(--vi)}
+.note{display:flex;gap:10px;align-items:flex-start;font-size:14px;line-height:1.45;color:var(--mut);max-width:760px}
+.note span{width:18px;height:18px;border-radius:50%;flex:none;display:grid;place-items:center;font:600 11px/1 var(--fu);color:var(--vi);border:1px solid rgba(139,92,246,.4);margin-top:1px}
+/* accordion price + more */
+.pp{display:inline-block;vertical-align:middle;margin-left:10px;font:500 13px/1 var(--fu);color:var(--vi);background:rgba(139,92,246,.1);padding:6px 10px;border-radius:50px;letter-spacing:0}
+.more3{align-self:flex-start;display:inline-flex;align-items:center;gap:8px;font:500 14px/1 var(--fu);color:var(--vi);padding:10px 0}
+.more3 svg{width:14px;height:14px;transition:transform .4s var(--ease)}.more3:hover svg{transform:translateX(4px)}
+.ddb em{font:500 12px/1 var(--fu);font-style:normal;color:var(--vi);margin-left:6px}
+
+/* journey cards like project cards */
+.cards3.jw>.jc2{height:auto;padding:0;cursor:default;justify-content:flex-start;transition:transform .6s var(--ease),box-shadow .5s var(--ease2)}
+.jc2 .im{height:auto;aspect-ratio:16/10}
+.jc2 .mt{padding:15px 20px 22px}
+.jc2 .tx p{line-height:1.45}
+.jc2:hover{transform:translateY(-8px);box-shadow:0 22px 50px rgba(139,92,246,.12)}
+.jc2:hover .y{color:var(--vi)}
+
+/* journey carousel */
+.jcf .jc{position:absolute;left:0;top:0;height:auto;min-height:320px;transform-origin:center;will-change:transform,opacity}
+.jcf .jc:hover{transform:none}
+.jcf .jc.on{box-shadow:0 24px 60px rgba(139,92,246,.12)}
+.jcf .jc.on.dark{box-shadow:0 24px 60px rgba(0,0,0,.25)}
+/* mobile hero: hide static mockup */
+@media (max-width:809.98px){.mosaic>.m:first-child{display:none}}
+
+.jcf .jc{background:#fff;border-radius:15px;padding:25px;display:flex;flex-direction:column;overflow:hidden;isolation:isolate;transition:box-shadow .5s var(--ease2)}
+.jcf .jc.dark{background:#000;color:#fff}
+@media (max-width:809.98px){.jcf .jc{padding:20px;min-height:300px}}
+
+/* animated site preview */
+.pv{aspect-ratio:auto;background:#fff;padding:10px;display:flex;flex-direction:column;gap:10px;box-shadow:0 20px 50px rgba(0,0,0,.06)}
+.pvb{display:flex;align-items:center;gap:12px;padding:2px 6px}
+.pvd{display:flex;gap:6px}.pvd i{width:10px;height:10px;border-radius:50%;background:#e5e5e5}.pvd i:nth-child(1){background:#ff5f57}.pvd i:nth-child(2){background:#febc2e}.pvd i:nth-child(3){background:#28c840}
+.pvu{flex:1;max-width:420px;margin:0 auto;height:28px;border-radius:8px;background:var(--bg);display:flex;align-items:center;justify-content:center;font:500 12px/1 var(--fu);color:var(--mut);overflow:hidden;white-space:nowrap;text-overflow:ellipsis;padding:0 10px}
+.pvtag{font:600 11px/1 var(--fu);letter-spacing:.04em;color:#fff;background:var(--vi);padding:6px 10px;border-radius:50px}
+.pvv{position:relative;overflow:hidden;border-radius:10px;aspect-ratio:16/9;background:#f1f1f1;transition:opacity .45s var(--ease2)}
+.pvv.fade{opacity:0}
+.pvp{position:absolute;left:0;top:0;width:100%;height:auto;display:block;will-change:transform;user-select:none}
+.pvm{position:absolute;inset:0;background:rgba(0,0,0,.35);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);display:grid;place-items:center;opacity:0;transition:opacity .4s var(--ease2);pointer-events:none}
+.pvm img{height:88%;width:auto;border-radius:18px;box-shadow:0 20px 50px rgba(0,0,0,.35);border:6px solid #111;transform:translateY(24px) scale(.96);transition:transform .55s var(--ease)}
+.pvm.on{opacity:1}.pvm.on img{transform:none}
+.pvc{position:absolute;left:30%;top:70%;width:22px;height:22px;border-radius:50%;background:rgba(139,92,246,.85);box-shadow:0 0 0 6px rgba(139,92,246,.25);opacity:0;transform:translate(-50%,-50%);transition:left .8s cubic-bezier(.65,0,.35,1),top .8s cubic-bezier(.65,0,.35,1),opacity .3s,transform .2s;z-index:2;pointer-events:none}
+.pvc.show{opacity:1}.pvc.tap{transform:translate(-50%,-50%) scale(.7);box-shadow:0 0 0 14px rgba(139,92,246,.18)}
+@media (max-width:809.98px){.pvv{aspect-ratio:4/3}.pvu{font-size:11px}.pv{padding:8px}}
+
+.si .im.pv{aspect-ratio:auto;border-radius:12px;box-shadow:none;background:var(--bg);padding:8px}
+.si .im.pv .pvv{aspect-ratio:586/330}
+.si .im.pv .pvu{height:24px;font-size:11px}
+
+.mq .qt{font:400 20px/1.3 var(--fh);letter-spacing:-.01em;color:#000}.mq .qt span{color:rgba(0,0,0,.42)}
+@media (max-width:1199.98px){.mq .qt{font-size:22px}}
+@media (max-width:809.98px){
+  .mosaic{display:flex;flex-direction:column}
+  .mosaic>.mq{order:3;height:auto!important;min-height:250px;gap:30px}
+  .mosaic>.r2{order:2}
+  .mq .qt{font-size:21px}
+}
+
+/* full-bleed carousels + even spacing */
+.cf{width:100vw;margin-left:calc(50% - 50vw)!important;margin-right:calc(50% - 50vw)!important}
+.hero{padding-bottom:20px}
+#s-about{padding-top:0}
+#s-about>.wrap{gap:20px}
+@media (max-width:1199.98px){.hero{padding-bottom:20px}}
+@media (max-width:809.98px){.hero{padding-bottom:10px}#s-about>.wrap{gap:10px}.ab2{gap:10px}.mosaic{gap:10px}}
+
+/* journey: static grid on desktop */
+.cf.static{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;width:auto;margin-left:0!important;margin-right:0!important;height:auto;overflow:visible;cursor:default;padding:0}
+.cf.static .jc{position:relative;transform:none;width:auto}
+.cf.static .jc:hover{transform:translateY(-8px);box-shadow:0 22px 50px rgba(139,92,246,.12)}
+.cf.static .jc.dark:hover{box-shadow:0 22px 50px rgba(0,0,0,.25)}
+.cfw:has(.cf.static) .cfd{display:none}
+.cfw:has(.cf.static){gap:0}
+/* carousel: room for hover shadow */
+.cf:not(.static){margin-top:-30px;margin-bottom:-30px}
+/* tighter bottoms */
+#s-about,#s-work,#s-tools{padding-bottom:40px}
+#s-work,#s-tools,#s-services,#s-process{padding-top:70px}
+/* tools: 6 cards incl. "and more" */
+.tools{grid-template-columns:repeat(6,minmax(0,1fr))}
+.tool.more{background:transparent;border:1px dashed rgba(0,0,0,.25)}
+.tool.more:hover{background:#fff;border-color:transparent}
+@media (max-width:1199.98px){.tools{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:809.98px){.tools{grid-template-columns:repeat(2,minmax(0,1fr))}#s-about,#s-work,#s-tools{padding-bottom:30px}#s-work,#s-tools,#s-services,#s-process{padding-top:50px}}
+@media (min-width:810px){#s-about{padding-top:90px}}
+
+/* live mini-browser */
+.lv .pvb{gap:10px}
+.lv .pvu{gap:6px;justify-content:flex-start;padding:0 4px;max-width:none}
+.lvd{flex:1;text-align:center;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding-right:26px}
+.lvb{width:28px;height:28px;flex:none;border:0;border-radius:8px;background:transparent;color:var(--mut);display:grid;place-items:center;cursor:pointer;transition:background .2s,color .2s}
+.lvb svg{width:15px;height:15px}
+.lvb:hover{color:var(--vi);background:rgba(139,92,246,.1)}
+.lvb:focus-visible{outline:2px solid var(--vi);outline-offset:1px}
+.lvs{display:flex;gap:2px;padding:2px;border-radius:10px;background:var(--bg)}
+.lvs .lvb{width:30px;height:26px;border-radius:7px}
+.lvs .lvb.on{background:#fff;color:var(--vi);box-shadow:0 2px 8px rgba(0,0,0,.06)}
+.lvo{background:var(--vi);color:#fff}.lvo:hover{background:#7c4dee;color:#fff}
+.lvv{position:relative;overflow:hidden;border-radius:10px;aspect-ratio:16/10;background:#f1f1f1}
+.lvv.mob{background:linear-gradient(160deg,#f4f0ff,#f1f1f1)}
+.lvf,.lvsc{position:absolute;inset:0}
+.lvf iframe{position:absolute;top:0;left:0;border:0;transform-origin:0 0;background:#fff}
+.lvv.mob .lvf iframe{border-radius:22px;box-shadow:0 20px 50px rgba(0,0,0,.12)}
+.lvsc{overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:rgba(139,92,246,.4) transparent}
+.lvsc img{display:block;width:100%;height:auto;user-select:none}
+.lvv.mob .lvsc{padding:16px 0}
+.lvv.mob .lvsc img{width:min(300px,62%);margin:0 auto;border-radius:20px;box-shadow:0 20px 50px rgba(0,0,0,.12)}
+.lvl{position:absolute;inset:0;display:grid;place-items:center;background:#f1f1f1;opacity:0;pointer-events:none;transition:opacity .35s}
+.lvl.on{opacity:1}
+.lvl span{width:28px;height:28px;border-radius:50%;border:2.5px solid rgba(139,92,246,.2);border-top-color:var(--vi);animation:lvspin .8s linear infinite}
+@keyframes lvspin{to{transform:rotate(360deg)}}
+.lvh{margin:0;padding:0 6px 2px;font:500 12px/1.3 var(--fu);color:var(--mut)}
+.si .im.lv .lvv{aspect-ratio:16/10}
+.svim.lv .lvv{aspect-ratio:16/9}
+.gl .mlv{background:#fff;border-radius:12px;box-shadow:none}
+.gl .mlv .lvv{aspect-ratio:16/9;max-height:62vh}
+@media (max-width:809.98px){
+ .lvv{aspect-ratio:4/5}.svim.lv .lvv,.si .im.lv .lvv{aspect-ratio:4/5}.gl .mlv .lvv{aspect-ratio:4/5;max-height:58vh}
+ .lvd{padding-right:0}.lv .pvd{display:none}
+}
+.gl .mlv .pvb{padding-right:58px}
+
+.lv{min-width:0;max-width:100%;overflow:hidden}
+.lv .pvb{min-width:0}.lv .pvu{min-width:0}
+.lvv,.lvsc{overflow-x:hidden}
+.lvsc img{max-width:100%}
+.lvv.mob .lvsc img{max-width:none;width:min(300px,70%)}
+@container (max-width:420px){.lv .pvd{display:none}}
+.si .im.lv{container-type:inline-size}
+
+</style>
+</head>
+<body>
+<div class="mbg" id="mbg"></div>
+<nav class="nav" id="nav"></nav>
+<main id="app"></main>
+<footer class="foot" id="foot"></footer>
+<div class="ov" id="ov" aria-hidden="true">
+  <div class="md" role="dialog" aria-modal="true" aria-labelledby="mT">
+    <button class="x" id="mX" type="button" aria-label="Закрити"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M2 2l10 10M12 2 2 12"/></svg></button>
+    <div class="gl" id="mlv"></div>
+    <div class="mb"><div class="l"><div id="mS"></div><h2 id="mT" style="font-size:clamp(28px,3vw,40px)"></h2><p class="mut" id="mD"></p><ul id="mL"></ul></div>
+      <div class="mf"><dl id="mF"></dl><div class="btns" id="mBtns"></div></div></div>
+  </div>
+</div>
+<div class="shv" id="shv" aria-hidden="true"><div class="shp" role="dialog" aria-modal="true"><div class="shb"><span class="grab"></span><span class="pvt" id="pvt">Попередній перегляд</span><a class="pgb" id="pgb" href="#home"><span class="pgl">Переглянути сторінку</span><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2 7h10M8 3l4 4-4 4"/></svg></a><button class="x" id="shx" type="button" aria-label="Закрити"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M2 2l10 10M12 2 2 12"/></svg></button></div><div class="shc" id="shc"></div></div></div>
+<div class="toast" id="toast" role="status"></div>
+<script>
+const T={
+uk:{home:"Головна",tools:"Інструменти",process:"Процес",miniY:"роки в дизайні",miniP:"запущених проєктів",about:"Про мене",work:"Роботи",services:"Послуги",blog:"Блог",contact:"Контакти",contactMe:"Написати мені",menu:"Меню",close:"Закрити",
+heroT:"UI/UX дизайн і брендинг для digital-first епохи.",heroP:"Перетворюю складні ідеї на зрозумілі інтерфейси, що працюють на результат. Допомагаю брендам будувати змістовний зв’язок з аудиторією через продумані дизайн-системи.",
+start:"Обговорити проєкт",watch:"Дивитись портфоліо",branding:"Брендинг",design:"Дизайн",
+quote:"Дизайн — це не лише те, як він виглядає, а й те, як він працює. Кожен проєкт починається з глибокої стратегії й закінчується відчутним результатом.",name:"Юлія Тарасенко",role:"UI/UX дизайнерка",
+aboutS:"Про мене",aboutT:"UI/UX дизайнерка|зі стратегічним мисленням.",aboutP:"Поєдную складні бізнес-цілі та інтуїтивні потреби користувачів через продуманий дизайн і чітку візуальну айдентику.",
+s1:"Задоволених клієнтів у цифрових продуктах і брендингу. Я фокусуюсь на конверсії та зручності — не лише на естетиці.",s2:"Роки в дизайні. Працюю зі стартапами й сталими бізнесами, створюючи візуальну мову, яка резонує та масштабується.",s3:"Запущених проєктів — від лендингів до інтернет-магазинів і веб-сервісів.",stK1:"Клієнти",stK2:"Досвід",stK3:"Проєкти",more:"Більше про мене",
+svcS:"Послуги",svcT:"Що я роблю|найкраще.",svcT2:"Чим я можу бути|корисною саме вам",svcP:"Від першої ідеї до запуску — дизайн під ключ, що допомагає брендам вирізнятися, масштабуватися та говорити зі своєю аудиторією.",includes:"Включає",priceL:"Вартість",from:"від",tgB:"Написати в Telegram",hk1t:"Не знаєте, з чого почати?",hk1d:"Напишіть пару речень про задачу — підкажу формат і порядок робіт.",hk2t:"Ціна залежить від обсягу",hk2d:"Надішліть посилання чи ТЗ — оціню вартість і терміни протягом дня.",hk2b:"Отримати оцінку",hk3t:"Готові до першого кроку?",hk3d:"Розкажіть про свій проєкт — домовимося про короткий дзвінок і складемо план.",preview:"Попередній перегляд",lvReload:"Оновити",lvMode:"Режим перегляду",lvDesk:"Десктоп",lvMob:"Мобільна версія",lvHint:"Це живий сайт — гортайте й клікайте прямо тут",lvHint2:"Гортайте превʼю · повна версія — за кнопкою ↗",lvHint3:"У claude.ai показується знімок сторінки — на опублікованому сайті тут відкриється живий сайт",viewPage:"Переглянути сторінку",otherSvc:"Інші послуги",toolsL:"Інструменти",resultL:"Результат",
+workS:"Обрані роботи",workT:"Стратегічний дизайн|для амбітних брендів.",moreWorks:"Більше робіт",
+blogS:"Будь в курсі",blogT:"Натхнення та інсайти",blogP:"Мої думки, креативні ідеї та свіжі тренди цифрових інновацій і дизайну.",allBlog:"Весь блог",
+ctaS:"Попрацюймо разом",ctaT:"Маєте ідею? Втілимо її.",ctaP:"Виведіть бізнес на новий рівень з дизайном, що конвертує та захоплює вашу аудиторію.",
+footP:"UI/UX дизайнерка та креативна партнерка у створенні сильних digital-брендів. У фокусі — ясність, у дизайні — ріст.",based:"Україна • Працюю по всьому світу",quick:"Навігація",touch:"Зв’язатися",email:"Email:",tg:"Telegram:",copy:"© 2026 Юлія Тарасенко. Усі права захищені.",privacy:"Політика конфіденційності",terms:"Умови використання",
+aboutE:"/Про мене",aboutH:"UI/UX дизайнерка та креативна партнерка.",aboutD:"Живу в Україні та створюю ефективні цифрові продукти й запам’ятовувані бренди для амбітних клієнтів по всьому світу.",seeWorks:"Мої роботи",
+whoS:"Хто я",who1:"Я допомагаю брендам знайти свій цифровий голос,",who2:"поєднуючи стратегію, креатив і дизайн, орієнтований на людей.",who3:"З фокусом на ясності та змісті створюю досвід, що запам’ятовується, з’єднує з аудиторією й веде бізнес до успіху.",
+j1:"Мій шлях",j1t:"Любов до чистої естетики й логічний підхід зробили мене універсальною UI/UX спеціалісткою, яка допомагає клієнтам перетворювати складні ідеї на вивірені цифрові продукти.",
+j2:"Моя місія",j2t:"Перетворювати бізнес-цілі на бездоганні, швидкі цифрові рішення, які люблять користувачі, — з відчутним ефектом і довгостроковою цінністю для кожного клієнта.",
+j3:"Моя філософія",j3t:"Я вірю, що хороший дизайн — потужний стратегічний інструмент. Мій процес базується на емпатії до користувача, візуальній точності та невпинному фокусі на розв’язанні задач, а не просто на візуалі.",
+toolsS:"Інструменти",toolsT:"Інструменти,|з якими я працюю.",toolsP:"Використовую найкращі індустріальні платформи та сучасні ШІ-інструменти, щоб гарантувати pixel-perfect дизайн, швидке прототипування й продуктивний фінальний результат.",
+tFigma:"UI дизайн, прототипи",tClaude:"Сайти й адмінки з ШІ",resS:"Ресурси для роботи",resT:"Звідки беру натхнення й матеріали",more2:"та інші",more3t:"сервіси під задачу",more2d:"десятки сервісів під задачу",tFramer:"No-code розробка",tGpt:"Промпт-інжиніринг",tGemini:"Генерація зображень",
+workE:"/Моє портфоліо",workH:"Стратегічний дизайн, що рухає справу вперед.",workD:"Добірка проєктів, де естетична точність зустрічається з бізнес-цілями. Від молодих брендів до сталих компаній — кожен піксель має значення.",
+svcE:"/Мої послуги",svcH:"Дизайн, що не лише гарний — він працює.",svcD:"Від стратегічного брендингу до швидких сайтів з власною адмінкою. Надаю повний цикл рішень, які допомагають амбітним брендам масштабуватися та залишатися актуальними в digital-світі.",
+procS:"Процес роботи",procT:"Шлях від ідеї|до запуску",
+blogE:"/Мій блог",blogH:"Інсайти, поради та тренди індустрії",blogD:"Мої статті, гайди й нотатки, щоб бути на крок попереду в мінливому digital-світі.",
+postedOn:"Опубліковано",postedAt:"Рубрика",moreRes:"Ще статті",
+aboutProj:"Про проєкт",industry:"Індустрія",year:"Рік",svcsL:"Послуги",challenges:"Виклики",problem:"Задача",approach:"Підхід",takeaways:"Ключові висновки",otherWorks:"Інші роботи",
+visit:"Переглянути за посиланням",viewCase:"Переглянути проєкт",open:"Детальніше",type:"Тип",roleL:"Моя роль",stack:"Стек",status:"Статус",prev:"Назад",next:"Далі",gallery:"Галерея",
+live:"Готовий",wip:"В роботі",care:"Підтримка",
+legalE:"/Ліцензії та повідомлення",updated:"Оновлено: 2 грудня 2026",
+nf:"Вибачте, такої сторінки зараз немає.",nf2:"Сторінка, яку ви шукаєте, не існує або була переміщена.",back:"На головну",langL:"Мова"},
+en:{home:"Home",tools:"Tools",process:"Process",miniY:"years in design",miniP:"projects launched",about:"About",work:"Work",services:"Services",blog:"Blog",contact:"Contact",contactMe:"Contact me",menu:"Menu",close:"Close",
+heroT:"UI/UX Design & Branding for the digital-first era.",heroP:"Transforming complex ideas into intuitive, high-impact interfaces. I help brands build meaningful connections with their audience through thoughtful design systems.",
+start:"Start your project",watch:"Watch portfolio",branding:"Branding",design:"Design",
+quote:"Design is not just what it looks like; it’s how it works. Every project starts with a deep strategy and ends with a measurable impact.",name:"Yuliia Tarasenko",role:"UI/UX designer",
+aboutS:"About me",aboutT:"UI/UX Designer|with a strategic edge.",aboutP:"I bridge the gap between complex business goals and intuitive user needs through purposeful design and clear visual identity.",
+s1:"Client satisfaction rate across diverse digital products and branding systems. I focus on conversion and usability — not just aesthetics.",s2:"Years of experience in the design industry. Working with startups and established businesses to create visual languages that resonate and scale.",s3:"Projects launched — from landing pages to online stores and web services.",stK1:"Clients",stK2:"Experience",stK3:"Projects",more:"More about me",
+svcS:"Services",svcT:"What I do|best.",svcT2:"How I can be|useful to you",svcP:"From initial concept to final launch, I provide end-to-end design solutions that help brands stand out, scale, and connect with their audience.",includes:"Includes",priceL:"Pricing",from:"from",tgB:"Message on Telegram",hk1t:"Not sure where to start?",hk1d:"Write a couple of lines about your task — I’ll suggest the format and the order of work.",hk2t:"Price depends on scope",hk2d:"Send a link or a brief — I’ll estimate cost and timeline within a day.",hk2b:"Get an estimate",hk3t:"Ready for the first step?",hk3d:"Tell me about your project — we’ll set up a short call and make a plan.",preview:"Preview",lvReload:"Reload",lvMode:"View mode",lvDesk:"Desktop",lvMob:"Mobile",lvHint:"This is the live site — scroll and click right here",lvHint2:"Scroll the preview · full site via ↗",lvHint3:"claude.ai shows a page snapshot — on the published site the live website opens here",viewPage:"View full page",otherSvc:"Other services",toolsL:"Tools",resultL:"Deliverables",
+workS:"Selected Work",workT:"Strategic design|for ambitious brands.",moreWorks:"See more works",
+blogS:"Get Informed",blogT:"Inspiration and Insights",blogP:"Explore my insights, creative ideas, and the latest trends in digital innovation and design.",allBlog:"See all blog",
+ctaS:"Let’s work together",ctaT:"Have an idea? Let’s make it real.",ctaP:"Take your business to the next level with a design that converts and captivates your audience.",
+footP:"UI/UX Designer & Creative Partner specialized in building high-impact digital brands. Focused on clarity, designed for growth.",based:"Based in Ukraine • Working Worldwide",quick:"Quick links",touch:"Get in touch",email:"Email:",tg:"Telegram:",copy:"© 2026 Yuliia Tarasenko. All rights reserved.",privacy:"Privacy Policy",terms:"Terms of Service",
+aboutE:"/About me",aboutH:"UI/UX Designer and Creative Partner.",aboutD:"Based in Ukraine, crafting impactful digital products and memorable brands for ambitious clients worldwide.",seeWorks:"See my works",
+whoS:"Who am I",who1:"I help visionary brands find their digital voice",who2:"by blending strategy, creativity, and user-centered design.",who3:"With a focus on clarity and purpose, I create memorable experiences that connect with audiences and drive business success.",
+j1:"My Journey",j1t:"With a passion for clean aesthetics and a logical approach, I’ve navigated the digital design landscape to become a versatile UI/UX professional, helping clients turn complex ideas into refined digital experiences.",
+j2:"My Mission",j2t:"To transform business goals into seamless, high-performance digital solutions that users love, delivering measurable impact and long-term value for every client.",
+j3:"My Philosophy",j3t:"I believe that good design is a powerful strategic tool. My process is deeply rooted in user empathy, visual precision, and a relentless focus on solving problems, not just creating visuals.",
+toolsS:"Tools",toolsT:"The tools|I work with.",toolsP:"I use the best industry-standard platforms and cutting-edge AI tools to ensure pixel-perfect design, rapid prototyping, and high-performance final products.",
+tFigma:"UI Design, prototyping",tClaude:"AI-built sites & admin panels",resS:"Resources I work with",resT:"Where I find inspiration and assets",more2:"and more",more3t:"tools for the task",more2d:"dozens of tools for the task",tFramer:"No code development",tGpt:"Prompt engineering",tGemini:"Image generation",
+workE:"/My Portfolio",workH:"Strategic design that moves the needle.",workD:"A curated selection of projects where aesthetic precision meets business objectives. From high-growth startups to established brands — every pixel is intentional.",
+svcE:"/My Services",svcH:"Design that doesn't just look good — it works.",svcD:"From strategic branding to fast websites with their own admin panel. I provide end-to-end solutions that help ambitious brands scale and stay relevant in a digital-first world.",
+procS:"Work Process",procT:"From idea|to launch",
+blogE:"/My Blog",blogH:"Insights, Tips, and Industry Trends",blogD:"Explore my latest articles, guides, and updates to stay ahead in the ever-evolving digital world.",
+postedOn:"Posted on",postedAt:"Posted at",moreRes:"More Resources",
+aboutProj:"About the project",industry:"Industry",year:"Year",svcsL:"Services",challenges:"Challenges",problem:"Problem",approach:"Approach",takeaways:"Key Takeaways",otherWorks:"Other Works",
+visit:"Visit live site",viewCase:"View project",open:"View project",type:"Type",roleL:"My role",stack:"Stack",status:"Status",prev:"Previous",next:"Next",gallery:"Gallery",
+live:"Live",wip:"In progress",care:"Support",
+legalE:"/License & Notices",updated:"Last update: Dec 2, 2026",
+nf:"Apologies, the page you're seeking cannot be found at the moment.",nf2:"The page you are looking for does not exist or has been moved.",back:"Back to homepage",langL:"Language"}
+};
+
+const SVC={
+uk:[["UX/UI дизайн","Інтерфейси, зосереджені на користувачі, що розв’язують складні бізнес-задачі та залучають.",["Дослідження користувачів","Вайрфрейми","UI дизайн","Інтерактивні прототипи","Дизайн-системи","Юзабіліті-тестування"],"ar-cover",
+"Працюю у Figma: від аналізу конкурентів і структури сторінок до вивірених макетів для десктопа, планшета й телефона. Збираю інтерактивний прототип і дизайн-систему, тож розробник отримує все, щоб зверстати без здогадок.",["Figma","FigJam","Gemini"],["Макети для всіх екранів","Клікабельний прототип","UI-кіт і стилі","ТЗ для розробника"],[["Лендинг","300"],["Багатосторінковий сайт","600"],["Інтернет-магазин","900"],["UX-аудит і редизайн","150"]],"За потреби можу перенести готовий дизайн на WordPress або OpenCart — без залучення сторонніх спеціалістів."],
+["No-code та ШІ-розробка","Швидкі адаптивні сайти, зібрані й запущені без затримок класичної розробки — з власною адмінкою.",["Адаптивна верстка","Власна адмінка","Кастомні анімації","SEO-оптимізація","Багатомовність","Підключення домену"],"lagoda-g1",
+"Збираю сайти разом з Claude: дизайн одразу перетворюється на живий код — без шаблонів і обмежень конструкторів. Додаю власну адмінку, щоб ви самі редагували тексти, ціни й фото, налаштовую мови, SEO та запускаю на Vercel.",["Claude","Vercel","Supabase","Framer"],["Робочий сайт під ключ","Адмінка для контенту","Домен і хостинг","Базове SEO"],[["Лендинг з адмінкою","500"],["Корпоративний сайт з адмінкою й мовами","900"],["Веб-сервіс з кабінетом","1500"]],"Для окремих технічних задач залучаю розробника (особливі умови конфіденційності, збереження даних, онлайн-оплати тощо)."],
+["Брендинг та айдентика","Цілісна візуальна мова, що передає душу вашого бренду й закріплює його позицію на ринку.",["Бренд-стратегія","Логотип і варіації","Типографічна система","Кольорова палітра","Брендбук","Шаблони для маркетингу"],"svc-brand",
+"Починаю з характеру бренду: цінності, аудиторія, конкуренти. Далі — логотип, шрифтова пара, палітра й графічні елементи, які разом складаються у впізнавану систему. Усе фіксую в брендбуку, щоб бренд виглядав однаково на сайті, в соцмережах і на упаковці.",["Figma","Gemini","GPT"],["Логотип і варіації","Брендбук","Шаблони для соцмереж","Носії та мокапи"],[["Логотип","200"],["Айдентика й брендбук","500"],["Шаблони для соцмереж","100"]],""]],
+en:[["UX/UI Design","User-centric interfaces designed to solve complex business challenges and drive engagement.",["User Research","Wireframing","UI Design","Interactive Prototyping","Design Systems","Usability Testing"],"ar-cover",
+"I work in Figma: from competitor research and page structure to polished layouts for desktop, tablet and mobile. I build an interactive prototype and a design system, so the developer gets everything needed to build without guesswork.",["Figma","FigJam","Gemini"],["Layouts for every screen","Clickable prototype","UI kit and styles","Developer spec"],[["Landing page","300"],["Multi-page website","600"],["Online store","900"],["UX audit & redesign","150"]],"If needed, I can also move the finished design to WordPress or OpenCart — no extra specialists involved."],
+["No Code & AI Development","High-performance, responsive websites built and launched without traditional coding delays — with their own admin panel.",["Responsive Layouts","Custom admin panel","Custom Animations","SEO Optimization","Multilingual","Domain Integration"],"lagoda-g1",
+"I build websites together with Claude: the design turns straight into real code — no templates, no website-builder limits. I add a custom admin panel so you can edit texts, prices and photos yourself, set up languages and SEO, and launch on Vercel.",["Claude","Vercel","Supabase","Framer"],["Turnkey website","Content admin panel","Domain and hosting","SEO basics"],[["Landing page with admin","500"],["Corporate site with admin & languages","900"],["Web service with user accounts","1500"]],"For specific technical tasks I bring in a developer (special privacy requirements, data storage, online payments, etc.)."],
+["Branding & Identity","Cohesive visual languages that define your brand’s soul and secure your market presence.",["Brand Strategy","Logo Suite","Typography System","Color Palette","Brand Manual","Marketing Asset Templates"],"svc-brand",
+"I start with the brand’s character: values, audience, competitors. Then come the logo, type pairing, palette and graphic elements that add up to a recognisable system. Everything goes into a brand manual, so the brand looks the same on the site, on social media and on packaging.",["Figma","Gemini","GPT"],["Logo and variations","Brand manual","Social media templates","Brand assets and mockups"],[["Logo","200"],["Identity & brand manual","500"],["Social media templates","100"]],""]]};
+
+const PROC={
+uk:[["01","Аналіз і стратегія","Починаємо з глибоких консультацій та аналізу ринку. Зібравши ключові дані, визначаємо стратегічну дорожню карту під ваші бізнес-цілі."],
+["02","Ітеративне створення","Тут візія набуває форми. Розробляємо ключові макети й інтегруємо ваш фідбек через спільні правки — аж до затвердження фінального дизайну."],
+["03","UX-валідація","Ми не просто малюємо — ми перевіряємо. Через ретельне UX-тестування переконуємось, що інтерфейс інтуїтивний, доступний і ефективний для користувачів."],
+["04","Фінальний запуск","Етап передачі. Віддаємо всі вивірені матеріали й документацію, щоб ваша команда мала все для безшовного впровадження."]],
+en:[["01","Analysis & Strategy","We begin with deep-dive consultations and market analysis. By gathering core data, we define a strategic roadmap tailored to your specific business goals."],
+["02","Iterative Creation","This is where the vision takes shape. We develop the core assets, integrating your feedback through a collaborative revision process until the final design is approved."],
+["03","UX Validation","We don't just design; we verify. Through rigorous UX testing, we ensure the interface is intuitive, accessible, and high-performing for your end-users."],
+["04","Final Deployment","The transition phase. We hand over all polished assets and documentation, ensuring your team has everything needed for a seamless implementation."]]};
+
+const EMAIL="ytarasenko999@gmail.com";
+const RES=[["Magnific","M","#111","Апскейл і деталізація зображень","AI upscaling & detail"],["Pinterest","P","#E60023","Мудборди та референси","Moodboards & references"],["Behance","Bē","#1769FF","Кейси та натхнення","Case studies & inspiration"],["Dribbble","D","#EA4C89","UI-ідеї та шоти","UI ideas & shots"],["Mobbin","Mb","#000","Патерни реальних застосунків","Real-world app patterns"],["Unsplash","U","#222","Фото для макетів","Photos for layouts"]];
+const SKILLS=[["Figma",100],["Framer",85],["GPT",90],["Gemini",90]];
+const ST={live:"#22a45d",wip:"#e8a317",care:"#5b7cfa"};
+
+/* projects: img prefix k */
+const P=[
+{id:"lagoda",k:"lagoda",url:"https://lagoda-site-mu.vercel.app/",st:"wip",y:"2026",
+uk:{n:"LAGODA Development",c:"Девелопер резиденцій, Коста-дель-Соль",ind:"Нерухомість · девелопмент",tags:["UX/UI дизайн","Розробка з ШІ","Адмінка"],stack:"Claude · власна адмінка · Vercel",role:"Дизайн, розробка з Claude, адмінка",type:"Корпоративний сайт + каталог",
+lead:"LAGODA: резиденції на Коста-дель-Соль. Сайт нового девелопера з трьома резиденціями в Марбельї, Естепоні та Бенаавісі — від кінематографічного першого екрана до каталогу квартир із планами й цінами.",
+desc:"LAGODA — новий девелопер на Коста-дель-Соль; назва походить від українського слова «лагода» — гармонія й затишок дому. Сайт має одночасно продавати мрію про життя біля моря й давати покупцю та інвестору сухі факти: типи квартир, площі, орієнтацію, наявність і ціни. Проєкт у роботі: дизайн, розробка з Claude і власна адмінка для оновлення каталогу.",
+prob:"Нерухомість off-plan продають ще до того, як з’являється будинок. Треба було викликати довіру до нового бренду без історії, показати три різні резиденції в єдиній системі й не загубити користувача між емоційною подачею та технічними характеристиками.",
+appr:"Зробили **спокійну преміальну айдентику** з великою типографікою та фотореалістичними візуалізаціями. Ключові рішення:",
+apprL:["**Брендований прелоадер і кінематографічний герой:** перше враження в стилі девелоперів преміум-класу.","**Єдиний каталог:** резиденції та типи квартир з площею, терасою, орієнтацією, наявністю й PDF-планами.","**Два сценарії:** окремі розділи для покупців та інвесторів.","**Адмінка:** команда сама оновлює ціни й наявність без розробника."],
+takeL:["**Структура важливіша за ефекти:** один шаблон картки квартири тримає всі три резиденції.","**Чесні дані будують довіру:** реальні площі, орієнтація й статус продажу важать більше за слогани.","**Самостійність клієнта:** власна адмінка знімає залежність від розробника після запуску."]},
+en:{n:"LAGODA Development",c:"Residential developer, Costa del Sol",ind:"Real estate · development",tags:["UX/UI Design","AI-built website","Admin panel"],stack:"Claude · custom admin · Vercel",role:"Design, build with Claude, admin panel",type:"Corporate site + catalogue",
+lead:"LAGODA: Residences on the Costa del Sol. A website for a new developer with three residences in Marbella, Estepona and Benahavís — from a cinematic first screen to a catalogue of homes with plans and prices.",
+desc:"LAGODA is a new developer on the Costa del Sol; the name comes from the Ukrainian word for harmony and the calm of home. The site has to sell the dream of living by the sea while giving buyers and investors the hard facts: home types, areas, orientation, availability and prices. The project is in progress: design, build with Claude and a custom admin panel for the catalogue.",
+prob:"Off-plan homes are sold before the building exists. We needed to build trust in a brand with no track record, present three different residences in one system, and keep users from getting lost between emotional storytelling and technical specs.",
+appr:"We created a **calm premium identity** with large typography and photorealistic renders. Key decisions:",
+apprL:["**Branded preloader and cinematic hero:** a first impression on par with premium developers.","**One catalogue:** residences and home types with area, terrace, orientation, availability and PDF floor plans.","**Two journeys:** dedicated sections for buyers and for investors.","**Admin panel:** the team updates prices and availability without a developer."],
+takeL:["**Structure beats effects:** one home-card template carries all three residences.","**Honest data builds trust:** real areas, orientation and sales status matter more than slogans.","**Client independence:** a custom admin removes the dependency on a developer after launch."]}},
+{id:"del-olivo",k:"olivo",url:"https://del-olivo-delta.vercel.app/",st:"wip",y:"2026",
+uk:{n:"Del Olivo",c:"Іспанська оливкова олія, сайт бренду",ind:"Харчова продукція · B2B-експорт",tags:["UX/UI дизайн","Розробка з ШІ","Адмінка"],stack:"Claude · власна адмінка · Vercel",role:"Дизайн, розробка з Claude, адмінка",type:"Сайт бренду + B2B",
+lead:"Del Olivo: від гаю до вашого столу. Сайт для виробника іспанської олії extra virgin, що поєднує сторітелінг бренду з окремим B2B-напрямом для імпортерів і дистриб’юторів.",
+desc:"Del Olivo — виробник іспанської оливкової олії першого холодного віджиму. Сайт розповідає шлях продукту главами — гай, олива, олія, дорога, кухня, ваш стіл — і паралельно веде B2B-аудиторію до запиту на постачання. Проєкт у роботі: дизайн, розробка з Claude і власна адмінка для контенту.",
+prob:"Одна сторінка мала працювати для двох дуже різних аудиторій: для людей, яким важливі смак і походження, і для закупівельників, яким потрібні обсяги, мінімальне замовлення й формати. Треба було зберегти теплу атмосферу бренду й не сховати бізнес-інформацію.",
+appr:"Побудували сайт як **історію з шести глав** з природною, землистою палітрою. Ключові рішення:",
+apprL:["**Сторітелінг-герой:** шість глав від гаю до столу з прогрес-навігацією.","**Картка продукту:** колір, аромат, смак, бленд і формати від 0,5 до 5 л.","**B2B-блок «Постачання з першого погляду»:** ключові умови для імпортерів і заявка через WhatsApp.","**Адмінка:** клієнт сам редагує тексти й дані."],
+takeL:["**Дві аудиторії — один ритм:** емоційні глави чергуються з фактами, тож ніхто не почувається зайвим.","**Мінімум тертя для B2B:** короткий запит у месенджер працює краще за довгі форми.","**Контент змінюється — сайт ні:** редагування через адмінку без правок у коді."]},
+en:{n:"Del Olivo",c:"Spanish olive oil, brand website",ind:"Food & beverage · B2B export",tags:["UX/UI Design","AI-built website","Admin panel"],stack:"Claude · custom admin · Vercel",role:"Design, build with Claude, admin panel",type:"Brand site + B2B",
+lead:"Del Olivo: From the grove to your table. A website for a Spanish extra virgin olive oil producer that blends brand storytelling with a dedicated B2B track for importers and distributors.",
+desc:"Del Olivo produces cold-extracted Spanish extra virgin olive oil. The site tells the product’s journey in chapters — the grove, the olive, the oil, the road, the kitchen, your table — while guiding the B2B audience to a supply enquiry. The project is in progress: design, build with Claude and a custom content admin.",
+prob:"One page had to work for two very different audiences: people who care about taste and origin, and buyers who need volumes, minimum order and formats. We had to keep the warm brand atmosphere without hiding the business information.",
+appr:"We built the site as a **six-chapter story** with a natural, earthy palette. Key decisions:",
+apprL:["**Storytelling hero:** six chapters from grove to table with progress navigation.","**Product card:** colour, aroma, taste, blend and formats from 0.5 to 5 L.","**B2B “Supply at a glance” block:** key terms for importers and a WhatsApp enquiry.","**Admin panel:** the client edits texts and data on their own."],
+takeL:["**Two audiences, one rhythm:** emotional chapters alternate with facts, so nobody feels out of place.","**Low friction for B2B:** a short messenger enquiry beats a long form.","**Content changes, the site doesn’t:** edits go through the admin, not the code."]}},
+{id:"beauty-lady",k:"bl",url:"https://beautylady.ua/",emb:false,st:"live",y:"2026",
+uk:{n:"Beauty Lady",c:"Інтернет-магазин для майстрів манікюру",ind:"E-commerce · б’юті",tags:["UX/UI дизайн","ТЗ для розробника","Підтримка"],stack:"OpenCart",role:"UI/UX дизайн, ТЗ, підтримка",type:"E-commerce",
+lead:"Beauty Lady: все для манікюру та педикюру в одному місці. Великий магазин матеріалів для майстрів, який я розвиваю ітераціями: нові блоки, акції, механіки лояльності.",
+desc:"Beauty Lady — інтернет-магазин гель-лаків, баз, обладнання та інструментів з тисячами товарів. Магазин уже працює на OpenCart, тож моя роль — постійна підтримка й покращення: редизайн блоків, сезонні банери, нові механіки та технічні завдання для розробника на кожну зміну.",
+prob:"Покращувати живий магазин складніше, ніж малювати з нуля: кожна зміна має вписатися в наявну тему OpenCart, не зламати покупки й бути зрозумілою для розробника. А майстрам потрібно швидко знаходити потрібне серед тисяч позицій.",
+appr:"Працюємо **маленькими ітераціями з чіткими ТЗ**. Ключові рішення:",
+apprL:["**Перший екран з пошуком:** поле пошуку та часті запити одразу під заголовком.","**Сезонні акції:** банери та стрічки для розпродажів на кшталт Black Friday.","**Лояльність:** блоки подарунків до замовлення й бонусної системи.","**ТЗ на кожну зміну:** макет, стани й поведінка для розробника."],
+takeL:["**Ітерації замість редизайну:** магазин стає кращим, не зупиняючи продажі.","**Хороше ТЗ економить гроші:** менше уточнень і переробок з розробником.","**Пошук — головний інструмент:** для професійної аудиторії швидкість важливіша за натхнення."]},
+en:{n:"Beauty Lady",c:"Online store for nail professionals",ind:"E-commerce · beauty",tags:["UX/UI Design","Developer specs","Support"],stack:"OpenCart",role:"UI/UX design, specs, support",type:"E-commerce",
+lead:"Beauty Lady: Everything for manicure and pedicure in one place. A large store for nail professionals that I grow in iterations: new blocks, promos and loyalty mechanics.",
+desc:"Beauty Lady is an online store of gel polishes, bases, equipment and tools with thousands of products. The store already runs on OpenCart, so my role is ongoing support and improvement: block redesigns, seasonal banners, new mechanics and a developer spec for every change.",
+prob:"Improving a live store is harder than designing from scratch: every change has to fit the existing OpenCart theme, not break checkout and be clear to the developer. Meanwhile professionals need to find the right product among thousands quickly.",
+appr:"We work in **small iterations with clear specs**. Key decisions:",
+apprL:["**Search-first hero:** a search field and popular queries right under the headline.","**Seasonal promos:** banners and tickers for sales like Black Friday.","**Loyalty:** gift-with-order and bonus programme blocks.","**A spec for every change:** layout, states and behaviour for the developer."],
+takeL:["**Iterations instead of a redesign:** the store improves without pausing sales.","**A good spec saves money:** fewer questions and rework with the developer.","**Search is the main tool:** for a professional audience speed matters more than inspiration."]}},
+{id:"plastiza",k:"pl",url:"https://plastiza.org/",st:"live",y:"2025",
+uk:{n:"PLASTIZA",c:"Виробник пластикових деталей, B2B",ind:"Виробництво · будівництво",tags:["UX/UI дизайн","Розробка з ШІ","Каталог"],stack:"Next.js · Claude",role:"Дизайн і розробка з Claude",type:"B2B сайт-каталог",
+lead:"PLASTIZA: виробництво пластикових деталей. Двомовний сайт-каталог для українського виробника фіксаторів арматури, лиття під тиском і виготовлення пресформ.",
+desc:"PLASTIZA випускає фіксатори арматури та опалубочні аксесуари для монолітного будівництва, а також виготовляє вироби й пресформи на замовлення. Сайт поєднує каталог власної продукції з характеристиками та сторінки виробничих послуг, з українською й англійською версіями. Сайт запущено, інформацію поступово доповнюємо.",
+prob:"B2B-покупцю в будівництві потрібні точні дані — розміри, фасування, призначення — а замовнику лиття важливо побачити реальне виробництво. Треба було перетворити PDF-каталог на зручний онлайн-каталог і показати потужності без маркетингового шуму.",
+appr:"Обрали **індустріальну темну естетику** з великою типографікою та фото реального цеху. Ключові рішення:",
+apprL:["**Каталог з фільтрами:** усі лінійки продукції з характеристиками та фасуванням.","**Сторінки послуг:** лиття пластикових виробів і виготовлення пресформ окремо.","**Швидкий запит:** телефон і консультація прямо на першому екрані.","**Дві мови:** українська та англійська версії з SEO-налаштуваннями."],
+takeL:["**Факти продають у B2B:** чисті характеристики працюють краще за прикметники.","**Справжнє виробництво — найкращий візуал:** фото цеху будують довіру.","**Сайт росте разом з бізнесом:** структура готова до нових продуктів."]},
+en:{n:"PLASTIZA",c:"Plastic parts manufacturer, B2B",ind:"Manufacturing · construction",tags:["UX/UI Design","AI-built website","Catalogue"],stack:"Next.js · Claude",role:"Design and build with Claude",type:"B2B website-catalogue",
+lead:"PLASTIZA: Plastic parts manufacturing. A bilingual website-catalogue for a Ukrainian maker of rebar spacers, injection moulding and mould making.",
+desc:"PLASTIZA produces rebar spacers and formwork accessories for monolithic construction and makes custom parts and moulds. The site combines a catalogue of its own products with specs and pages for manufacturing services, in Ukrainian and English. The site is live and the content keeps growing.",
+prob:"B2B construction buyers need precise data — sizes, packaging, purpose — while moulding clients want to see real production. We had to turn a PDF catalogue into a usable online catalogue and show capacity without marketing noise.",
+appr:"We chose an **industrial dark aesthetic** with large type and photos of the real workshop. Key decisions:",
+apprL:["**Catalogue with filters:** every product line with specs and packaging.","**Service pages:** plastic injection moulding and mould making separately.","**Quick enquiry:** phone and consultation right on the first screen.","**Two languages:** Ukrainian and English versions with SEO setup."],
+takeL:["**Facts sell in B2B:** clean specs work better than adjectives.","**Real production is the best visual:** workshop photos build trust.","**The site grows with the business:** the structure is ready for new products."]}},
+{id:"artecon",k:"ar",url:"https://artecon.es/uk/",st:"live",y:"2025",
+uk:{n:"ARTECON",c:"Будівельна компанія, Марбелья",ind:"Будівництво · преміальна нерухомість",tags:["UX/UI дизайн","Figma","Багатомовність"],stack:"Figma · WordPress",role:"UI/UX дизайн у Figma",type:"Корпоративний сайт",
+lead:"ARTECON: будівництво вілл і ремонт під ключ у Марбельї. Багатомовний сайт генпідрядника на Коста-дель-Соль: дизайн у Figma, розробка на WordPress.",
+desc:"ARTECON — будівельна компанія повного циклу в Марбельї: генпідряд, управління проєктами, будівництво вілл і ремонт. Я спроєктувала сайт у Figma, а розробниця зібрала його на WordPress. Сайт працює кількома мовами для міжнародних клієнтів.",
+prob:"Клієнти преміальних вілл часто живуть в іншій країні й обирають підрядника дистанційно. Сайт мав переконати в надійності: показати досвід, прозорість процесу й реальні об’єкти — і бути зручним кількома мовами.",
+appr:"Зробили **стриману преміальну подачу** з червоним акцентом бренду. Ключові рішення:",
+apprL:["**Сильний перший екран:** фото вілли, чітка пропозиція та дві дії — послуги й консультація.","**Довіра в цифрах:** досвід, площі та кількість об’єктів на видному місці.","**Портфоліо об’єктів:** локація, термін і площа на кожній картці.","**Мовні версії:** дизайн, що витримує довгі тексти різними мовами."],
+takeL:["**Дизайн має пережити розробку:** детальні макети й стани в Figma зберегли задум на WordPress.","**Дистанційний клієнт шукає докази:** реальні об’єкти важливіші за обіцянки.","**Мови впливають на верстку:** закладати запас під довші слова треба одразу."]},
+en:{n:"ARTECON",c:"Construction company, Marbella",ind:"Construction · premium real estate",tags:["UX/UI Design","Figma","Multilingual"],stack:"Figma · WordPress",role:"UI/UX design in Figma",type:"Corporate website",
+lead:"ARTECON: Turnkey villa construction and renovation in Marbella. A multilingual website for a Costa del Sol general contractor: designed in Figma, built on WordPress.",
+desc:"ARTECON is a full-cycle construction company in Marbella: general contracting, project management, villa construction and renovation. I designed the site in Figma and a developer built it on WordPress. It runs in several languages for international clients.",
+prob:"Clients of premium villas often live abroad and choose a contractor remotely. The site had to prove reliability — show experience, a transparent process and real projects — and stay comfortable in several languages.",
+appr:"We went for a **restrained premium presentation** with the brand’s red accent. Key decisions:",
+apprL:["**Strong first screen:** a villa photo, a clear offer and two actions — services and consultation.","**Trust in numbers:** experience, areas and number of projects up front.","**Project portfolio:** location, timeline and area on every card.","**Language versions:** a layout that holds long texts in different languages."],
+takeL:["**Design must survive development:** detailed Figma layouts and states kept the idea intact on WordPress.","**Remote clients look for proof:** real projects matter more than promises.","**Languages affect layout:** plan room for longer words from day one."]}},
+{id:"code",k:"code",url:"https://code-matrix.space/",st:"live",y:"2026",
+uk:{n:"CODE",c:"Сервіс матриці долі, власний проєкт",ind:"Веб-сервіс · самопізнання",tags:["Продукт","UX/UI дизайн","Розробка з ШІ"],stack:"Claude · Supabase · Vercel",role:"Ідея, дизайн, розробка з Claude",type:"Веб-сервіс",
+lead:"CODE: розрахуй свій код. Мій власний сервіс: калькулятор матриці долі з інтерактивною схемою, сумісністю, прогнозом по роках і ШІ-тлумачем таро.",
+desc:"CODE — мій особистий проєкт, зручніша альтернатива популярним калькуляторам матриці долі. Дата народження перетворюється на інтерактивну карту з 22 арканів: сфери життя, сумісність, прогноз по роках і ШІ-тлумач таро для тих, хто розкладає карти сам. Онлайн-оплату ще не підключено, тож підписки поки вмикаю вручну через адмінку.",
+prob:"Схожі сервіси перевантажені й незручні: схема матриці не клікабельна, тексти розкидані, на телефоні користуватися важко. Хотілося зробити спокійний «дашборд» у стилі iOS, де головне безкоштовне, а розширене — у тарифах.",
+appr:"Побудувала сервіс як **мінімалістичний дашборд** з космічною атмосферою. Ключові рішення:",
+apprL:["**Інтерактивна матриця:** кожна позиція клікабельна й веде до тлумачення.","**Режими:** особиста матриця, сумісність і прогноз по роках.","**ШІ-таро:** тлумачення розкладу в контексті запитання.","**Кабінет і тарифи:** базове безкоштовне, розширене — за підпискою через адмінку."],
+takeL:["**Продукт для себе — найкраща школа:** від ідеї й дизайну до бази даних і деплою.","**Безкоштовне ядро залучає:** основна цінність доступна без реєстрації.","**Запуск поетапно:** спершу українська версія й ручні підписки, далі — оплата й інші мови."]},
+en:{n:"CODE",c:"Destiny Matrix service, personal project",ind:"Web service · self-discovery",tags:["Product","UX/UI Design","AI-built website"],stack:"Claude · Supabase · Vercel",role:"Idea, design, build with Claude",type:"Web service",
+lead:"CODE: Calculate your code. My own service: a Destiny Matrix calculator with an interactive chart, compatibility, yearly forecast and an AI tarot reader.",
+desc:"CODE is my personal project — a more convenient alternative to popular Destiny Matrix calculators. A date of birth becomes an interactive map of the 22 arcana: life areas, compatibility, yearly forecast and an AI tarot reader for people who lay out their own cards. Online payments aren’t connected yet, so I switch on subscriptions manually in the admin.",
+prob:"Similar services are cluttered and awkward: the matrix chart isn’t clickable, texts are scattered, and they’re hard to use on a phone. I wanted a calm iOS-style dashboard where the essentials are free and extras live in plans.",
+appr:"I built the service as a **minimal dashboard** with a cosmic atmosphere. Key decisions:",
+apprL:["**Interactive matrix:** every position is clickable and opens its interpretation.","**Modes:** personal matrix, compatibility and yearly forecast.","**AI tarot:** spread interpretation in the context of the question.","**Account and plans:** the basics are free, extras by subscription via the admin."],
+takeL:["**Building for yourself is the best school:** from idea and design to database and deployment.","**A free core attracts:** the main value is available without sign-up.","**Launch in stages:** Ukrainian and manual subscriptions first, payments and more languages next."]}}
+];
+
+const LEGAL={
+privacy:{uk:{t:"Політика конфіденційності",b:[["h3","Вступ"],["p","Ласкаво просимо на сайт-портфоліо Юлії Тарасенко. Я ціную вашу приватність і дбаю про безпеку ваших даних. Ця політика пояснює, яку інформацію я можу отримувати, коли ви користуєтеся сайтом або звертаєтеся до мене, і як я її використовую."],["h3","Яку інформацію я отримую"],["ul",["**Контактні дані:** ім’я, email, нікнейм у Telegram чи номер телефону — лише якщо ви самі надсилаєте їх, коли звертаєтеся щодо співпраці.","**Дані про використання:** знеособлена технічна інформація — тип браузера, пристрій, відвідані сторінки, — якщо на сайті ввімкнено аналітику.","**Налаштування:** вибрана мова інтерфейсу зберігається у вашому браузері, щоб наступного разу сайт відкрився нею ж."]],["h3","Як я використовую інформацію"],["p","Отримані дані я використовую для таких цілей:"],["ul",["Відповісти на ваш запит і обговорити проєкт","Надавати й покращувати свої послуги","Аналізувати, як люди користуються сайтом, щоб зробити його зручнішим"]],["h3","Передача даних"],["p","Я не продаю й не передаю ваші дані третім особам, окрім таких випадків:"],["ul",["За вашою згодою або на ваше прохання","Щоб виконати вимоги закону чи відповісти на законний запит","Сервісам, які забезпечують роботу сайту (хостинг, аналітика), — у межах, необхідних для їхньої роботи"]],["h3","Безпека даних"],["p","Я вживаю розумних заходів, щоб захистити ваші дані від несанкціонованого доступу, зміни чи знищення. Однак жоден спосіб передачі даних через інтернет чи їх зберігання не є на 100% безпечним."],["h3","Ваші права"],["p","Ви маєте право:"],["ul",["Дізнатися, які ваші дані я маю, і оновити їх","Попросити видалити ваші дані","Відмовитися від будь-яких повідомлень від мене"]],["h3","Зміни до політики"],["p","Я можу періодично оновлювати цю політику. Актуальна версія завжди доступна на цій сторінці."],["h3","Контакти"],["p","Якщо у вас є питання щодо цієї політики, напишіть мені на ytarasenko999@gmail.com або в Telegram @yuliia_uiux."]]},
+en:{t:"Privacy Policy",b:[["h3","Introduction"],["p","Welcome to Yuliia Tarasenko’s portfolio website. I value your privacy and care about the security of your data. This policy explains what information I may receive when you use the site or contact me, and how I use it."],["h3","Information I Collect"],["ul",["**Contact details:** your name, email, Telegram handle or phone number — only if you send them yourself when reaching out about a project.","**Usage data:** anonymised technical information such as browser type, device and pages visited, if analytics is enabled on the site.","**Preferences:** your chosen interface language is stored in your browser so the site opens in it next time."]],["h3","How I Use Your Information"],["p","I use the information I receive for the following purposes:"],["ul",["Replying to your enquiry and discussing your project","Providing and improving my services","Understanding how the site is used to make it more convenient"]],["h3","Data Sharing and Disclosure"],["p","I do not sell or share your data with third parties, except:"],["ul",["With your consent or at your direction","To comply with legal obligations or respond to lawful requests","With services that run the site (hosting, analytics), only as far as needed for them to work"]],["h3","Data Security"],["p","I take reasonable measures to protect your data from unauthorised access, alteration or destruction. However, no method of transmission over the internet or electronic storage is 100% secure."],["h3","Your Rights"],["p","You have the right to:"],["ul",["Know what data I hold about you and update it","Request the deletion of your data","Opt out of any messages from me"]],["h3","Changes to This Policy"],["p","I may update this policy from time to time. The current version is always available on this page."],["h3","Contact"],["p","If you have any questions about this policy, email me at ytarasenko999@gmail.com or message @yuliia_uiux on Telegram."]]}},
+terms:{uk:{t:"Умови використання",b:[["h3","Вступ"],["p","Ці умови регулюють використання сайту-портфоліо Юлії Тарасенко. Користуючись сайтом, ви погоджуєтеся з ними."],["h3","Використання сайту"],["ul",["**Призначення:** сайт представляє мої роботи, послуги та статті й має інформаційний характер.","**Заборонені дії:** не можна використовувати сайт для незаконних дій, спаму, спроб злому чи порушення прав інтелектуальної власності."]],["h3","Інтелектуальна власність"],["p","Дизайн сайту, тексти, макети й зображення проєктів захищені авторським правом. Права на бренди клієнтів належать їхнім власникам; проєкти показано з метою демонстрації моєї роботи. Копіювати чи поширювати матеріали без дозволу не можна."],["h3","Конфіденційність"],["p","Як я обробляю ваші дані, описано в Політиці конфіденційності."],["h3","Співпраця"],["p","Умови, вартість і терміни конкретного проєкту погоджуються окремо до початку роботи."],["h3","Відмова від гарантій"],["p","Сайт надається «як є». Я дбаю про актуальність інформації, але не гарантую її повноти чи безпомилковості, а також безперебійної роботи сайту."],["h3","Обмеження відповідальності"],["p","Я не несу відповідальності за будь-які збитки, що виникли внаслідок використання сайту чи неможливості ним скористатися."],["h3","Застосовне право"],["p","Ці умови регулюються законодавством України."],["h3","Зміни до умов"],["p","Я можу оновлювати ці умови. Актуальна версія завжди доступна на цій сторінці."],["h3","Контакти"],["p","З питань щодо цих умов пишіть на ytarasenko999@gmail.com або в Telegram @yuliia_uiux."]]},
+en:{t:"Terms of Service",b:[["h3","Introduction"],["p","These terms govern your use of Yuliia Tarasenko’s portfolio website. By using the site, you agree to them."],["h3","Use of the Site"],["ul",["**Purpose:** the site presents my work, services and articles and is for information only.","**Prohibited activities:** you may not use the site for illegal activity, spam, hacking attempts or infringing intellectual property rights."]],["h3","Intellectual Property"],["p","The site design, texts, layouts and project images are protected by copyright. Client brands belong to their owners; projects are shown to demonstrate my work. You may not copy or distribute the materials without permission."],["h3","Privacy"],["p","How I handle your data is described in the Privacy Policy."],["h3","Working Together"],["p","The terms, cost and timeline of a specific project are agreed separately before work begins."],["h3","Disclaimer of Warranties"],["p","The site is provided \"as is\". I keep the information up to date but do not guarantee it is complete or error-free, or that the site will always be available."],["h3","Limitation of Liability"],["p","I am not liable for any damages arising from your use of the site or inability to use it."],["h3","Governing Law"],["p","These terms are governed by the laws of Ukraine."],["h3","Changes to Terms"],["p","I may update these terms. The current version is always available on this page."],["h3","Contact"],["p","For questions about these terms, email ytarasenko999@gmail.com or message @yuliia_uiux on Telegram."]]}}};
+
+{
+let L='uk';try{const s=localStorage.getItem('yt-lang');if(s==='uk'||s==='en')L=s}catch(e){}
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const rich=s=>esc(s).replace(/\*\*(.+?)\*\*/g,'<strong>$1</strong>');
+const t=k=>T[L][k]??k;
+const I={
+ar:'<svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9 9 3M4.2 3H9v4.8"/></svg>',
+plus:'<svg viewBox="0 0 12 12" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round"><path d="M6 1.5v9M1.5 6h9"/></svg>',
+tg:'<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M8 2v12M2 8h12"/></svg>',
+ast:'<svg viewBox="0 0 14 14" fill="none" stroke="#000" stroke-width="1.4" stroke-linecap="round"><path d="M7 1.5v11M2.2 4.2l9.6 5.6M2.2 9.8l9.6-5.6"/></svg>',
+al:'<svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 7H2m4-4L2 7l4 4"/></svg>',arr2:'<svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2 7h10M8 3l4 4-4 4"/></svg>',
+x:'<svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M2 2l10 10M12 2 2 12"/></svg>'};
+const arr=(c='')=>`<span class="arr ${c}">${I.ar}${I.ar}</span>`;
+const btn=(label,href,cls='',ext)=>`<a class="btn ${cls}" href="${href}"${ext?' target="_blank" rel="noopener"':''}><span class="roll"><span><span>${esc(label)}</span><span>${esc(label)}</span></span></span><i class="dot"></i></a>`;
+const tl=(label,href,ext)=>`<a class="tl hv" href="${href}"${ext?' target="_blank" rel="noopener"':''}>${esc(label)}${arr('sm2')}</a>`;
+const cp=(c='')=>`<button class="tl hv" type="button" data-cp>${esc(EMAIL)}${arr('sm2 '+c)}</button>`;
+const words=(s,cls='sw',step=.06,tag='div')=>`<${tag} class="${cls}">${String(s).split(' ').map((w,i)=>`<span class="w" style="transition-delay:${(i*step).toFixed(2)}s">${esc(w)}</span>`).join(' ')}</${tag}>`;
+const chars=(s,tag='p')=>{let n=0;return `<${tag} class="sc">${String(s).split(' ').map(w=>`<span style="white-space:nowrap">${[...w].map(c=>`<span class="w" style="transition-delay:${(n++*.012).toFixed(3)}s">${esc(c)}</span>`).join('')}</span>`).join(' ')}</${tag}>`};
+const TG='https://t.me/yuliia_uiux';
+const img=(src,alt='',lazy=true)=>`<img src="img/${src}.jpg" alt="${esc(alt)}"${lazy?' loading="lazy"':''} decoding="async">`;
+
+/* nav + footer */
+const NAV=[['about','#about'],['work','#work'],['services','#services'],['tools','#tools'],['process','#process']];
+function nav(route){
+  const act=k=>k===route?' on':'';
+  const lang=`<div class="lang" role="group" aria-label="${t('langL')}">${['uk','en'].map(l=>`<button type="button" data-l="${l}" aria-pressed="${l===L}">${l==='uk'?'UA':'EN'}</button>`).join('')}</div>`;
+  $('#nav').innerHTML=`<div class="wrap"><a class="logo" href="#home">@yuliia_uiux</a>
+  <div class="links">${NAV.map(([k,h])=>k==='services'?`<div class="dd"><a class="${act(k).trim()}" href="${h}" aria-haspopup="true">${t(k)}<svg class="chev" viewBox="0 0 10 10"><path d="M2 3.5 5 6.5 8 3.5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a><div class="ddm"><div class="ddi">${SVC[L].map((s,i)=>`<button type="button" class="ddb" data-svc="${i}"><span class="ddn">0${i+1}</span><span><b>${esc(s[0])} <em>${t('from')} $${Math.min(...s[7].map(x=>+x[1]))}</em></b><small>${esc(s[1])}</small></span><span class="dda">${I.ar}</span></button>`).join('')}</div></div></div>`:`<a class="${act(k).trim()}" href="${h}">${t(k)}</a>`).join('')}</div>
+  <div class="nr">${lang}${btn(t('contactMe'),TG,'',1)}<button class="mbtn" type="button" aria-expanded="false" aria-controls="mp"><span class="ml">${t('menu')}</span><span class="burg"><i></i><i></i><i></i></span></button></div></div>
+  <div class="mpanel wrap" id="mp">${NAV.map(([k,h])=>k==='services'?`<div class="msub"><button type="button" class="l mst" aria-expanded="false">${t(k)}<span class="mpl">${I.tg}</span></button><div class="msl"><div>${SVC[L].map((s,i)=>`<button type="button" class="msb" data-svc="${i}"><span class="ddn">0${i+1}</span>${esc(s[0])}<span class="dda">${I.ar}</span></button>`).join('')}</div></div></div>`:`<a class="l${act(k)}" href="${h}">${t(k)}</a>`).join('')}${btn(t('contactMe'),TG,'',1)}</div>`;
+}
+function foot(){
+  const lk=(l,h,ext)=>`<li><a class="tl hv" href="${h}"${ext?' target="_blank" rel="noopener"':''}>${esc(l)}${arr('sm2 ln')}</a></li>`;
+  $('#foot').innerHTML=`<div class="wrap"><div class="orb" aria-hidden="true"><i></i><i></i></div><div class="fr"><div class="fl"><a class="logo" href="#home">@yuliia_uiux</a><p class="sm mut">${t('footP')}</p><p class="sm mut">${t('based')}</p></div>
+  <div class="fc"><div><p class="sm mut">${t('quick')}</p><ul>${lk(t('home'),'#home')}${lk(t('work'),'#work')}${lk(t('about'),'#about')}${lk(t('contact'),TG,1)}</ul></div>
+  <div><p class="sm mut">${t('touch')}</p><div class="ct"><p class="sm">${t('email')}</p>${cp('ln')}</div><div class="ct"><p class="sm">${t('tg')}</p><a class="tl hv" href="${TG}" target="_blank" rel="noopener">@yuliia_uiux${arr('sm2 ln')}</a></div></div>
+  <div><p class="sm mut">${L==='uk'?'Документи':'Legal'}</p><ul>${lk(t('privacy'),'#privacy')}${lk(t('terms'),'#terms')}</ul></div></div></div>
+  <p class="sm">${t('copy')}</p></div>`;
+}
+
+/* shared blocks */
+const tt2=s=>{const [x,y]=String(s).split('|');return esc(x)+(y?` <span class="mt">${esc(y)}</span>`:'')};
+const sh=(n,label,title,extra='',desc='')=>{const [x,y]=String(title).split('|');return `<div class="sh sh2l ap"><div class="lt">${label?`<p class="lbl">${esc(label)}</p>`:''}<h2>${esc(x)}${y?`<br><span class="mt">${esc(y)}</span>`:''}</h2></div><div class="side">${desc?`<p class="mut">${esc(desc)}</p>`:''}${extra}</div></div>`};
+const ph=(e,h,d,action='')=>`<div class="ph"><div class="l"><p class="ap">${esc(e)}</p>${words(h,'sw',.06,'h1')}</div><div class="r">${words(d,'sc',.03,'p')}${action?`<div class="ap">${action}</div>`:''}</div></div>`;
+const wcard=(p,i)=>{const d=p[L];return `<button class="wc hv ap" type="button" data-p="${i}" aria-haspopup="dialog"><div class="im">${img(p.k+'-cover',d.n)}</div><div class="mt"><p class="sm mut y">/${p.y}</p><div class="tx"><h6>${esc(d.n)}</h6><p class="sm mut">${esc(d.c)}</p><span class="st" style="--c:${ST[p.st]}">${t(p.st)}</span></div>${arr()}</div></button>`};
+const TICK=[1,2,3,4,5,6,7];
+const cta=()=>`<section class="sec cta"><div class="wrap"><div class="cin"><div><p class="lbl ap">${t('ctaS')}</p><h2 class="ap">${t('ctaT')}</h2><p class="mut ap">${t('ctaP')}</p></div><div class="ap">${btn(t('start'),TG,'',1)}</div></div>
+<div class="tick ap" aria-hidden="true"><ul>${[...TICK,...TICK].map(n=>`<li>${img('tick-'+n)}</li>`).join('')}</ul></div></div></section>`;
+function svcItem(s,i,open,page){return `<div class="si${open?' open':''}"><div class="no">${I.ast}<h4>0${i+1}</h4></div>
+<div class="mid"><div class="mc"><h4 class="ttl"${page?'':' role="button" tabindex="0"'}>${esc(s[0])} <span class="pp">${t('from')} $${Math.min(...s[7].map(x=>+x[1]))}</span></h4><div class="hid"><div>${lvH(PVS[i][0],'im')}<p class="mut">${esc(s[1])}</p></div></div></div>
+<div class="inc hid"><div><p class="lead">${esc(s[4])}</p><div class="grp"><p class="sm mut">${t('includes')}</p><div class="chips">${s[2].map(c=>`<span>${esc(c)}</span>`).join('')}</div></div>
+<div class="g2c"><div class="grp"><p class="sm mut">${t('toolsL')}</p><div class="tch">${s[5].map(c=>`<span>${esc(c)}</span>`).join('')}</div></div><div class="grp"><p class="sm mut">${t('resultL')}</p><ul class="dl">${s[6].map(c=>`<li>${esc(c)}</li>`).join('')}</ul></div></div>${s[8]?`<p class="note"><span>i</span>${esc(s[8])}</p>`:''}<button type="button" class="more3" data-svc="${i}">${t('open')} ${I.arr2}</button></div></div></div>
+${page?'':`<button class="tg" type="button" aria-expanded="${open}" aria-label="${esc(s[0])}">${I.tg}</button>`}</div>`}
+const lab=n=>`<div style="display:flex;gap:10px;align-items:center"><span class="plus">${I.plus}</span><p>${n}</p></div>`;
+
+/* pages */
+const R={};
+R.home=()=>{
+  const sl=['beauty-lady','lagoda','del-olivo','code','plastiza'].map(id=>P.find(p=>p.id===id));
+  return `<header class="hero" id="s-home"><div class="wrap"><div class="hl"><div class="t"><div>${words(t('heroT'),'sw',.06,'h1')}${chars(t('heroP'))}</div><div class="ctas ap">${btn(t('start'),TG,'',1)}${btn(t('watch'),'#work','ghost')}</div></div>
+  <div class="hb ap"><div class="tags"><p>${t('branding')}</p><p>${t('design')}</p></div><div class="r"><p class="sm">2021 - 2026</p>${cp()}</div></div></div>
+  <div class="mosaic"><button class="m ap" type="button" data-open="beauty-lady">${img('hero-phone','Beauty Lady',false)}</button><div class="m mq ap"><p class="qt">${(([x,...y])=>`${esc(x)}. <span>${esc(y.join('. '))}</span>`)(t('quote').split('. '))}</p><div class="me">${img('avatar',t('name'),false)}<div><p>${t('name')}</p><p class="mut">${t('role')}</p></div></div></div>
+  <div class="r2"><button class="m slides ap" type="button" data-open="${sl[0].id}" id="sld">${sl.map((p,i)=>`<img src="img/${p.k}-cover.jpg" alt="${esc(p[L].n)}" class="${i?'':'on'}" data-id="${p.id}" data-n="${esc(p[L].n)}" data-y="${p.y}">`).join('')}<div class="sh2"><div class="chip"><span id="sn">${esc(sl[0][L].n)}</span><span>/</span><span id="sy">${sl[0].y}</span></div></div></button><div class="m ap">${img('hero-portrait','',false)}</div></div></div></div></header>
+  <section class="sec" id="s-about"><div class="wrap">
+  <div class="ab2"><div class="stat k ap"><i class="glow"></i><div class="stt"><p class="n" data-to="99" data-s="%">0%</p><span class="pill">${t('stK1')}</span></div><p>${t('s1')}</p></div>
+  <div class="whoc ap"><i class="glow"></i><div class="jt"><p class="lb">${t('whoS')}</p><span class="jn">${t('name')}</span></div><p class="wt">${esc(t('who1'))} <span>${esc(t('who2'))}</span> ${esc(t('who3'))}</p>
+  <div class="mini"><div><p class="n" data-to="4" data-s="+">0+</p><p class="sm mut">${t('miniY')}</p></div><div><p class="n" data-to="10" data-s="+">0+</p><p class="sm mut">${t('miniP')}</p></div><div class="ap">${btn(t('start'),TG,'',1)}</div></div></div></div>
+  <div class="cfw ap"><div class="cf jcf" id="jcf" tabindex="0" aria-roledescription="carousel">${[1,2,3].map(n=>`<div class="jc${n===2?' dark':''}"><i class="glow"></i><div class="jt"><p class="lb">${t('j'+n)}</p><span class="jn">0${n}</span></div><span class="jg">${I.ast}</span><p>${t('j'+n+'t')}</p></div>`).join('')}</div><div class="cfd" id="jcfd">${[1,2,3].map(n=>`<button type="button" data-i="${n-1}" aria-label="${esc(t('j'+n))}"></button>`).join('')}</div></div></div></section>
+  <section class="sec" id="s-work"><div class="wrap">${sh('00/02',t('workS'),t('workT'),`<div class="slnav"><button class="sb" type="button" data-s="-1" aria-label="${t('prev')}"><span>${I.al}${I.al}</span></button><button class="sb" type="button" data-s="1" aria-label="${t('next')}"><span>${I.arr2}${I.arr2}</span></button></div>`)}<div class="cfw ap"><div class="cf" id="cf" tabindex="0" aria-roledescription="carousel">${P.map(wcard).join('')}</div><div class="cfd" id="cfd">${P.map((p,i)=>`<button type="button" data-i="${i}" aria-label="${esc(p[L].n)}"></button>`).join('')}</div></div></div></section>
+  <section class="sec" id="s-services"><div class="wrap"><div class="sh sh2l ap"><div class="lt"><p class="lbl">${t('svcS')}</p><h2>${(([x,y])=>`${esc(x)}<br><span class="mt">${esc(y)}</span>`)(t('svcT2').split('|'))}</h2></div><div class="side"><p class="mut">${esc(t('svcP'))}</p>${btn(t('start'),TG,'',1)}</div></div>
+  <div class="acc ap" id="acc">${SVC[L].map((s,i)=>svcItem(s,i,i===0)).join('')}</div></div></section>
+  <section class="sec" id="s-tools"><div class="wrap">${sh('00/03',t('toolsS'),t('toolsT'),'',t('toolsP'))}
+<div style="display:flex;flex-direction:column;gap:40px"><div class="tools">${[['Figma','i-figma','tFigma'],['Framer','i-framer','tFramer'],['Claude','','tClaude','C','#D97757'],['GPT','i-gpt','tGpt'],['Gemini','i-gemini','tGemini']].map((x,i)=>`<div class="tool ap" style="--d:${i*.4}s">${x[1]?img(x[1],x[0]):`<span class="mono" style="--b:${x[4]}">${x[3]}</span>`}<div><h6>${x[0]}</h6><p class="sm">${t(x[2])}</p></div></div>`).join('')}<div class="tool more ap"><span class="mono plusm">+</span><div><h6>${t('more2')}</h6><p class="sm">${t('more3t')}</p></div></div></div>
+<div class="res"><div class="rh ap"><p class="sm mut">${t('resS')}</p><h6>${t('resT')}</h6></div><div class="rg">${RES.map((r,i)=>`<div class="rc ap" style="--d:${(i%4)*.5}s"><span class="mono" style="--b:${r[2]}">${esc(r[1])}</span><div><h6>${esc(r[0])}</h6><p class="sm mut">${esc(L==='uk'?r[3]:r[4])}</p></div></div>`).join('')}<div class="rc more ap" style="--d:1.5s"><span class="mono plusm">+</span><div><h6>${t('more2')}</h6><p class="sm mut">${t('more2d')}</p></div></div></div></div></div></div></section>
+  <section class="sec" id="s-process"><div class="wrap">${sh('00/04',t('procS'),t('procT'))}<div class="g4">${PROC[L].map((p,i)=>`<div class="pc ap"><i class="glow"></i><div class="hd"><span class="pn">${p[0]}</span><span class="pl"><i style="width:${(i+1)*25}%"></i></span></div><div class="pb"><h6>${esc(p[1])}</h6><p>${esc(p[2])}</p></div></div>`).join('')}</div></div></section>
+  ${cta()}`;
+};
+R.legal=k=>{const d=LEGAL[k][L];return `<section class="sec top legal"><div class="wrap" style="max-width:850px"><div class="post" style="gap:20px"><p class="ap">${t('legalE')}</p>${words(d.t,'sw',.06,'h1')}<p class="ap">${t('updated')}</p></div><div class="body ap">${body(d.b)}</div></div></section>`};
+R.nf=()=>`<section class="sec top"><div class="wrap"><div class="nf"><p class="n ap">404</p>${words(t('nf'),'sw',.05,'h2')}<p class="mut ap">${t('nf2')}</p><div class="ap">${btn(t('back'),'#home')}</div></div></div></section>`;
+const body=b=>b.map(([k,v])=>k==='ul'?`<ul>${v.map(x=>`<li><p>${rich(x)}</p></li>`).join('')}</ul>`:`<${k}>${rich(v)}</${k}>`).join('');
+
+const SID=['ux','dev','brand'];
+const hook=(n,b)=>`<div class="hk ap"><i class="glow"></i><div><h6>${t('hk'+n+'t')}</h6><p>${t('hk'+n+'d')}</p></div><a class="hkb" href="${TG}" target="_blank" rel="noopener"><span>${esc(b||t('tgB'))}</span>${I.arr2}</a></div>`;
+const svcBody=(i,page)=>{const s=SVC[L][i];const others=SVC[L].map((x,j)=>[x,j]).filter(([,j])=>j!==i);
+return `<div class="sv">
+<div class="svh"><div class="svl"><p class="lbl">${t('svcS')} · 0${i+1}</p>${page?words(s[0],'sw',.06,'h1'):`<h2 class="svt">${esc(s[0])}</h2>`}<p class="svs">${esc(s[1])}</p><p class="pfrom">${t('from')} <b>$${Math.min(...s[7].map(x=>+x[1]))}</b></p></div><div class="svr"><p>${esc(s[4])}</p><div class="ctas">${btn(t('start'),TG,'',1)}</div></div></div>
+${lvH(PVS[i][0],'svim ap')}${hook(1)}
+<div class="svg3"><div class="svc ap"><p class="sm mut">${t('includes')}</p><div class="chips">${s[2].map(c=>`<span>${esc(c)}</span>`).join('')}</div></div>
+<div class="svc ap"><p class="sm mut">${t('toolsL')}</p><div class="tch">${s[5].map(c=>`<span>${esc(c)}</span>`).join('')}</div></div>
+<div class="svc ap"><p class="sm mut">${t('resultL')}</p><ul class="dl">${s[6].map(c=>`<li>${esc(c)}</li>`).join('')}</ul></div></div>
+<div class="svpr"><div class="svph ap"><p class="lbl">${t('priceL')}</p></div><div class="pr">${s[7].map(x=>`<div class="prc ap"><p>${esc(x[0])}</p><p class="prv"><span>${t('from')}</span> $${x[1]}</p></div>`).join('')}</div>${s[8]?`<p class="note ap"><span>i</span>${esc(s[8])}</p>`:''}${hook(2,t('hk2b'))}</div>
+<div class="svp"><div class="svph ap"><p class="lbl">${t('procS')}</p><h3>${(([x,y])=>`${esc(x)} <span class="mt">${esc(y)}</span>`)(t('procT').split('|'))}</h3></div><div class="g4">${PROC[L].map((p,k)=>`<div class="pc ap"><i class="glow"></i><div class="hd"><span class="pn">${p[0]}</span><span class="pl"><i style="width:${(k+1)*25}%"></i></span></div><div class="pb"><h6>${esc(p[1])}</h6><p>${esc(p[2])}</p></div></div>`).join('')}</div></div>
+${hook(3)}<div class="svo ap"><p class="sm mut">${t('otherSvc')}</p><div class="svol">${others.map(([x,j])=>`<button type="button" class="svob" ${page?`data-go="service-${SID[j]}"`:`data-svc="${j}"`}><span class="ddn">0${j+1}</span><b>${esc(x[0])}</b><span class="dda">${I.ar}</span></button>`).join('')}</div></div>
+</div>`};
+R.svc=i=>`<section class="sec top svcpage"><div class="wrap">${svcBody(i,true)}</div></section>${cta()}`;
+const PVS=[['bl'],['pl'],['code']];
+const DOM={ar:'artecon.es',bl:'beautylady.ua',pl:'plastiza.org',lagoda:'lagoda-site-mu.vercel.app',olivo:'del-olivo-delta.vercel.app',code:'code-matrix.space'};
+const zz=ms=>new Promise(r=>setTimeout(r,ms));
+/* live mini-browser */
+const CAN_EMBED=/^(https?|file):$/.test(location.protocol)&&!/claude|anthropic/i.test(location.hostname);
+const PK=k=>P.find(p=>p.k===k);
+const IC={rl:'<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M13.5 8a5.5 5.5 0 1 1-1.6-3.9M13.5 2.5v3h-3"/></svg>',
+ dk:'<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><rect x="1.5" y="2.5" width="13" height="9" rx="1.5"/><path d="M5.5 14h5M8 11.5V14" stroke-linecap="round"/></svg>',
+ mb:'<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="4.5" y="1.5" width="7" height="13" rx="1.8"/><path d="M7 12.5h2" stroke-linecap="round"/></svg>',
+ ex:'<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3H3.5v9.5H13V10M9 2.5h4.5V7M13.5 2.5 7.5 8.5"/></svg>'};
+const lvH=(k,cls='')=>{const p=PK(k);return `<div class="lv pv ${cls}" data-k="${k}"><div class="pvb"><span class="pvd"><i></i><i></i><i></i></span>
+<div class="pvu"><button type="button" class="lvb lvr" aria-label="${t('lvReload')}">${IC.rl}</button><span class="lvd">${esc(DOM[k])}</span></div>
+<div class="lvs" role="group" aria-label="${t('lvMode')}"><button type="button" class="lvb" data-m="d" aria-label="${t('lvDesk')}">${IC.dk}</button><button type="button" class="lvb" data-m="m" aria-label="${t('lvMob')}">${IC.mb}</button></div>
+<a class="lvb lvo" href="${p.url}" target="_blank" rel="noopener" aria-label="${t('visit')}">${IC.ex}</a></div>
+<div class="lvv"><div class="lvf"></div><div class="lvl"><span></span></div></div><p class="lvh">${t(!CAN_EMBED?'lvHint3':(p.emb===false?'lvHint2':'lvHint'))}</p></div>`};
+function initLV(){document.querySelectorAll('.lv:not([data-run])').forEach(el=>{el.dataset.run=1;
+  const k=el.dataset.k,p=PK(k),v=el.querySelector('.lvv'),f=el.querySelector('.lvf'),ld=el.querySelector('.lvl');
+  let mode=innerWidth<700?'m':'d',fr=null,started=false,auto=null;
+  const live=CAN_EMBED&&p&&p.emb!==false;
+  const fit=()=>{if(!fr)return;const W=v.clientWidth,H=v.clientHeight,m=mode==='m',pad=m?14:0,vw=m?390:(W<700?1024:1280);const s=Math.min(1,W/vw,m?(H-pad*2)/700:9);
+    fr.style.width=vw+'px';fr.style.height=((H-pad*2)/s)+'px';fr.style.transform=`scale(${s})`;fr.style.left=m?((W-vw*s)/2)+'px':'0';fr.style.top=pad+'px'};
+  const stopAuto=()=>{if(auto){cancelAnimationFrame(auto);auto=null}};
+  const build=()=>{f.innerHTML='';stopAuto();v.classList.toggle('mob',mode==='m');el.querySelectorAll('.lvs .lvb').forEach(b=>b.classList.toggle('on',b.dataset.m===mode));
+    ld.classList.add('on');
+    if(live){fr=document.createElement('iframe');fr.src=p.url;fr.title=DOM[k];fr.setAttribute('loading','lazy');fr.setAttribute('referrerpolicy','no-referrer-when-downgrade');
+      const done=()=>ld.classList.remove('on');fr.onload=done;setTimeout(done,9000);f.appendChild(fr);fit();return}
+    fr=null;const sc=document.createElement('div');sc.className='lvsc';sc.tabIndex=0;const im=new Image();im.alt=DOM[k];im.draggable=false;
+    im.src=`img/${mode==='m'?'mob':'pg'}-${k}.jpg`;im.onload=()=>{ld.classList.remove('on');
+      if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;let last=0,y=0,wait=performance.now()+1200,dir=1;
+      const step=ts=>{if(!el.isConnected)return;if(ts>wait){const max=sc.scrollHeight-sc.clientHeight;y+=dir*(ts-(last||ts))*0.035;
+        if(y>=max){y=max;dir=-1;wait=ts+1600}else if(y<=0){y=0;dir=1;wait=ts+1600}sc.scrollTop=y}last=ts;auto=requestAnimationFrame(step)};auto=requestAnimationFrame(step)};
+    ['wheel','touchstart','pointerdown','keydown'].forEach(ev=>sc.addEventListener(ev,stopAuto,{passive:true}));
+    sc.appendChild(im);f.appendChild(sc)};
+  new ResizeObserver(fit).observe(v);
+  const io=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)&&!started){started=true;build();io.disconnect()}},{rootMargin:'200px'});io.observe(el);
+  el.addEventListener('click',e=>{const b=e.target.closest('.lvb');if(!b||b.tagName==='A')return;e.stopPropagation();
+    if(b.classList.contains('lvr')){build();return}if(b.dataset.m&&b.dataset.m!==mode){mode=b.dataset.m;build()}});
+})}
+
+function initPV(){initLV()}
+async function runPV(el){
+  const list=PVS[+el.dataset.pv],v=el.querySelector('.pvv'),p=el.querySelector('.pvp'),m=el.querySelector('.pvm'),mi=m.querySelector('img'),c=el.querySelector('.pvc'),u=el.querySelector('.pvu');
+  const red=matchMedia('(prefers-reduced-motion: reduce)').matches;let i=0;
+  const load=src=>new Promise(r=>{p.onload=r;p.onerror=r;p.src=src;if(p.complete&&p.naturalWidth)r()});
+  const scrollTo=(y,ms)=>{p.style.transition=`transform ${ms}ms cubic-bezier(.45,.05,.55,.95)`;p.style.transform=`translateY(${-y}px)`;return zz(ms)};
+  const k=list[0];await load(`img/pg-${k}.jpg`);u.textContent=DOM[k];if(red)return;
+  while(el.isConnected){
+    p.style.transition='none';p.style.transform='translateY(0)';v.classList.remove('fade');await zz(1200);if(!el.isConnected)return;
+    const max=Math.max(0,p.offsetHeight-v.clientHeight);
+    await scrollTo(max,Math.max(6000,max*14));if(!el.isConnected)return;
+    await zz(1400);v.classList.add('fade');await zz(450);
+  }
+}
+/* service sheet */
+let shI=null,shLast=null;
+function openSheet(i){shI=i;shLast=document.activeElement;menu(false);const sv=$('#shv');$('#shc').innerHTML=svcBody(i,false);$('#pgb').setAttribute('href','#service-'+SID[i]);$('#pgb .pgl').textContent=t('viewPage');$('#pvt').textContent=t('preview');$('#shx').setAttribute('aria-label',t('close'));$('#shc').scrollTop=0;sv.classList.add('on');sv.setAttribute('aria-hidden','false');document.documentElement.classList.add('mlock');requestAnimationFrame(()=>$('#shc').querySelectorAll('.ap,.sw').forEach(e=>e.classList.add('in')));initPV();setTimeout(()=>$('#shx').focus(),50)}
+function closeSheet(){if(shI===null)return;shI=null;const sv=$('#shv');sv.classList.remove('on');sv.setAttribute('aria-hidden','true');document.documentElement.classList.remove('mlock');if(shLast&&document.contains(shLast))shLast.focus()}
+/* router */
+let slideT=null,io=null;
+const SECS=['home','about','services','work','tools','process'];let curPage=null,spy=null;
+function render(scroll){
+  const h=(location.hash||'#home').slice(1)||'home';
+  document.documentElement.lang=L==='uk'?'uk':'en';
+  const page=SECS.includes(h)?'home':(h==='privacy'||h==='terms')?h:(h.startsWith('service-')&&SID.includes(h.slice(8)))?h:'nf';
+  if(scroll==='keep'||page!==curPage){
+    let html,ttl='';
+    if(page==='home')html=R.home();else if(page==='nf'){html=R.nf();ttl='404'}else if(page.startsWith('service-')){const k=SID.indexOf(page.slice(8));html=R.svc(k);ttl=SVC[L][k][0]}else{html=R.legal(page);ttl=LEGAL[page][L].t}
+    nav(page.startsWith('service-')?'services':h);foot();
+    $('#app').innerHTML=`<div class="page">${html}</div>`;
+    document.title=(ttl?ttl+' — ':'')+(L==='uk'?'Юлія Тарасенко · UI/UX дизайнерка':'Yuliia Tarasenko · UI/UX Designer');
+    curPage=page;reveal();slides();slider();spyOn();initPV();
+    if(scroll==='keep')return;
+    if(page!=='home'||h==='home'){window.scrollTo(0,0);if(page!=='home')return}
+  }
+  if(page==='home'){const el=document.getElementById('s-'+h);if(h==='home')window.scrollTo({top:0,behavior:'smooth'});else if(el){const y=el.getBoundingClientRect().top+scrollY-70;window.scrollTo({top:y,behavior:curPage&&scroll!==false?'smooth':'auto'})}setNav(h)}
+}
+function setNav(k){document.querySelectorAll('.links a,#mp a.l').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+k))}
+function spyOn(){if(spy)spy.disconnect();if(!('IntersectionObserver' in window))return;spy=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)setNav(e.target.id.slice(2))}),{rootMargin:'-45% 0px -50% 0px'});document.querySelectorAll('#app [id^="s-"]').forEach(s=>spy.observe(s))}
+function reveal(){
+  if(io)io.disconnect();
+  const els=document.querySelectorAll('#app .ap,#app .sw,#app .sc');
+  if(!('IntersectionObserver' in window)){els.forEach(e=>e.classList.add('in'));return}
+  io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');e.target.querySelectorAll('[data-to]').forEach(count);io.unobserve(e.target)}}),{rootMargin:'0px 0px -5% 0px',threshold:.06});
+  els.forEach(e=>io.observe(e));
+}
+function count(el){if(el.dataset.done)return;el.dataset.done=1;const to=+el.dataset.to,s=el.dataset.s,t0=performance.now(),D=1400;const f=n=>{const p=Math.min(1,(n-t0)/D),e=1-Math.pow(1-p,3);el.textContent=Math.round(to*e)+s;if(p<1)requestAnimationFrame(f)};requestAnimationFrame(f)}
+let cfState=null,CFS=[];
+function slider(){
+  CFS.forEach(s=>s.kill());CFS=[];cfState=null;
+  const p=$('#cf');if(p)cfState=makeCF(p,'#cfd','.wc',1);
+  const j=$('#jcf');if(j)makeCF(j,'#jcfd','.jc',1,{staticDesk:true,full:true});
+}
+function makeCF(root,dotSel,itemSel,start,opt={}){
+  const cards=[...root.querySelectorAll(itemSel)],n=cards.length,dots=[...document.querySelectorAll(dotSel+' button')];
+  const S={pos:start,target:start,cw:0,gap:20,W:0,mob:false,hover:false,drag:null,vis:true,T:null,R:null};
+  const PADY=30;const layout=()=>{S.W=root.clientWidth;const Wc=root.parentElement.clientWidth;S.mob=Wc<700;
+    S.st=!!(opt.staticDesk&&!S.mob);root.classList.toggle('static',S.st);
+    if(S.st){cards.forEach(c=>{c.style.width='';c.style.transform='';c.style.opacity='';c.style.zIndex='';c.style.pointerEvents='';c.classList.remove('on')});root.style.height='';return}
+    S.gap=S.mob?10:20;S.cw=S.mob?(opt.full?Wc:Math.min(S.W*0.84,420)):(Wc-2*S.gap)/3;cards.forEach(c=>c.style.width=S.cw+'px');root.style.height=(Math.max(...cards.map(c=>c.offsetHeight))+PADY*2)+'px';draw()};
+  const draw=()=>{if(S.st)return;const step=S.cw+S.gap;cards.forEach((c,i)=>{let o=((i-S.pos)%n+n)%n;if(o>n/2)o-=n;const a=Math.abs(o);
+    const sc=1-Math.min(a,2)*(S.mob?.1:.07);const op=a<=1?1-.12*a:Math.max(0,.88-(a-1)*.55);
+    c.style.transform=`translate(${S.W/2-S.cw/2+o*step}px,${PADY}px) scale(${sc})`;c.style.opacity=op;c.style.zIndex=20-Math.round(a*2);c.classList.toggle('on',a<.5);c.style.pointerEvents=a>1.6?'none':''});
+    const k=((Math.round(S.target)%n)+n)%n;dots.forEach((d,i)=>d.classList.toggle('on',i===k))};
+  const tick=()=>{const d=S.target-S.pos;if(!S.drag){S.pos=Math.abs(d)<.0008?S.target:S.pos+d*.085}draw();S.R=requestAnimationFrame(tick)};
+  const restartDot=()=>{const d=document.querySelector(dotSel+' button.on');if(d){d.classList.remove('run');void d.offsetWidth;d.classList.add('run')}};
+  const restart=()=>{clearInterval(S.T);S.T=setInterval(()=>{if(!S.st&&!S.hover&&!S.drag&&S.vis&&!document.hidden){S.target=Math.round(S.target)+1;setTimeout(restartDot,20)}},4200);setTimeout(restartDot,20)};
+  S.go=dd=>{S.target=Math.round(S.target)+dd;restart()};
+  S.to=i=>{const cur=((Math.round(S.target)%n)+n)%n;let dd=i-cur;if(dd>n/2)dd-=n;if(dd<-n/2)dd+=n;S.go(dd)};
+  root.addEventListener('mouseenter',()=>{S.hover=true;root.classList.add('paused')});root.addEventListener('mouseleave',()=>{S.hover=false;root.classList.remove('paused')});
+  root.addEventListener('pointerdown',e=>{if(e.button||S.st)return;S.drag={x:e.clientX,p:S.pos,m:false,id:e.pointerId}});
+  const mv=e=>{const D=S.drag;if(!D)return;const dx=e.clientX-D.x;if(!D.m&&Math.abs(dx)>6){D.m=true;root.classList.add('grab');try{root.setPointerCapture(D.id)}catch(_){}}if(D.m){S.pos=S.target=D.p-dx/(S.cw+S.gap)}};
+  const up=()=>{const D=S.drag;if(!D)return;S.drag=null;root.classList.remove('grab');if(D.m){S.target=Math.round(S.pos);cards.forEach(c=>c.dataset.drag='1');setTimeout(()=>cards.forEach(c=>c.dataset.drag=''),60);restart()}};
+  addEventListener('pointermove',mv);addEventListener('pointerup',up);addEventListener('pointercancel',up);
+  root.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();S.go(1)}if(e.key==='ArrowLeft'){e.preventDefault();S.go(-1)}});
+  root.addEventListener('dragstart',e=>e.preventDefault());
+  root.addEventListener('click',e=>{if(S.st)return;const c=e.target.closest(itemSel);if(!c||c.dataset.drag==='1')return;if(!c.classList.contains('on')){e.stopPropagation();S.to(cards.indexOf(c))}},true);
+  dots.forEach(d=>d.addEventListener('click',()=>S.to(+d.dataset.i)));
+  let io=null;if('IntersectionObserver' in window){io=new IntersectionObserver(es=>{S.vis=es[0].isIntersecting});io.observe(root)}
+  const ro=new ResizeObserver(layout);ro.observe(root);layout();tick();restart();
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches)clearInterval(S.T);
+  S.kill=()=>{clearInterval(S.T);cancelAnimationFrame(S.R);ro.disconnect();io&&io.disconnect();removeEventListener('pointermove',mv);removeEventListener('pointerup',up);removeEventListener('pointercancel',up)};
+  CFS.push(S);return S;
+}
+function step(d){if(cfState)cfState.go(d)}
+function slides(){
+  clearInterval(slideT);const s=$('#sld');if(!s)return;const im=[...s.querySelectorAll('img')];let k=0;
+  slideT=setInterval(()=>{im[k].classList.remove('on');k=(k+1)%im.length;im[k].classList.add('on');$('#sn').textContent=im[k].dataset.n;$('#sy').textContent=im[k].dataset.y;s.dataset.open=im[k].dataset.id},3200);
+}
+let tt;function toast(m){const x=$('#toast');x.textContent=m;x.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>x.classList.remove('on'),2400)}
+
+function menu(o){const n=$('#nav');n.classList.toggle('open',o);$('#mbg').classList.toggle('on',o);document.documentElement.classList.toggle('mlock',o);const b=n.querySelector('.mbtn');if(b){b.setAttribute('aria-expanded',o);b.querySelector('.ml').textContent=o?t('close'):t('menu')}}
+/* modal */
+let cur=null,lastF=null;const ov=$('#ov');
+function openM(i){
+  const p=P[i],d=p[L];cur=i;lastF=document.activeElement;
+  $('#mlv').innerHTML=lvH(p.k,'mlv');
+  $('#mS').innerHTML=`<span class="st" style="--c:${ST[p.st]}">${t(p.st)}</span>`;
+  $('#mT').textContent=d.n;$('#mD').textContent=d.desc;
+  $('#mL').innerHTML=d.apprL.map(x=>`<li>${rich(x)}</li>`).join('');
+  $('#mF').innerHTML=[['type',d.type],['year',p.y],['roleL',d.role],['stack',d.stack]].map(f=>`<div><dt>${t(f[0])}</dt><dd>${esc(f[1])}</dd></div>`).join('');
+  $('#mBtns').innerHTML=btn(t('visit'),p.url,'',1);
+  $('#mX').setAttribute('aria-label',t('close'));
+  ov.classList.add('on');ov.setAttribute('aria-hidden','false');document.body.style.overflow='hidden';$('.md').scrollTop=0;initLV();$('#mX').focus();
+}
+function closeM(){if(cur===null)return;ov.classList.remove('on');$('#mlv').innerHTML='';ov.setAttribute('aria-hidden','true');document.body.style.overflow='';cur=null;if(lastF&&document.contains(lastF))lastF.focus()}
+$('#mX').onclick=closeM;
+ov.addEventListener('click',e=>{if(e.target===ov)closeM();else if(e.target.closest('#mBtns a[href^="#"]'))closeM()});
+document.addEventListener('keydown',e=>{
+  if(shI!==null&&e.key==='Escape'){closeSheet();return}
+  if(cur===null){if(e.key==='Enter'&&e.target.classList&&e.target.classList.contains('ttl'))e.target.click();return}
+  if(e.key==='Escape')closeM();
+  if(e.key==='Tab'){const f=[...ov.querySelectorAll('button,a[href]')];const a=f[0],z=f[f.length-1];if(e.shiftKey&&document.activeElement===a){e.preventDefault();z.focus()}else if(!e.shiftKey&&document.activeElement===z){e.preventDefault();a.focus()}}
+});
+
+/* events */
+document.addEventListener('click',e=>{
+  const l=e.target.closest('.lang button');if(l){if(l.dataset.l!==L){L=l.dataset.l;try{localStorage.setItem('yt-lang',L)}catch(_){}const y=scrollY;render('keep');window.scrollTo(0,y)}return}
+  const m=e.target.closest('.mbtn');if(m){menu(!$('#nav').classList.contains('open'));return}
+  if(e.target.closest('#mp a')||e.target.id==='mbg')menu(false);
+  const c=e.target.closest('[data-cp]');if(c){const ok=()=>toast(L==='uk'?'Email скопійовано':'Email copied');try{navigator.clipboard.writeText(EMAIL).then(ok,()=>toast(EMAIL))}catch(_){toast(EMAIL)}return}
+  const sv=e.target.closest('[data-svc]');if(sv){openSheet(+sv.dataset.svc);return}
+  const gg=e.target.closest('[data-go]');if(gg){location.hash=gg.dataset.go;return}
+  const ms=e.target.closest('.mst');if(ms){const p=ms.parentElement;const o=p.classList.toggle('open');ms.setAttribute('aria-expanded',o);return}
+  if(e.target.id==='shv'||e.target.closest('#shx')){closeSheet();return}
+  if(e.target.closest('#pgb')){closeSheet();return}
+  const op=e.target.closest('[data-open]');if(op){openM(P.findIndex(p=>p.id===op.dataset.open));return}
+  const sb=e.target.closest('.sb');if(sb){step(+sb.dataset.s);return}
+  const w=e.target.closest('.wc[data-p]');if(w){if(w.dataset.drag==='1')return;openM(+w.dataset.p);return}
+  const a=e.target.closest('#acc .tg,#acc .ttl');if(a){const it=a.closest('.si');const was=it.classList.contains('open');document.querySelectorAll('#acc .si').forEach(s=>{s.classList.remove('open');const b=s.querySelector('.tg');if(b)b.setAttribute('aria-expanded','false')});if(!was){it.classList.add('open');it.querySelector('.tg').setAttribute('aria-expanded','true')}}
+});
+window.addEventListener('hashchange',()=>{closeM();closeSheet();menu(false);render()});
+document.addEventListener('click',e=>{const l=e.target.closest('a[href^="#"]');if(l&&l.getAttribute('href')===location.hash){e.preventDefault();render()}});
+render();
+}
+
+</script>
+</body>
+</html>
