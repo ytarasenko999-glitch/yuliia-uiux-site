@@ -940,6 +940,92 @@ html.cc #cur{display:contents}
 @media (max-width:809.98px){.tgf{width:52px;height:52px;right:16px;bottom:calc(16px + env(safe-area-inset-bottom))}.tgf svg{width:23px;height:23px}.tgtip{display:none}}
 @media (prefers-reduced-motion:reduce){.tgp{animation:none;opacity:0}}
 body:has(.ov.on) .tgf,body:has(.shv.on) .tgf,body:has(.nav.open) .tgf{opacity:0;pointer-events:none}
+/* admin-panel showcase */
+.adwrap{display:grid;grid-template-columns:minmax(0,380px) minmax(0,1fr);gap:40px;margin-top:40px;align-items:stretch}
+.adben{display:flex;flex-direction:column;gap:12px}
+.adb{display:flex;gap:16px;padding:22px;background:#fff;border-radius:15px;transition:transform .35s var(--ease),box-shadow .35s}
+.adb:hover{transform:translateY(-3px);box-shadow:0 16px 40px rgba(139,92,246,.12)}
+.adic{width:44px;height:44px;border-radius:12px;flex:none;display:grid;place-items:center;background:rgba(139,92,246,.1);color:var(--vi)}
+.adic svg{width:22px;height:22px}
+.adb h4{margin:0 0 6px;font:500 17px/1.25 var(--fh)}.adb p{margin:0;font-size:14px;line-height:1.5;color:var(--mut)}
+.adstage{position:relative;overflow:hidden;border-radius:20px;background:#0c0c0e;padding:34px 24px 22px;display:flex;flex-direction:column;align-items:center;gap:18px;min-height:600px}
+.adglow{position:absolute;width:520px;height:520px;left:50%;top:55%;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle,rgba(139,92,246,.55),rgba(236,72,153,.18) 45%,transparent 70%);filter:blur(30px);pointer-events:none}
+.adtabs{position:relative;display:none;gap:4px;padding:4px;border-radius:50px;background:rgba(255,255,255,.08)}
+.adtabs button{border:0;background:transparent;color:rgba(255,255,255,.7);font:500 13px/1 var(--fu);padding:10px 16px;border-radius:50px;cursor:pointer}
+.adtabs button.on{background:#fff;color:#000}
+.adphones{position:relative;display:flex;justify-content:center;align-items:flex-end;gap:22px;flex:1;width:100%}
+.adp{width:236px;flex:none;transition:transform .5s var(--ease)}
+.adp0{transform:translateY(26px) rotate(-4deg)}.adp2{transform:translateY(26px) rotate(4deg)}.adp1{z-index:2}
+.adstage:hover .adp0{transform:translateY(14px) rotate(-6deg) translateX(-8px)}.adstage:hover .adp2{transform:translateY(14px) rotate(6deg) translateX(8px)}
+.adf{position:relative;border-radius:38px;padding:9px;background:linear-gradient(145deg,#3a3a40,#16161a);box-shadow:0 30px 60px rgba(0,0,0,.45),inset 0 0 0 1.5px rgba(255,255,255,.12)}
+.adi{position:absolute;top:17px;left:50%;transform:translateX(-50%);width:70px;height:20px;border-radius:12px;background:#000;z-index:3}
+.ads{height:470px;border-radius:30px;background:#f5f5f7;overflow:hidden;padding:44px 14px 14px;display:flex;flex-direction:column;gap:9px;font-family:var(--fu);color:#111}
+.adh{display:flex;justify-content:space-between;align-items:center}
+.adl{font:600 12px/1 var(--fh);letter-spacing:.02em;color:var(--vi)}
+.adav{width:24px;height:24px;border-radius:50%;background:var(--vi);color:#fff;font:600 11px/24px var(--fu);text-align:center}
+.adt{margin:2px 0 0;font:600 18px/1.1 var(--fh);display:flex;align-items:center;justify-content:space-between;gap:6px}
+.adt small{font:500 10px/1 var(--fu);color:#8a8a8f}
+.adt .adbdg{background:var(--vi);color:#fff;padding:5px 8px;border-radius:20px}
+.adk{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+.adk>div,.adk1,.adc,.adld,.adfd,.adtg{background:#fff;border-radius:12px;padding:9px 10px}
+.adk span,.adk1 span{display:block;font-size:9.5px;color:#8a8a8f}
+.adk b{display:block;font:600 19px/1.2 var(--fh);margin-top:3px}
+.adk em{font-style:normal;font-size:9.5px;font-weight:600;color:#1f9d55}
+.adc{padding:10px 10px 7px}
+.adbars{height:78px;display:flex;align-items:flex-end;gap:7px}
+.adbars i{flex:1;height:var(--h);border-radius:5px 5px 2px 2px;background:linear-gradient(180deg,#a78bfa,var(--vi));transform-origin:bottom;transform:scaleY(.08)}
+.adbars i:nth-last-child(2){background:linear-gradient(180deg,#f0abfc,#c026d3)}
+.in .adbars i,.adwrap.in .adbars i{animation:adbar .9s var(--ease) forwards;animation-delay:calc(.25s + var(--d))}
+@keyframes adbar{to{transform:scaleY(1)}}
+.adx{display:flex;justify-content:space-between;margin-top:5px}.adx span{flex:1;text-align:center;font-size:8.5px;color:#a0a0a5}
+.adk1{display:grid;grid-template-columns:1fr auto;align-items:center;gap:4px 8px}
+.adk1 b{font:600 15px/1 var(--fh)}
+.adpr{grid-column:1/-1;height:5px;border-radius:5px;background:#ececf0;overflow:hidden}.adpr i{display:block;height:100%;width:62%;background:var(--vi);border-radius:5px}
+.ads2{margin:3px 0 0;font-size:10px;font-weight:600;color:#8a8a8f}
+.adrow{display:flex;justify-content:space-between;font-size:11px;padding:6px 2px;border-bottom:1px solid #e8e8ec}.adrow b{font-weight:600}
+.adfl{display:flex;gap:5px}.adfl span{font-size:10px;padding:6px 10px;border-radius:20px;background:#fff;color:#555}.adfl span.on{background:#111;color:#fff}
+.adld{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:8px;align-items:center}
+.adin{width:28px;height:28px;border-radius:50%;background:#ede9fe;color:var(--vi);font:600 12px/28px var(--fu);text-align:center}
+.adld b{display:block;font-size:11.5px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.adld div>span{display:block;font-size:9.5px;color:#8a8a8f;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.adm{display:flex;flex-direction:column;align-items:flex-end;gap:4px}.adm small{font-size:8.5px;color:#a0a0a5}
+.adm em{font-style:normal;font-size:8.5px;font-weight:600;padding:3px 7px;border-radius:20px}
+.adm .s0{background:var(--vi);color:#fff}.adm .s1{background:#fef3c7;color:#92400e}.adm .s2{background:#e7f7ee;color:#1f7a45}
+.adld.fresh{box-shadow:0 0 0 1.5px var(--vi),0 8px 20px rgba(139,92,246,.18)}
+.adwrap.in .adld.fresh{animation:adnew 4s var(--ease) infinite}
+@keyframes adnew{0%{transform:translateY(-8px);opacity:0}10%,90%{transform:none;opacity:1}100%{opacity:1}}
+.adimg{position:relative;height:118px;border-radius:12px;overflow:hidden}
+.adimg img{width:100%;height:100%;object-fit:cover}
+.adimg span{position:absolute;right:8px;bottom:8px;font-size:9.5px;font-weight:600;background:rgba(255,255,255,.92);padding:5px 9px;border-radius:20px}
+.adfd{display:flex;flex-direction:column;gap:3px}.adfd span{font-size:9px;color:#8a8a8f}
+.adfd input{border:0;padding:0;font:500 12px/1.3 var(--fu);color:#111;background:transparent;outline:none;width:100%}
+.adtg{display:flex;justify-content:space-between;align-items:center;font-size:11px}
+.adtg i{width:34px;height:20px;border-radius:20px;background:#22c55e;position:relative}.adtg i::after{content:"";position:absolute;right:2px;top:2px;width:16px;height:16px;border-radius:50%;background:#fff}
+.adsv{margin-top:auto;text-align:center;background:#111;color:#fff;font-size:12px;font-weight:600;padding:11px;border-radius:12px}
+.adtoast{text-align:center;font-size:10.5px;font-weight:600;color:#1f7a45;background:#e7f7ee;padding:8px;border-radius:10px;opacity:0}
+.adwrap.in .adtoast{animation:adtoast 5s ease-in-out 1.2s infinite}
+@keyframes adtoast{0%,8%{opacity:0;transform:translateY(6px)}14%,70%{opacity:1;transform:none}80%,100%{opacity:0}}
+.adnote{position:relative;margin:0;font-size:11px;color:rgba(255,255,255,.45)}
+@media (max-width:1199.98px){.adwrap{grid-template-columns:minmax(0,1fr)}.adben{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:809.98px){
+ .adben{grid-template-columns:minmax(0,1fr)}.adb{padding:18px}
+ .adstage{min-height:0;padding:22px 14px 18px}
+ .adtabs{display:flex}
+ .adphones{height:510px;flex:none;align-items:flex-start}
+ .adp{position:absolute;left:50%;top:0;transform:translateX(-50%) scale(.94);opacity:0;pointer-events:none;transition:opacity .35s,transform .45s var(--ease)}
+ .adstage:hover .adp0,.adstage:hover .adp2{transform:translateX(-50%) scale(.94)}
+ .adphones[data-a="0"] .adp0,.adphones[data-a="1"] .adp1,.adphones[data-a="2"] .adp2{opacity:1;transform:translateX(-50%);pointer-events:auto}
+}
+@media (prefers-reduced-motion:reduce){.adbars i{transform:none}.adld.fresh,.adtoast{animation:none!important;opacity:1}}
+
+.adsec .adwrap{margin-top:22px}
+.adben{gap:10px}.adb{padding:18px 20px}
+.adchip{display:inline-flex;align-items:center;gap:8px;margin-top:14px;padding:8px 14px;border-radius:50px;background:rgba(139,92,246,.1);color:#6d3fe0;font:500 13px/1 var(--fu)}
+.adchip i{width:7px;height:7px;border-radius:50%;background:var(--vi)}
+@media (max-width:809.98px){.adsec .adwrap{margin-top:16px}.adb{padding:16px}}
+#s-admin>.wrap{gap:0}
+@media (min-width:810px){.adphones{align-items:center}.adstage{justify-content:center}}
+.adwrap.nomock{grid-template-columns:minmax(0,1fr)}.adwrap.nomock .adben{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px}.adwrap.nomock .adb{flex-direction:column;gap:14px}
 
 </style>
 </head>
@@ -964,7 +1050,7 @@ body:has(.ov.on) .tgf,body:has(.shv.on) .tgf,body:has(.nav.open) .tgf{opacity:0;
 const T={
 uk:{home:"Головна",tools:"Інструменти",process:"Процес",miniY:"роки в дизайні",miniP:"запущених проєктів",about:"Про мене",work:"Роботи",services:"Послуги",blog:"Блог",contact:"Контакти",contactMe:"Написати мені",menu:"Меню",close:"Закрити",
 heroT:"UI/UX дизайн і no-code розробка для digital-first епохи.",heroP:"Перетворюю складні ідеї на зрозумілі інтерфейси, що працюють на результат. Допомагаю брендам будувати змістовний зв’язок з аудиторією через продумані дизайн-системи.",
-start:"Обговорити проєкт",watch:"Дивитись портфоліо",branding:"Брендинг",design:"Дизайн",nocode:"No-code розробка",mq:["Корпоративні сайти","Інтернет-магазини","Лендинги","Сайти-візитки","Каталоги продукції","Портфоліо","Адмін-панелі","Telegram-боти","Сайти нерухомості","Мультимовні сайти","Блоги","Онлайн-сервіси"],curOpen:"Відкрити",tgFab:"Написати в Telegram",curDrag:"Гортай",curScroll:"Гортай",curChat:"Написати",curCopy:"Копіювати",tgbots:"Telegram-боти",avail:"Доступна для співпраці",tGithub:"Код і версії",tVercel:"Хостинг і деплой",tSupabase:"Бази даних і акаунти",tTelegram:"Боти й сповіщення",tgBot:"бот",tgOnline:"онлайн",
+start:"Обговорити проєкт",watch:"Дивитись портфоліо",branding:"Брендинг",design:"Дизайн",nocode:"No-code розробка",admS:"Адмін-панель",admT:"Керуйте сайтом|прямо з телефону",admP:"За запитом додаю до сайту власну адмінку — зручну, зрозумілу й адаптовану під мобільний. Тексти, ціни, фото, заявки й аналітика завжди під рукою, без програміста.",admChip:"За запитом · оцінюється окремо",admB:[["Тільки ваш контент","Жодних десятків пунктів меню й плагінів, як у старому WordPress. Лише те, що ви справді змінюєте."],["Працює з телефону","Повноцінна мобільна версія: оновити ціну чи фото можна за хвилину, просто в дорозі."],["Заявки й аналітика","Нові заявки, статуси й відвідуваність в одному місці, а сповіщення приходять у Telegram."],["Нічого не зламається","Без оновлень тем і плагінів, які кладуть сайт. Зміни з’являються на сайті одразу після збереження."],["Документація проєкту","Окремий розділ з усіма підключеннями: домен, хостинг, пошта, API-сервіси — де зареєстровано й на який email. Більше не треба шукати, де що лежить. Паролі й ключі там не зберігаються."]],admNote:"Приклад інтерфейсу · дані умовні",admTabs:["Аналітика","Заявки","Контент"],mq:["Корпоративні сайти","Інтернет-магазини","Лендинги","Сайти-візитки","Каталоги продукції","Портфоліо","Адмін-панелі","Telegram-боти","Сайти нерухомості","Мультимовні сайти","Блоги","Онлайн-сервіси"],curOpen:"Відкрити",tgFab:"Написати в Telegram",curDrag:"Гортай",curScroll:"Гортай",curChat:"Написати",curCopy:"Копіювати",tgbots:"Telegram-боти",avail:"Доступна для співпраці",tGithub:"Код і версії",tVercel:"Хостинг і деплой",tSupabase:"Бази даних і акаунти",tTelegram:"Боти й сповіщення",tgBot:"бот",tgOnline:"онлайн",
 quote:"Дизайн — це не лише те, як він виглядає, а й те, як він працює. Кожен проєкт починається з глибокої стратегії й закінчується відчутним результатом.",name:"Юлія Тарасенко",role:"UI/UX дизайнерка",
 aboutS:"Про мене",aboutT:"UI/UX дизайнерка|зі стратегічним мисленням.",aboutP:"Поєдную складні бізнес-цілі та інтуїтивні потреби користувачів через продуманий дизайн і чітку візуальну айдентику.",
 s1:"Задоволених клієнтів у цифрових продуктах і брендингу. Я фокусуюсь на конверсії та зручності — не лише на естетиці.",s2:"Роки в дизайні. Працюю зі стартапами й сталими бізнесами, створюючи візуальну мову, яка резонує та масштабується.",s3:"Запущених проєктів — від лендингів до інтернет-магазинів і веб-сервісів.",stK1:"Клієнти",stK2:"Досвід",stK3:"Проєкти",more:"Більше про мене",
@@ -992,7 +1078,7 @@ legalE:"/Ліцензії та повідомлення",updated:"Оновлен
 nf:"Вибачте, такої сторінки зараз немає.",nf2:"Сторінка, яку ви шукаєте, не існує або була переміщена.",back:"На головну",langL:"Мова"},
 en:{home:"Home",tools:"Tools",process:"Process",miniY:"years in design",miniP:"projects launched",about:"About",work:"Work",services:"Services",blog:"Blog",contact:"Contact",contactMe:"Contact me",menu:"Menu",close:"Close",
 heroT:"UI/UX Design & No-code Development for the digital-first era.",heroP:"Transforming complex ideas into intuitive, high-impact interfaces. I help brands build meaningful connections with their audience through thoughtful design systems.",
-start:"Start your project",watch:"Watch portfolio",branding:"Branding",design:"Design",nocode:"No-code development",mq:["Corporate websites","Online stores","Landing pages","Business card sites","Product catalogs","Portfolios","Admin panels","Telegram bots","Real estate sites","Multilingual sites","Blogs","Web services"],curOpen:"Open",tgFab:"Message me on Telegram",curDrag:"Drag",curScroll:"Scroll",curChat:"Message",curCopy:"Copy",tgbots:"Telegram bots",avail:"Available for work",tGithub:"Code & versions",tVercel:"Hosting & deploys",tSupabase:"Databases & auth",tTelegram:"Bots & notifications",tgBot:"bot",tgOnline:"online",
+start:"Start your project",watch:"Watch portfolio",branding:"Branding",design:"Design",nocode:"No-code development",admS:"Admin panel",admT:"Run your website|right from your phone",admP:"On request, I add a custom admin panel to your site — clear, simple and made for mobile. Texts, prices, photos, leads and analytics are always at hand, no developer needed.",admChip:"On request · quoted separately",admB:[["Only your content","No endless menus and plugins like in old WordPress. Just the things you actually change."],["Works on your phone","A full mobile version: update a price or a photo in a minute, even on the go."],["Leads & analytics","New requests, statuses and traffic in one place, with notifications in Telegram."],["Nothing breaks","No theme or plugin updates that take the site down. Changes go live as soon as you save."],["Project documentation","A dedicated section listing every connection: domain, hosting, email, API services — where each is registered and under which email. No more hunting for where things live. Passwords and keys are never stored there."]],admNote:"Interface example · sample data",admTabs:["Analytics","Leads","Content"],mq:["Corporate websites","Online stores","Landing pages","Business card sites","Product catalogs","Portfolios","Admin panels","Telegram bots","Real estate sites","Multilingual sites","Blogs","Web services"],curOpen:"Open",tgFab:"Message me on Telegram",curDrag:"Drag",curScroll:"Scroll",curChat:"Message",curCopy:"Copy",tgbots:"Telegram bots",avail:"Available for work",tGithub:"Code & versions",tVercel:"Hosting & deploys",tSupabase:"Databases & auth",tTelegram:"Bots & notifications",tgBot:"bot",tgOnline:"online",
 quote:"Design is not just what it looks like; it’s how it works. Every project starts with a deep strategy and ends with a measurable impact.",name:"Yuliia Tarasenko",role:"UI/UX designer",
 aboutS:"About me",aboutT:"UI/UX Designer|with a strategic edge.",aboutP:"I bridge the gap between complex business goals and intuitive user needs through purposeful design and clear visual identity.",
 s1:"Client satisfaction rate across diverse digital products and branding systems. I focus on conversion and usability — not just aesthetics.",s2:"Years of experience in the design industry. Working with startups and established businesses to create visual languages that resonate and scale.",s3:"Projects launched — from landing pages to online stores and web services.",stK1:"Clients",stK2:"Experience",stK3:"Projects",more:"More about me",
@@ -1223,6 +1309,7 @@ R.home=()=>{
   <section class="sec" id="s-work"><div class="wrap">${sh('00/02',t('workS'),t('workT'),`<div class="slnav"><button class="sb" type="button" data-s="-1" aria-label="${t('prev')}"><span>${I.al}${I.al}</span></button><button class="sb" type="button" data-s="1" aria-label="${t('next')}"><span>${I.arr2}${I.arr2}</span></button></div>`)}<div class="cfw ap"><div class="cf" id="cf" tabindex="0" aria-roledescription="carousel">${P.map(wcard).join('')}</div><div class="cfd" id="cfd">${P.map((p,i)=>`<button type="button" data-i="${i}" aria-label="${esc(p[L].n)}"></button>`).join('')}</div></div></div></section>
   <section class="sec" id="s-services"><div class="wrap"><div class="sh sh2l ap"><div class="lt"><p class="lbl">${t('svcS')}</p><h2>${(([x,y])=>`${esc(x)}<br><span class="mt">${esc(y)}</span>`)(t('svcT2').split('|'))}</h2></div><div class="side"><p class="mut">${esc(t('svcP'))}</p>${btn(t('start'),TG,'',1)}</div></div>
   <div class="acc ap" id="acc">${SVC[L].map((s,i)=>svcItem(s,i,i===0)).join('')}</div></div></section>
+  ${admSec()}
   <section class="sec" id="s-tools"><div class="wrap">${sh('00/03',t('toolsS'),t('toolsT'),'',t('toolsP'))}
 <div style="display:flex;flex-direction:column;gap:40px"><div class="tools">${[['Figma','i-figma','tFigma'],['Framer','i-framer','tFramer'],['Claude','','tClaude','C','#D97757'],['GPT','i-gpt','tGpt'],['Gemini','i-gemini','tGemini'],['GitHub','','tGithub','GH','#24292f'],['Vercel','','tVercel','▲','#000'],['Supabase','','tSupabase','S','#3ECF8E'],['Telegram','i-telegram','tTelegram']].map((x,i)=>`<div class="tool ap" style="--d:${i*.4}s">${x[1]?img(x[1],x[0]):`<span class="mono" style="--b:${x[4]}">${x[3]}</span>`}<div><h6>${x[0]}</h6><p class="sm">${t(x[2])}</p></div></div>`).join('')}<div class="tool more ap"><span class="mono plusm">+</span><div><h6>${t('more2')}</h6><p class="sm">${t('more3t')}</p></div></div></div>
 <div class="res"><div class="rh ap"><p class="sm mut">${t('resS')}</p><h6>${t('resT')}</h6></div><div class="rg">${RES.map((r,i)=>`<div class="rc ap" style="--d:${(i%4)*.5}s"><span class="mono" style="--b:${r[2]}">${esc(r[1])}</span><div><h6>${esc(r[0])}</h6><p class="sm mut">${esc(L==='uk'?r[3]:r[4])}</p></div></div>`).join('')}<div class="rc more ap" style="--d:1.5s"><span class="mono plusm">+</span><div><h6>${t('more2')}</h6><p class="sm mut">${t('more2d')}</p></div></div></div></div></div></div></section>
@@ -1251,6 +1338,24 @@ const DOM={ar:'artecon.es',bl:'beautylady.ua',pl:'plastiza.org',lagoda:'lagoda-s
 /* Journey cards (Мій шлях / Моя місія / Моя філософія) are hidden for now; set to true to show them again. Texts: T.*.j1..j3, j1t..j3t */
 const SHOW_J=false;
 const zz=ms=>new Promise(r=>setTimeout(r,ms));
+
+
+/* admin-panel showcase (shown in the artifact; hidden on the live domain until approved) */
+/* phone mockups hidden until real admin screenshots are added */
+const ADM_MOCK=false;
+const SHOW_ADM=true;
+const AD={uk:{brand:'Адмінка',vis:'Відвідувачі',req:'Заявки',conv:'Конверсія',week:'Цей тиждень',top:'Популярні сторінки',pages:[['Головна','42%'],['Вілла «Azure»','27%'],['Контакти','14%']],new:'Нова',work:'В роботі',done:'Закрита',leads:[['Олена К.','Запит на перегляд · Вілла «Azure»','2 хв'],['Marco R.','Консультація · WhatsApp','18 хв'],['Anna S.','Каталог продукції','1 год'],['Ігор П.','Розрахунок вартості','3 год']],filter:['Усі','Нові','В роботі'],edit:'Редагування',obj:'Вілла «Azure»',photo:'Змінити фото',name:'Назва',price:'Ціна',pub:'Опубліковано на сайті',save:'Зберегти',saved:'Збережено — вже на сайті',days:['Пн','Вт','Ср','Чт','Пт','Сб','Нд']},
+en:{brand:'Admin',vis:'Visitors',req:'Leads',conv:'Conversion',week:'This week',top:'Top pages',pages:[['Home','42%'],['Villa “Azure”','27%'],['Contacts','14%']],new:'New',work:'In progress',done:'Closed',leads:[['Olena K.','Viewing request · Villa “Azure”','2 min'],['Marco R.','Consultation · WhatsApp','18 min'],['Anna S.','Product catalogue','1 h'],['Ihor P.','Price estimate','3 h']],filter:['All','New','In progress'],edit:'Editing',obj:'Villa “Azure”',photo:'Change photo',name:'Title',price:'Price',pub:'Published on the site',save:'Save',saved:'Saved — already live',days:['Mo','Tu','We','Th','Fr','Sa','Su']}};
+const admPhone=(i,inner)=>`<div class="adp adp${i}"><div class="adf"><div class="adi"></div><div class="ads"><div class="adh"><span class="adl">${esc(AD[L].brand)}</span><span class="adav">Ю</span></div>${inner}</div></div></div>`;
+const admSec=()=>{if(!SHOW_ADM)return '';const A=AD[L],B=t('admB'),bars=[38,52,44,70,61,86,74];
+ const p1=`<p class="adt">${esc(t('admTabs')[0])} <small>${esc(A.week)}</small></p><div class="adk"><div><span>${esc(A.vis)}</span><b>1 284</b><em>+12%</em></div><div><span>${esc(A.req)}</span><b>37</b><em>+8</em></div></div><div class="adc"><div class="adbars">${bars.map((h,j)=>`<i style="--h:${h}%;--d:${j*.07}s"></i>`).join('')}</div><div class="adx">${A.days.map(x=>`<span>${x}</span>`).join('')}</div></div><div class="adk1"><span>${esc(A.conv)}</span><b>2.9%</b><div class="adpr"><i></i></div></div><p class="ads2">${esc(A.top)}</p>${A.pages.map(([n,v])=>`<div class="adrow"><span>${esc(n)}</span><b>${v}</b></div>`).join('')}`;
+ const st=[A.new,A.work,A.work,A.done];
+ const p2=`<p class="adt">${esc(t('admTabs')[1])} <small class="adbdg">2 ${esc(A.new.toLowerCase())}</small></p><div class="adfl">${A.filter.map((x,j)=>`<span class="${j?'':'on'}">${esc(x)}</span>`).join('')}</div>${A.leads.map((l,j)=>`<div class="adld${j?'':' fresh'}"><span class="adin">${esc(l[0][0])}</span><div><b>${esc(l[0])}</b><span>${esc(l[1])}</span></div><div class="adm"><em class="s${j===0?0:j===3?2:1}">${esc(st[j])}</em><small>${esc(l[2])}</small></div></div>`).join('')}`;
+ const p3=`<p class="adt">${esc(A.edit)}</p><div class="adimg">${img('lagoda-g1','',false)}<span>${esc(A.photo)}</span></div><label class="adfd"><span>${esc(A.name)}</span><input type="text" value="${esc(A.obj)}" readonly tabindex="-1"></label><label class="adfd"><span>${esc(A.price)}</span><input type="text" value="${L==='uk'?'від €450 000':'from €450,000'}" readonly tabindex="-1"></label><div class="adtg"><span>${esc(A.pub)}</span><i></i></div><div class="adsv">${esc(A.save)}</div><div class="adtoast">✓ ${esc(A.saved)}</div>`;
+ const ic=['<path d="M4 6h16M4 12h10M4 18h7"/>','<rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/>','<path d="M4 19V9M10 19V5M16 19v-7M22 19H2"/>','<path d="M12 3l8 4v5c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V7z"/><path d="M8.5 12l2.5 2.5 4.5-5"/>','<path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4M10 12h5M10 16h5"/>'];
+ return `<section class="sec adsec" id="s-admin"><div class="wrap">${sh('',t('admS'),t('admT'),`<span class="adchip"><i></i>${esc(t('admChip'))}</span>`,t('admP'))}
+ <div class="adwrap ap${ADM_MOCK?'':' nomock'}"><div class="adben">${B.map((b,j)=>`<div class="adb"><span class="adic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ic[j]}</svg></span><div><h4>${esc(b[0])}</h4><p>${esc(b[1])}</p></div></div>`).join('')}</div>
+ ${ADM_MOCK?`<div class="adstage"><i class="adglow"></i><div class="adtabs" role="tablist">${t('admTabs').map((x,j)=>`<button type="button" role="tab" data-adt="${j}" class="${j===1?'on':''}" aria-selected="${j===1}">${esc(x)}</button>`).join('')}</div><div class="adphones" data-a="1">${admPhone(0,p1)}${admPhone(1,p2)}${admPhone(2,p3)}</div><p class="adnote">${esc(t('admNote'))}</p></div>`:''}</div></div></section>`};
 
 /* telegram bot mock */
 const TGM={uk:[['b','Вітаємо! 👋 Я бот магазину. Чим допомогти?'],['k',['🛍 Каталог','🎁 Бонуси','📅 Запис']],['u','🎁 Бонуси'],['b','Ваш баланс: <b>1 250 ₴</b><br>+124 ₴ нараховано за замовлення №10482'],['b','🔥 Новинка: гель-лаки — 24 відтінки. Показати?'],['u','Так, показати']],
@@ -1478,6 +1583,8 @@ cur.classList.add('off');
 })();
 
 
+/* admin showcase tabs (mobile) */
+document.addEventListener('click',e=>{const b=e.target.closest('[data-adt]');if(!b)return;const w=b.closest('.adstage');w.querySelector('.adphones').dataset.a=b.dataset.adt;w.querySelectorAll('[data-adt]').forEach(x=>{x.classList.toggle('on',x===b);x.setAttribute('aria-selected',x===b)})});
 /* header: glass on scroll */
 {const nv=document.querySelector('.nav');if(nv){const f=()=>nv.classList.toggle('scd',scrollY>8);addEventListener('scroll',f,{passive:true});f()}}
 
