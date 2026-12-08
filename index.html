@@ -927,6 +927,20 @@ html.cc #cur{display:contents}
 @media (max-width:809.98px){.nav{padding-top:calc(16px + env(safe-area-inset-top));padding-bottom:16px}}
 @supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.nav.scd{background:rgba(245,245,245,.96)}}
 
+/* floating Telegram button */
+.tgf{position:fixed;right:max(20px,env(safe-area-inset-right));bottom:calc(20px + env(safe-area-inset-bottom));z-index:45;width:58px;height:58px;border-radius:50%;background:linear-gradient(140deg,#a57bff,#7c3aed);display:grid;place-items:center;box-shadow:0 12px 30px rgba(124,58,237,.38);opacity:0;transform:translateY(24px) scale(.6);pointer-events:none;transition:opacity .45s var(--ease2),transform .55s var(--ease)}
+.tgf.on{opacity:1;transform:none;pointer-events:auto}
+.tgf svg{width:26px;height:26px;position:relative;z-index:1;margin-left:-2px;transition:transform .3s var(--ease)}
+.tgf:hover svg{transform:translateX(2px) rotate(-8deg)}
+.tgf:focus-visible{outline:2px solid var(--vi);outline-offset:3px}
+.tgp{position:absolute;inset:0;border-radius:50%;background:rgba(139,92,246,.45);animation:tgpulse 2.4s ease-out infinite}
+@keyframes tgpulse{0%{transform:scale(1);opacity:.7}100%{transform:scale(1.7);opacity:0}}
+.tgtip{position:absolute;right:calc(100% + 12px);top:50%;transform:translate(8px,-50%);white-space:nowrap;background:#000;color:#fff;font:500 13px/1 var(--fu);padding:10px 14px;border-radius:50px;opacity:0;pointer-events:none;transition:opacity .25s,transform .3s var(--ease)}
+.tgf:hover .tgtip{opacity:1;transform:translate(0,-50%)}
+@media (max-width:809.98px){.tgf{width:52px;height:52px;right:16px;bottom:calc(16px + env(safe-area-inset-bottom))}.tgf svg{width:23px;height:23px}.tgtip{display:none}}
+@media (prefers-reduced-motion:reduce){.tgp{animation:none;opacity:0}}
+body:has(.ov.on) .tgf,body:has(.shv.on) .tgf,body:has(.nav.open) .tgf{opacity:0;pointer-events:none}
+
 </style>
 </head>
 <body>
@@ -934,6 +948,7 @@ html.cc #cur{display:contents}
 <nav class="nav" id="nav"></nav>
 <main id="app"></main>
 <footer class="foot" id="foot"></footer>
+<a class="tgf" id="tgf" href="https://t.me/yuliia_uiux" target="_blank" rel="noopener" aria-label="Telegram" tabindex="-1"><span class="tgp"></span><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" d="M9.04 15.47 8.7 20.2c.48 0 .69-.21.94-.46l2.26-2.16 4.68 3.43c.86.47 1.47.22 1.7-.79l3.08-14.44c.27-1.27-.46-1.77-1.3-1.46L1.96 11.3c-1.24.48-1.22 1.17-.21 1.48l4.63 1.44L17.13 7.4c.5-.33.96-.15.58.18z"/></svg><b class="tgtip"></b></a>
 <div id="cur" aria-hidden="true"><i class="cd"></i><i class="cr"><b></b></i></div>
 <div class="ov" id="ov" aria-hidden="true">
   <div class="md" role="dialog" aria-modal="true" aria-labelledby="mT">
@@ -949,7 +964,7 @@ html.cc #cur{display:contents}
 const T={
 uk:{home:"Головна",tools:"Інструменти",process:"Процес",miniY:"роки в дизайні",miniP:"запущених проєктів",about:"Про мене",work:"Роботи",services:"Послуги",blog:"Блог",contact:"Контакти",contactMe:"Написати мені",menu:"Меню",close:"Закрити",
 heroT:"UI/UX дизайн і no-code розробка для digital-first епохи.",heroP:"Перетворюю складні ідеї на зрозумілі інтерфейси, що працюють на результат. Допомагаю брендам будувати змістовний зв’язок з аудиторією через продумані дизайн-системи.",
-start:"Обговорити проєкт",watch:"Дивитись портфоліо",branding:"Брендинг",design:"Дизайн",nocode:"No-code розробка",mq:["Корпоративні сайти","Інтернет-магазини","Лендинги","Сайти-візитки","Каталоги продукції","Портфоліо","Адмін-панелі","Telegram-боти","Сайти нерухомості","Мультимовні сайти","Блоги","Онлайн-сервіси"],curOpen:"Відкрити",curDrag:"Гортай",curScroll:"Гортай",curChat:"Написати",curCopy:"Копіювати",tgbots:"Telegram-боти",avail:"Доступна для співпраці",tGithub:"Код і версії",tVercel:"Хостинг і деплой",tSupabase:"Бази даних і акаунти",tTelegram:"Боти й сповіщення",tgBot:"бот",tgOnline:"онлайн",
+start:"Обговорити проєкт",watch:"Дивитись портфоліо",branding:"Брендинг",design:"Дизайн",nocode:"No-code розробка",mq:["Корпоративні сайти","Інтернет-магазини","Лендинги","Сайти-візитки","Каталоги продукції","Портфоліо","Адмін-панелі","Telegram-боти","Сайти нерухомості","Мультимовні сайти","Блоги","Онлайн-сервіси"],curOpen:"Відкрити",tgFab:"Написати в Telegram",curDrag:"Гортай",curScroll:"Гортай",curChat:"Написати",curCopy:"Копіювати",tgbots:"Telegram-боти",avail:"Доступна для співпраці",tGithub:"Код і версії",tVercel:"Хостинг і деплой",tSupabase:"Бази даних і акаунти",tTelegram:"Боти й сповіщення",tgBot:"бот",tgOnline:"онлайн",
 quote:"Дизайн — це не лише те, як він виглядає, а й те, як він працює. Кожен проєкт починається з глибокої стратегії й закінчується відчутним результатом.",name:"Юлія Тарасенко",role:"UI/UX дизайнерка",
 aboutS:"Про мене",aboutT:"UI/UX дизайнерка|зі стратегічним мисленням.",aboutP:"Поєдную складні бізнес-цілі та інтуїтивні потреби користувачів через продуманий дизайн і чітку візуальну айдентику.",
 s1:"Задоволених клієнтів у цифрових продуктах і брендингу. Я фокусуюсь на конверсії та зручності — не лише на естетиці.",s2:"Роки в дизайні. Працюю зі стартапами й сталими бізнесами, створюючи візуальну мову, яка резонує та масштабується.",s3:"Запущених проєктів — від лендингів до інтернет-магазинів і веб-сервісів.",stK1:"Клієнти",stK2:"Досвід",stK3:"Проєкти",more:"Більше про мене",
@@ -977,7 +992,7 @@ legalE:"/Ліцензії та повідомлення",updated:"Оновлен
 nf:"Вибачте, такої сторінки зараз немає.",nf2:"Сторінка, яку ви шукаєте, не існує або була переміщена.",back:"На головну",langL:"Мова"},
 en:{home:"Home",tools:"Tools",process:"Process",miniY:"years in design",miniP:"projects launched",about:"About",work:"Work",services:"Services",blog:"Blog",contact:"Contact",contactMe:"Contact me",menu:"Menu",close:"Close",
 heroT:"UI/UX Design & No-code Development for the digital-first era.",heroP:"Transforming complex ideas into intuitive, high-impact interfaces. I help brands build meaningful connections with their audience through thoughtful design systems.",
-start:"Start your project",watch:"Watch portfolio",branding:"Branding",design:"Design",nocode:"No-code development",mq:["Corporate websites","Online stores","Landing pages","Business card sites","Product catalogs","Portfolios","Admin panels","Telegram bots","Real estate sites","Multilingual sites","Blogs","Web services"],curOpen:"Open",curDrag:"Drag",curScroll:"Scroll",curChat:"Message",curCopy:"Copy",tgbots:"Telegram bots",avail:"Available for work",tGithub:"Code & versions",tVercel:"Hosting & deploys",tSupabase:"Databases & auth",tTelegram:"Bots & notifications",tgBot:"bot",tgOnline:"online",
+start:"Start your project",watch:"Watch portfolio",branding:"Branding",design:"Design",nocode:"No-code development",mq:["Corporate websites","Online stores","Landing pages","Business card sites","Product catalogs","Portfolios","Admin panels","Telegram bots","Real estate sites","Multilingual sites","Blogs","Web services"],curOpen:"Open",tgFab:"Message me on Telegram",curDrag:"Drag",curScroll:"Scroll",curChat:"Message",curCopy:"Copy",tgbots:"Telegram bots",avail:"Available for work",tGithub:"Code & versions",tVercel:"Hosting & deploys",tSupabase:"Databases & auth",tTelegram:"Bots & notifications",tgBot:"bot",tgOnline:"online",
 quote:"Design is not just what it looks like; it’s how it works. Every project starts with a deep strategy and ends with a measurable impact.",name:"Yuliia Tarasenko",role:"UI/UX designer",
 aboutS:"About me",aboutT:"UI/UX Designer|with a strategic edge.",aboutP:"I bridge the gap between complex business goals and intuitive user needs through purposeful design and clear visual identity.",
 s1:"Client satisfaction rate across diverse digital products and branding systems. I focus on conversion and usability — not just aesthetics.",s2:"Years of experience in the design industry. Working with startups and established businesses to create visual languages that resonate and scale.",s3:"Projects launched — from landing pages to online stores and web services.",stK1:"Clients",stK2:"Experience",stK3:"Projects",more:"More about me",
@@ -1447,7 +1462,7 @@ let x=-100,y=-100,rx=-100,ry=-100,shown=false,mode='',RM=matchMedia('(prefers-re
 const MODES=[
  ['.cf .wc','open','curOpen'],['.cf','drag','curDrag'],
  ['.lvsc,.tgm','scroll','curScroll'],
- ['.hkb,.tgl,a[href*="t.me"]','chat','curChat'],
+ ['.hkb,.tgl,a[href*="t.me"]:not(.tgf)','chat','curChat'],
  ['[data-cp]','copy','curCopy'],
  ['input,textarea,select,[contenteditable]','text',null],
  ['iframe','hide',null],
@@ -1462,10 +1477,20 @@ const loop=()=>{const k=RM?1:.2;rx+=(x-rx)*k;ry+=(y-ry)*k;dot.style.transform=`t
 cur.classList.add('off');
 })();
 
-}
 
 /* header: glass on scroll */
 {const nv=document.querySelector('.nav');if(nv){const f=()=>nv.classList.toggle('scd',scrollY>8);addEventListener('scroll',f,{passive:true});f()}}
+
+/* floating Telegram button: first appears once the services section has been scrolled past, then stays */
+{const fb=document.getElementById('tgf');if(fb){let on=false;
+ const show=()=>{if(on)return;on=true;fb.classList.add('on');fb.tabIndex=0};
+ const chk=()=>{if(on)return;const s=document.getElementById('s-services');if(!s)return;if(s.getBoundingClientRect().bottom<innerHeight*.6)show()};
+ addEventListener('scroll',chk,{passive:true});addEventListener('hashchange',()=>setTimeout(chk,600));
+ const setL=()=>{const tip=fb.querySelector('.tgtip');if(tip)tip.textContent=t('tgFab');fb.setAttribute('aria-label',t('tgFab'))};setL();
+ document.addEventListener('click',e=>{if(e.target.closest('[data-lang],.lang button'))setTimeout(setL,50)});
+}}
+
+}
 
 </script>
 </body>
