@@ -898,16 +898,24 @@ html.cc #cur{display:contents}
 .lvv.mob .lvsc img,.lv .lvv.mob .lvsc img{width:100%!important;max-width:100%!important;margin:0;border-radius:0;box-shadow:none}
 .lvv.mob{background:#fff}
 
-/* marquee band above portfolio */
-.mqb{overflow:hidden;background:var(--vi);color:#fff;padding:18px 0;margin:30px 0 0;position:relative}
-.mqt{display:flex;width:max-content;animation:mqm 40s linear infinite}
+/* marquee ribbons: transition between about and portfolio */
+.mqb{position:relative;height:190px;margin:10px 0 -40px;overflow:hidden;pointer-events:auto}
+.mqr{position:absolute;left:-6vw;width:112vw;top:50%;padding:17px 0;overflow:hidden}
+.mqr.fr{background:var(--vi);color:#fff;transform:translateY(-50%) rotate(-3deg);z-index:2;box-shadow:0 18px 40px rgba(139,92,246,.25)}
+.mqr.bk{background:#0b0b0b;color:rgba(255,255,255,.55);transform:translateY(-50%) rotate(2.6deg);z-index:1}
+.mqt{display:flex;width:max-content;animation:mqm 42s linear infinite}
+.mqt.rv{animation-direction:reverse;animation-duration:50s}
 .mqb:hover .mqt{animation-play-state:paused}
 .mqg{display:flex;align-items:center;gap:28px;padding-right:28px;flex:none}
 .mqg span{font:500 22px/1 var(--fh);letter-spacing:-.01em;white-space:nowrap}
 .mqg i{display:grid;place-items:center;width:20px;height:20px;flex:none}
-.mqg i svg{width:20px;height:20px}.mqg i svg path{stroke:#fff}
+.mqg i svg{width:20px;height:20px}.mqg i svg path{stroke:currentColor}
+.mqr.bk .mqg span{font-weight:400}
 @keyframes mqm{to{transform:translateX(-50%)}}
-@media (max-width:809.98px){.mqb{padding:13px 0;margin-top:20px}.mqg{gap:18px;padding-right:18px}.mqg span{font-size:17px}.mqg i,.mqg i svg{width:15px;height:15px}}
+.mqb+#s-work .sh::before{display:none}
+.mqb+#s-work{padding-top:40px}
+#s-about{padding-bottom:0!important}
+@media (max-width:809.98px){.mqb{height:130px;margin:0 0 -30px}.mqr{padding:12px 0}.mqr.fr{transform:translateY(-50%) rotate(-4deg)}.mqr.bk{transform:translateY(-50%) rotate(3.5deg)}.mqg{gap:16px;padding-right:16px}.mqg span{font-size:16px}.mqg i,.mqg i svg{width:14px;height:14px}.mqb+#s-work{padding-top:30px}}
 @media (prefers-reduced-motion:reduce){.mqt{animation:none}}
 
 </style>
@@ -1187,7 +1195,7 @@ R.home=()=>{
   <div class="whoc ap"><i class="glow"></i><div class="jt"><p class="lb">${t('whoS')}</p><span class="jn">${t('name')}</span></div><p class="wt">${esc(t('who1'))} <span>${esc(t('who2'))}</span> ${esc(t('who3'))}</p>
   <div class="mini"><div><p class="n" data-to="4" data-s="+">0+</p><p class="sm mut">${t('miniY')}</p></div><div class="ap">${btn(t('start'),TG,'',1)}</div></div></div></div>
   ${SHOW_J?`<div class="cfw ap"><div class="cf jcf" id="jcf" tabindex="0" aria-roledescription="carousel">${[1,2,3].map(n=>`<div class="jc${n===2?' dark':''}"><i class="glow"></i><div class="jt"><p class="lb">${t('j'+n)}</p><span class="jn">0${n}</span></div><span class="jg">${I.ast}</span><p>${t('j'+n+'t')}</p></div>`).join('')}</div><div class="cfd" id="jcfd">${[1,2,3].map(n=>`<button type="button" data-i="${n-1}" aria-label="${esc(t('j'+n))}"></button>`).join('')}</div></div>`:''}</div></section>
-  <div class="mqb" aria-label="${esc(t('mq').join(', '))}"><div class="mqt" aria-hidden="true">${[0,1].map(()=>`<div class="mqg">${t('mq').map(x=>`<span>${esc(x)}</span><i>${I.ast}</i>`).join('')}</div>`).join('')}</div></div>
+  <div class="mqb" aria-label="${esc(t('mq').join(', '))}"><div class="mqr bk" aria-hidden="true"><div class="mqt rv">${[0,1].map(()=>`<div class="mqg">${t('mq').slice().reverse().map(x=>`<span>${esc(x)}</span><i>${I.ast}</i>`).join('')}</div>`).join('')}</div></div><div class="mqr fr" aria-hidden="true"><div class="mqt">${[0,1].map(()=>`<div class="mqg">${t('mq').map(x=>`<span>${esc(x)}</span><i>${I.ast}</i>`).join('')}</div>`).join('')}</div></div></div>
   <section class="sec" id="s-work"><div class="wrap">${sh('00/02',t('workS'),t('workT'),`<div class="slnav"><button class="sb" type="button" data-s="-1" aria-label="${t('prev')}"><span>${I.al}${I.al}</span></button><button class="sb" type="button" data-s="1" aria-label="${t('next')}"><span>${I.arr2}${I.arr2}</span></button></div>`)}<div class="cfw ap"><div class="cf" id="cf" tabindex="0" aria-roledescription="carousel">${P.map(wcard).join('')}</div><div class="cfd" id="cfd">${P.map((p,i)=>`<button type="button" data-i="${i}" aria-label="${esc(p[L].n)}"></button>`).join('')}</div></div></div></section>
   <section class="sec" id="s-services"><div class="wrap"><div class="sh sh2l ap"><div class="lt"><p class="lbl">${t('svcS')}</p><h2>${(([x,y])=>`${esc(x)}<br><span class="mt">${esc(y)}</span>`)(t('svcT2').split('|'))}</h2></div><div class="side"><p class="mut">${esc(t('svcP'))}</p>${btn(t('start'),TG,'',1)}</div></div>
   <div class="acc ap" id="acc">${SVC[L].map((s,i)=>svcItem(s,i,i===0)).join('')}</div></div></section>
