@@ -1818,6 +1818,10 @@ function txtTick(){
    finally{f.classList.remove('busy')}
  });
 }
+
+/* safety net: never leave revealed blocks hidden */
+{let rq=0;const chk=()=>{rq=0;if(window.__plP&&!window.__plDone)return;const vh=innerHeight;document.querySelectorAll('#app .ap:not(.in),#app .sw:not(.in),#app .sc:not(.in)').forEach(e=>{const r=e.getBoundingClientRect();if(r.top<vh*.97&&r.bottom>0){e.classList.add('in');e.querySelectorAll('[data-to]').forEach(count)}})};
+ addEventListener('scroll',()=>{if(!rq)rq=requestAnimationFrame(chk)},{passive:true});setInterval(chk,1500);}
 }
 
 </script>
