@@ -1121,6 +1121,9 @@ html.plk,html.plk body{overflow:hidden}
 .ctor .sm{margin:0}
 @media (max-width:809.98px){.lf{padding:18px;border-radius:16px}.lff input,.fsb,.lfs{height:50px}}
 
+#acc .si:not(.open){cursor:pointer}
+#acc .si.open .no,#acc .si.open .ttl,#acc .si.open .svsub{cursor:pointer}
+
 </style>
 </head>
 <body>
@@ -1684,7 +1687,7 @@ document.addEventListener('click',e=>{
   const op=e.target.closest('[data-open]');if(op){openM(P.findIndex(p=>p.id===op.dataset.open));return}
   const sb=e.target.closest('.sb');if(sb){step(+sb.dataset.s);return}
   const w=e.target.closest('.wc[data-p]');if(w){if(w.dataset.drag==='1')return;openM(+w.dataset.p);return}
-  const a=e.target.closest('#acc .tg,#acc .ttl');if(a){const it=a.closest('.si');const was=it.classList.contains('open');document.querySelectorAll('#acc .si').forEach(s=>{s.classList.remove('open');const b=s.querySelector('.tg');if(b)b.setAttribute('aria-expanded','false')});if(!was){it.classList.add('open');it.querySelector('.tg').setAttribute('aria-expanded','true')}}
+  const a=(()=>{const si=e.target.closest('#acc .si');if(!si)return null;if(e.target.closest('#acc .tg,#acc .ttl,#acc .no,#acc .svsub'))return si;if(si.classList.contains('open')||e.target.closest('a,button:not(.tg),input,iframe,.lv'))return null;return si})();if(a){const it=a.closest('.si');const was=it.classList.contains('open');document.querySelectorAll('#acc .si').forEach(s=>{s.classList.remove('open');const b=s.querySelector('.tg');if(b)b.setAttribute('aria-expanded','false')});if(!was){it.classList.add('open');it.querySelector('.tg').setAttribute('aria-expanded','true')}}
 });
 window.addEventListener('hashchange',()=>{closeM();closeSheet();menu(false);render()});
 document.addEventListener('click',e=>{const l=e.target.closest('a[href^="#"]');if(l&&l.getAttribute('href')===location.hash){e.preventDefault();render()}});
