@@ -1075,6 +1075,52 @@ html.plk,html.plk body{overflow:hidden}
 .gw{transition:color .55s var(--ease2,ease)}
 .gw.on{color:var(--ink2,#000)}
 
+/* lead form */
+.cta .cin{max-width:620px}
+.lf{width:100%;max-width:520px;position:relative;background:#fff;border-radius:20px;padding:26px;text-align:left;box-shadow:0 1px 0 rgba(0,0,0,.03),0 20px 50px -30px rgba(0,0,0,.18)}
+.lfb{display:flex;flex-direction:column;gap:16px;transition:opacity .35s,transform .45s var(--ease2)}
+.lff{display:flex;flex-direction:column;gap:8px;position:relative}
+.lff>span{font:500 13px/1.2 var(--fu);color:var(--mut)}
+.lff input,.fsb{width:100%;height:52px;border-radius:12px;border:1px solid transparent;background:#f3f3f3;padding:0 16px;font:400 16px/1.2 var(--fu);color:#000;outline:none;transition:border-color .25s,background .25s,box-shadow .25s;-webkit-appearance:none;appearance:none}
+.lff input::placeholder{color:#a3a3a3}
+.lff input:focus,.fsb:focus-visible,.fsel.on .fsb{background:#fff;border-color:rgba(139,92,246,.55);box-shadow:0 0 0 4px rgba(139,92,246,.12)}
+.lff.err input,.fsel.err .fsb{border-color:rgba(236,72,153,.6);background:#fff}
+.fsel{position:relative}
+.fsb{display:flex;align-items:center;justify-content:space-between;gap:10px;cursor:pointer;text-align:left}
+.fsb svg{width:16px;height:16px;color:#8e8e93;flex:none}
+.fsv.ph{color:#a3a3a3}
+.fsm{position:absolute;left:0;right:0;top:calc(100% + 8px);z-index:30;display:flex;flex-direction:column;padding:0;overflow:hidden;border-radius:14px;
+ background:rgba(249,249,249,.78);-webkit-backdrop-filter:blur(28px) saturate(180%);backdrop-filter:blur(28px) saturate(180%);
+ box-shadow:0 0 0 .5px rgba(0,0,0,.08),0 12px 40px rgba(0,0,0,.16),0 2px 8px rgba(0,0,0,.06);
+ transform-origin:50% 0;transform:scale(.55) translateY(-10px);opacity:0;visibility:hidden;pointer-events:none;
+ transition:transform .38s cubic-bezier(.3,1.35,.45,1),opacity .2s ease,visibility 0s .38s}
+.fsel.up .fsm{top:auto;bottom:calc(100% + 8px);transform-origin:50% 100%;transform:scale(.55) translateY(10px)}
+.fsel.on .fsm{transform:none;opacity:1;visibility:visible;pointer-events:auto;transition:transform .42s cubic-bezier(.3,1.35,.45,1),opacity .18s ease,visibility 0s}
+.fso{display:flex;align-items:center;gap:10px;width:100%;padding:13px 16px 13px 12px;border:0;background:transparent;font:400 16px/1.25 var(--fu);color:#000;text-align:left;cursor:pointer;outline:none;position:relative;transition:background .15s}
+.fso+.fso::before{content:"";position:absolute;left:38px;right:0;top:0;height:.5px;background:rgba(60,60,67,.22)}
+.fso svg{width:16px;height:16px;flex:none;color:var(--vi);opacity:0;transform:scale(.6);transition:opacity .2s,transform .3s cubic-bezier(.3,1.5,.5,1)}
+.fso[aria-selected=true] svg{opacity:1;transform:none}
+.fso:hover,.fso:focus-visible{background:rgba(0,0,0,.06)}
+.fso:active{background:rgba(0,0,0,.1)}
+.lfhp{position:absolute!important;left:-9999px;width:1px;height:1px;opacity:0}
+.lfe{display:none;margin:-4px 0 0;font:400 13px/1.4 var(--fu);color:#db2777}
+.lfe.on{display:block}
+.lfs{width:100%;justify-content:center;height:52px;border-radius:12px;font-size:15px;cursor:pointer;margin-top:4px;transition:background .3s,color .3s,border-color .3s}
+.lfs:hover{background:var(--vi);border-color:var(--vi)}
+.lf.busy .lfs{pointer-events:none;opacity:.7}
+.lf.busy .lfs .dot{animation:lfpulse .8s ease-in-out infinite alternate}
+@keyframes lfpulse{from{transform:scale(.6);opacity:.4}to{transform:scale(1.2);opacity:1}}
+.lfok{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:10px;padding:26px;opacity:0;visibility:hidden;transform:scale(.96);transition:opacity .4s,transform .5s var(--ease),visibility 0s .4s}
+.lf.sent .lfb{opacity:0;transform:scale(.98);pointer-events:none}
+.lf.sent .lfok{opacity:1;visibility:visible;transform:none;transition:opacity .4s .15s,transform .5s var(--ease) .15s,visibility 0s}
+.lfck{width:56px;height:56px;border-radius:50%;display:grid;place-items:center;background:var(--vi);color:#fff;margin-bottom:6px}
+.lfck svg{width:28px;height:28px}
+.lfot{font:500 22px/1.2 var(--fh);margin:0}
+.lfok .mut{margin:0;font-size:15px}
+.ctor{display:flex;flex-direction:column;align-items:center;gap:12px}
+.ctor .sm{margin:0}
+@media (max-width:809.98px){.lf{padding:18px;border-radius:16px}.lff input,.fsb,.lfs{height:50px}}
+
 </style>
 </head>
 <body>
@@ -1123,7 +1169,7 @@ requestAnimationFrame(step);setTimeout(function(){if(!window.__plDone)fin()},800
 const T={
 uk:{home:"Головна",tools:"Інструменти",process:"Процес",miniY:"роки в дизайні",miniS:"спроєктованих екранів",miniP:"запущених проєктів",about:"Про мене",work:"Роботи",services:"Послуги",blog:"Блог",contact:"Контакти",contactMe:"Написати мені",menu:"Меню",close:"Закрити",
 heroT:"UI/UX дизайн і no-code розробка для digital-first епохи.",heroP:"Перетворюю складні ідеї на зрозумілі інтерфейси, що працюють на результат. Допомагаю брендам будувати змістовний зв’язок з аудиторією через продумані дизайн-системи.",
-start:"Обговорити проєкт",watch:"Дивитись портфоліо",branding:"Брендинг",design:"Дизайн",nocode:"No-code розробка",svcSub:["Проєктую UX і створюю макети у Figma під ваш запит або за технічним завданням. Немає ТЗ — сама продумаю архітектуру сайту.","Створюю готові інтерактивні сайти та адмін-панелі. Переношу на ваш домен або допомагаю підібрати оптимальний і розміщую на хостингу.","Проєктую бота індивідуально під ваш запит — від сценарію до запуску. Втілю будь-яку ідею."],ctaB:"Обговорити в Telegram",admS:"Адмін-панель",admT:"Керуйте сайтом|прямо з телефону",admP:"За запитом додаю до сайту власну адмінку — зручну, зрозумілу й адаптовану під мобільний. Тексти, ціни, фото, заявки й аналітика завжди під рукою, без програміста.",admChip:"За запитом · оцінюється окремо",admB:[["Тільки ваш контент","Жодних десятків пунктів меню й плагінів, як у старому WordPress. Лише те, що ви справді змінюєте."],["Працює з телефону","Повноцінна мобільна версія: оновити ціну чи фото можна за хвилину, просто в дорозі."],["Заявки й аналітика","Нові заявки, статуси й відвідуваність в одному місці, а сповіщення приходять у Telegram."],["Нічого не зламається","Без оновлень тем і плагінів, які кладуть сайт. Зміни з’являються на сайті одразу після збереження."],["Документація проєкту","Окремий розділ з усіма підключеннями: домен, хостинг, пошта, API-сервіси — де зареєстровано й на який email. Більше не треба шукати, де що лежить. Паролі й ключі там не зберігаються."]],admNote:"Приклад інтерфейсу · дані умовні",admTabs:["Аналітика","Заявки","Контент"],mq:["Корпоративні сайти","Інтернет-магазини","Лендинги","Сайти-візитки","Каталоги продукції","Портфоліо","Адмін-панелі","Telegram-боти","Сайти нерухомості","Мультимовні сайти","Блоги","Онлайн-сервіси"],curOpen:"Відкрити",tgFab:"Написати в Telegram",curDrag:"Гортай",curScroll:"Гортай",curChat:"Написати",curCopy:"Копіювати",tgbots:"Telegram-боти",avail:"Доступна для співпраці",tGithub:"Код і версії",tVercel:"Хостинг і деплой",tSupabase:"Бази даних і акаунти",tTelegram:"Боти й сповіщення",tgBot:"бот",tgOnline:"онлайн",
+start:"Обговорити проєкт",watch:"Дивитись портфоліо",branding:"Брендинг",design:"Дизайн",nocode:"No-code розробка",fN:"Ім’я",fNp:"Як до вас звертатися",fP:"Телефон",fI:"Мені цікаво",fIp:"Оберіть послугу",fO:["Розробка дизайну","Розробка сайту","Створення Telegram-бота"],fS:"Надіслати заявку",fOk:"Заявку надіслано",fOkP:"Дякую! Зв’яжуся з вами найближчим часом.",fReq:"Вкажіть ім’я, телефон і оберіть, що вас цікавить.",fErr:"Не вдалося надіслати заявку. Спробуйте ще раз або напишіть мені в Telegram.",fOr:"Зручніше одразу в месенджері?",svcSub:["Проєктую UX і створюю макети у Figma під ваш запит або за технічним завданням. Немає ТЗ — сама продумаю архітектуру сайту.","Створюю готові інтерактивні сайти та адмін-панелі. Переношу на ваш домен або допомагаю підібрати оптимальний і розміщую на хостингу.","Проєктую бота індивідуально під ваш запит — від сценарію до запуску. Втілю будь-яку ідею."],ctaB:"Обговорити в Telegram",admS:"Адмін-панель",admT:"Керуйте сайтом|прямо з телефону",admP:"За запитом додаю до сайту власну адмінку — зручну, зрозумілу й адаптовану під мобільний. Тексти, ціни, фото, заявки й аналітика завжди під рукою, без програміста.",admChip:"За запитом · оцінюється окремо",admB:[["Тільки ваш контент","Жодних десятків пунктів меню й плагінів, як у старому WordPress. Лише те, що ви справді змінюєте."],["Працює з телефону","Повноцінна мобільна версія: оновити ціну чи фото можна за хвилину, просто в дорозі."],["Заявки й аналітика","Нові заявки, статуси й відвідуваність в одному місці, а сповіщення приходять у Telegram."],["Нічого не зламається","Без оновлень тем і плагінів, які кладуть сайт. Зміни з’являються на сайті одразу після збереження."],["Документація проєкту","Окремий розділ з усіма підключеннями: домен, хостинг, пошта, API-сервіси — де зареєстровано й на який email. Більше не треба шукати, де що лежить. Паролі й ключі там не зберігаються."]],admNote:"Приклад інтерфейсу · дані умовні",admTabs:["Аналітика","Заявки","Контент"],mq:["Корпоративні сайти","Інтернет-магазини","Лендинги","Сайти-візитки","Каталоги продукції","Портфоліо","Адмін-панелі","Telegram-боти","Сайти нерухомості","Мультимовні сайти","Блоги","Онлайн-сервіси"],curOpen:"Відкрити",tgFab:"Написати в Telegram",curDrag:"Гортай",curScroll:"Гортай",curChat:"Написати",curCopy:"Копіювати",tgbots:"Telegram-боти",avail:"Доступна для співпраці",tGithub:"Код і версії",tVercel:"Хостинг і деплой",tSupabase:"Бази даних і акаунти",tTelegram:"Боти й сповіщення",tgBot:"бот",tgOnline:"онлайн",
 quote:"Дизайн — це не лише те, як він виглядає, а й те, як він працює. Кожен проєкт починається з глибокої стратегії й закінчується відчутним результатом.",name:"Юлія Тарасенко",role:"UI/UX дизайнерка",
 aboutS:"Про мене",aboutT:"UI/UX дизайнерка|зі стратегічним мисленням.",aboutP:"Поєдную складні бізнес-цілі та інтуїтивні потреби користувачів через продуманий дизайн і чітку візуальну айдентику.",
 s1:"Задоволених клієнтів у цифрових продуктах і брендингу. Я фокусуюсь на конверсії та зручності — не лише на естетиці.",s2:"Роки в дизайні. Працюю зі стартапами й сталими бізнесами, створюючи візуальну мову, яка резонує та масштабується.",s3:"Запущених проєктів — від лендингів до інтернет-магазинів і веб-сервісів.",stK1:"Клієнти",stK2:"Досвід",stK3:"Проєкти",more:"Більше про мене",
@@ -1151,7 +1197,7 @@ legalE:"/Ліцензії та повідомлення",updated:"Оновлен
 nf:"Вибачте, такої сторінки зараз немає.",nf2:"Сторінка, яку ви шукаєте, не існує або була переміщена.",back:"На головну",langL:"Мова"},
 en:{home:"Home",tools:"Tools",process:"Process",miniY:"years in design",miniS:"screens designed",miniP:"projects launched",about:"About",work:"Work",services:"Services",blog:"Blog",contact:"Contact",contactMe:"Contact me",menu:"Menu",close:"Close",
 heroT:"UI/UX Design & No-code Development for the digital-first era.",heroP:"Transforming complex ideas into intuitive, high-impact interfaces. I help brands build meaningful connections with their audience through thoughtful design systems.",
-start:"Start your project",watch:"Watch portfolio",branding:"Branding",design:"Design",nocode:"No-code development",svcSub:["I design the UX and create Figma layouts to your request or brief. No brief? I’ll plan the site architecture myself.","I build ready-to-use interactive websites and admin panels, move them to your domain or help you pick the right one, and set up hosting.","I design each bot around your request — from the script to launch. Any idea can be built."],ctaB:"Discuss on Telegram",admS:"Admin panel",admT:"Run your website|right from your phone",admP:"On request, I add a custom admin panel to your site — clear, simple and made for mobile. Texts, prices, photos, leads and analytics are always at hand, no developer needed.",admChip:"On request · quoted separately",admB:[["Only your content","No endless menus and plugins like in old WordPress. Just the things you actually change."],["Works on your phone","A full mobile version: update a price or a photo in a minute, even on the go."],["Leads & analytics","New requests, statuses and traffic in one place, with notifications in Telegram."],["Nothing breaks","No theme or plugin updates that take the site down. Changes go live as soon as you save."],["Project documentation","A dedicated section listing every connection: domain, hosting, email, API services — where each is registered and under which email. No more hunting for where things live. Passwords and keys are never stored there."]],admNote:"Interface example · sample data",admTabs:["Analytics","Leads","Content"],mq:["Corporate websites","Online stores","Landing pages","Business card sites","Product catalogs","Portfolios","Admin panels","Telegram bots","Real estate sites","Multilingual sites","Blogs","Web services"],curOpen:"Open",tgFab:"Message me on Telegram",curDrag:"Drag",curScroll:"Scroll",curChat:"Message",curCopy:"Copy",tgbots:"Telegram bots",avail:"Available for work",tGithub:"Code & versions",tVercel:"Hosting & deploys",tSupabase:"Databases & auth",tTelegram:"Bots & notifications",tgBot:"bot",tgOnline:"online",
+start:"Start your project",watch:"Watch portfolio",branding:"Branding",design:"Design",nocode:"No-code development",fN:"Name",fNp:"How should I address you",fP:"Phone",fI:"I’m interested in",fIp:"Choose a service",fO:["Design","Website development","Telegram bot"],fS:"Send request",fOk:"Request sent",fOkP:"Thank you! I’ll get back to you shortly.",fReq:"Please add your name, phone and choose what you’re interested in.",fErr:"Couldn’t send the request. Please try again or message me on Telegram.",fOr:"Prefer to message right away?",svcSub:["I design the UX and create Figma layouts to your request or brief. No brief? I’ll plan the site architecture myself.","I build ready-to-use interactive websites and admin panels, move them to your domain or help you pick the right one, and set up hosting.","I design each bot around your request — from the script to launch. Any idea can be built."],ctaB:"Discuss on Telegram",admS:"Admin panel",admT:"Run your website|right from your phone",admP:"On request, I add a custom admin panel to your site — clear, simple and made for mobile. Texts, prices, photos, leads and analytics are always at hand, no developer needed.",admChip:"On request · quoted separately",admB:[["Only your content","No endless menus and plugins like in old WordPress. Just the things you actually change."],["Works on your phone","A full mobile version: update a price or a photo in a minute, even on the go."],["Leads & analytics","New requests, statuses and traffic in one place, with notifications in Telegram."],["Nothing breaks","No theme or plugin updates that take the site down. Changes go live as soon as you save."],["Project documentation","A dedicated section listing every connection: domain, hosting, email, API services — where each is registered and under which email. No more hunting for where things live. Passwords and keys are never stored there."]],admNote:"Interface example · sample data",admTabs:["Analytics","Leads","Content"],mq:["Corporate websites","Online stores","Landing pages","Business card sites","Product catalogs","Portfolios","Admin panels","Telegram bots","Real estate sites","Multilingual sites","Blogs","Web services"],curOpen:"Open",tgFab:"Message me on Telegram",curDrag:"Drag",curScroll:"Scroll",curChat:"Message",curCopy:"Copy",tgbots:"Telegram bots",avail:"Available for work",tGithub:"Code & versions",tVercel:"Hosting & deploys",tSupabase:"Databases & auth",tTelegram:"Bots & notifications",tgBot:"bot",tgOnline:"online",
 quote:"Design is not just what it looks like; it’s how it works. Every project starts with a deep strategy and ends with a measurable impact.",name:"Yuliia Tarasenko",role:"UI/UX designer",
 aboutS:"About me",aboutT:"UI/UX Designer|with a strategic edge.",aboutP:"I bridge the gap between complex business goals and intuitive user needs through purposeful design and clear visual identity.",
 s1:"Client satisfaction rate across diverse digital products and branding systems. I focus on conversion and usability — not just aesthetics.",s2:"Years of experience in the design industry. Working with startups and established businesses to create visual languages that resonate and scale.",s3:"Projects launched — from landing pages to online stores and web services.",stK1:"Clients",stK2:"Experience",stK3:"Projects",more:"More about me",
@@ -1356,8 +1402,17 @@ const sh=(n,label,title,extra='',desc='')=>{const [x,y]=String(title).split('|')
 const ph=(e,h,d,action='')=>`<div class="ph"><div class="l"><p class="ap">${esc(e)}</p>${words(h,'sw',.06,'h1')}</div><div class="r">${words(d,'sc',.03,'p')}${action?`<div class="ap">${action}</div>`:''}</div></div>`;
 const wcard=(p,i)=>{const d=p[L];return `<button class="wc hv ap" type="button" data-p="${i}" aria-haspopup="dialog"><div class="im">${img(p.k+'-cover',d.n)}<div class="hp" data-k="${p.k}" aria-hidden="true"><span class="hpt">preview</span></div></div><div class="mt"><div class="tx"><span class="yr">${p.y}</span><h6>${esc(d.n)}</h6><p class="sm mut">${esc(d.c)}</p><span class="st" style="--c:${ST[p.st]}">${t(p.st)}</span></div>${arr()}</div></button>`};
 const TICK=[1,2,3,4,5,6,7];
-const cta=()=>`<section class="sec cta"><div class="wrap"><div class="cin"><div><p class="lbl ap">${t('ctaS')}</p><h2 class="ap">${t('ctaT')}</h2><p class="mut ap">${t('ctaP')}</p></div><div class="ap">${btn(t('ctaB'),TG,'',1)}</div></div>
+const cta=()=>`<section class="sec cta"><div class="wrap"><div class="cin"><div><p class="lbl ap">${t('ctaS')}</p><h2 class="ap">${t('ctaT')}</h2><p class="mut ap">${t('ctaP')}</p></div>${leadForm()}<div class="ap ctor"><p class="sm mut">${t('fOr')}</p>${btn(t('ctaB'),TG,'ghost',1)}</div></div>
 <div class="tick ap" aria-hidden="true"><ul>${[...TICK,...TICK].map(n=>`<li>${img('tick-'+n)}</li>`).join('')}</ul></div></div></section>`;
+function leadForm(){const o=t('fO');return `<form class="lf ap" id="lf" novalidate autocomplete="on">
+<div class="lfb"><label class="lff"><span>${t('fN')}</span><input name="name" type="text" maxlength="80" autocomplete="name" placeholder="${esc(t('fNp'))}" required></label>
+<label class="lff"><span>${t('fP')}</span><input name="phone" type="tel" inputmode="tel" maxlength="24" autocomplete="tel" placeholder="+380 __ ___ __ __" required></label>
+<div class="lff"><span id="lfil">${t('fI')}</span><div class="fsel" id="fsel"><button type="button" class="fsb" aria-haspopup="listbox" aria-expanded="false" aria-labelledby="lfil fsv"><span class="fsv ph" id="fsv">${esc(t('fIp'))}</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 6.2 8 3.2l3 3M5 9.8l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+<div class="fsm" role="listbox" aria-labelledby="lfil">${o.map((x,i)=>`<button type="button" role="option" aria-selected="false" class="fso" data-i="${i}"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.4l2.8 2.8 6.2-6.6" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg><span>${esc(x)}</span></button>`).join('')}</div></div></div>
+<input class="lfhp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+<p class="lfe" id="lfe" role="alert"></p>
+<button type="submit" class="btn lfs"><span class="lfst">${t('fS')}</span><i class="dot"></i></button></div>
+<div class="lfok" aria-live="polite"><span class="lfck"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12.5l4 4 8-9" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><p class="lfot">${t('fOk')}</p><p class="mut">${t('fOkP')}</p></div></form>`}
 function chp(c){return c[0]==='*'?`<span class="opt">${esc(c.slice(1))}<i aria-hidden="true">✦</i></span>`:`<span>${esc(c)}</span>`}
 function lip(c){return c[0]==='*'?`<li class="opt">${esc(c.slice(1))}<i aria-hidden="true">✦</i></li>`:`<li>${esc(c)}</li>`}
 function svcItem(s,i,open,page){return `<div class="si${open?' open':''}"><div class="no">${I.ast}<h4>0${i+1}</h4></div>
@@ -1725,6 +1780,41 @@ function txtTick(){
     o.ws.forEach((w,i)=>w.classList.toggle('on',i<k));});
 }
 {let rq=0;addEventListener('scroll',()=>{if(rq)return;rq=requestAnimationFrame(()=>{rq=0;txtTick()})},{passive:true});addEventListener('resize',()=>txtTick());}
+
+/* lead form + iOS-style select */
+{
+ const closeSel=s=>{if(!s)return;s.classList.remove('on');s.querySelector('.fsb').setAttribute('aria-expanded','false')};
+ const openSel=s=>{s.classList.add('on');s.querySelector('.fsb').setAttribute('aria-expanded','true');const r=s.getBoundingClientRect();s.classList.toggle('up',innerHeight-r.bottom<220&&r.top>260);
+   (s.querySelector('.fso[aria-selected=true]')||s.querySelector('.fso')).focus({preventScroll:true})};
+ const pick=(s,b)=>{s.dataset.v=b.dataset.i;s.querySelectorAll('.fso').forEach(x=>x.setAttribute('aria-selected',x===b?'true':'false'));const v=s.querySelector('.fsv');v.textContent=b.textContent.trim();v.classList.remove('ph');s.classList.remove('err');closeSel(s);s.querySelector('.fsb').focus({preventScroll:true})};
+ document.addEventListener('click',e=>{
+   const sb=e.target.closest('.fsb');const op=document.querySelector('.fsel.on');
+   if(sb){const s=sb.closest('.fsel');if(s.classList.contains('on'))closeSel(s);else{closeSel(op);openSel(s)}return}
+   const o=e.target.closest('.fso');if(o){pick(o.closest('.fsel'),o);return}
+   if(op&&!e.target.closest('.fsel'))closeSel(op);
+ });
+ document.addEventListener('keydown',e=>{const s=e.target.closest&&e.target.closest('.fsel');if(!s)return;
+   const os=[...s.querySelectorAll('.fso')],i=os.indexOf(document.activeElement);
+   if(e.key==='Escape'){if(s.classList.contains('on')){e.preventDefault();closeSel(s);s.querySelector('.fsb').focus()}}
+   else if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();if(!s.classList.contains('on')){openSel(s);return}const n=(i+(e.key==='ArrowDown'?1:-1)+os.length)%os.length;os[n].focus()}
+ });
+ const API=/(^|\.)yuliia-uiux\.site$/.test(location.hostname)?'/api/lead':'https://www.yuliia-uiux.site/api/lead';
+ document.addEventListener('input',e=>{const f=e.target.closest&&e.target.closest('#lf');if(!f)return;e.target.closest('.lff')?.classList.remove('err');if(e.target.name==='phone')e.target.value=e.target.value.replace(/[^\d+\s()-]/g,'')});
+ document.addEventListener('submit',async e=>{const f=e.target.closest('#lf');if(!f)return;e.preventDefault();if(f.classList.contains('busy'))return;
+   const nm=f.elements.name,ph=f.elements.phone,s=f.querySelector('.fsel'),er=f.querySelector('#lfe');
+   const name=nm.value.trim(),phone=ph.value.trim(),iv=s.dataset.v;let bad=false;
+   if(name.length<2){nm.closest('.lff').classList.add('err');bad=true}
+   if(phone.replace(/\D/g,'').length<9){ph.closest('.lff').classList.add('err');bad=true}
+   if(iv==null||iv===''){s.classList.add('err');bad=true}
+   if(bad){er.textContent=t('fReq');er.classList.add('on');return}
+   er.classList.remove('on');f.classList.add('busy');
+   try{const r=await fetch(API,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name,phone,interest:+iv,lang:L,website:f.elements.website.value})});
+     const j=await r.json().catch(()=>({}));if(!r.ok||!j.ok)throw 0;
+     f.classList.add('sent');
+   }catch(_){er.textContent=t('fErr');er.classList.add('on')}
+   finally{f.classList.remove('busy')}
+ });
+}
 }
 
 </script>
