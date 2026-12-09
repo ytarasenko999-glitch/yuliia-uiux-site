@@ -1051,6 +1051,21 @@ html.plk,html.plk body{overflow:hidden}
 @media (max-width:809.98px){#pl{padding-left:20px;padding-right:20px}.pltop{font-size:12px}.plmeta{font-size:12px}}
 @media (prefers-reduced-motion:reduce){.plw b{transition:opacity .3s;transform:none;filter:none}.plorb,.plast{animation:none}}
 
+/* mobile stacked cards */
+@media (max-width:809.98px){
+.hero .mosaic.emp{display:none}
+.ab2.stk{margin-top:50px;gap:12px}
+.ab2.stk>*{position:sticky;top:calc(var(--stt,76px) + var(--i,0)*10px);transform-origin:50% 0;will-change:scale,filter;transition:none}
+.ab2.stk>.ap{transition:opacity 1s var(--ease)}
+.ab2.stk>.m{border-radius:15px;overflow:hidden;background:#e8e8e8;height:250px;display:block;width:100%;padding:0;border:0}
+.ab2.stk>.slides img{width:100%;height:100%;object-fit:cover}
+.ab2.stk>.mq{height:auto;min-height:250px;gap:30px;display:flex;padding:20px}
+}
+@media (max-width:809.98px) and (prefers-reduced-motion:reduce){.ab2.stk>*{position:relative;top:auto}}
+
+.si .svsub{margin:10px 0 0;max-width:470px;font:400 14px/1.5 var(--fu);color:#9a9a9a;letter-spacing:0}
+@media (max-width:809.98px){.si .svsub{font-size:13px;margin-top:8px}}
+
 </style>
 </head>
 <body>
@@ -1099,7 +1114,7 @@ requestAnimationFrame(step);setTimeout(function(){if(!window.__plDone)fin()},800
 const T={
 uk:{home:"Головна",tools:"Інструменти",process:"Процес",miniY:"роки в дизайні",miniS:"спроєктованих екранів",miniP:"запущених проєктів",about:"Про мене",work:"Роботи",services:"Послуги",blog:"Блог",contact:"Контакти",contactMe:"Написати мені",menu:"Меню",close:"Закрити",
 heroT:"UI/UX дизайн і no-code розробка для digital-first епохи.",heroP:"Перетворюю складні ідеї на зрозумілі інтерфейси, що працюють на результат. Допомагаю брендам будувати змістовний зв’язок з аудиторією через продумані дизайн-системи.",
-start:"Обговорити проєкт",watch:"Дивитись портфоліо",branding:"Брендинг",design:"Дизайн",nocode:"No-code розробка",ctaB:"Обговорити в Telegram",admS:"Адмін-панель",admT:"Керуйте сайтом|прямо з телефону",admP:"За запитом додаю до сайту власну адмінку — зручну, зрозумілу й адаптовану під мобільний. Тексти, ціни, фото, заявки й аналітика завжди під рукою, без програміста.",admChip:"За запитом · оцінюється окремо",admB:[["Тільки ваш контент","Жодних десятків пунктів меню й плагінів, як у старому WordPress. Лише те, що ви справді змінюєте."],["Працює з телефону","Повноцінна мобільна версія: оновити ціну чи фото можна за хвилину, просто в дорозі."],["Заявки й аналітика","Нові заявки, статуси й відвідуваність в одному місці, а сповіщення приходять у Telegram."],["Нічого не зламається","Без оновлень тем і плагінів, які кладуть сайт. Зміни з’являються на сайті одразу після збереження."],["Документація проєкту","Окремий розділ з усіма підключеннями: домен, хостинг, пошта, API-сервіси — де зареєстровано й на який email. Більше не треба шукати, де що лежить. Паролі й ключі там не зберігаються."]],admNote:"Приклад інтерфейсу · дані умовні",admTabs:["Аналітика","Заявки","Контент"],mq:["Корпоративні сайти","Інтернет-магазини","Лендинги","Сайти-візитки","Каталоги продукції","Портфоліо","Адмін-панелі","Telegram-боти","Сайти нерухомості","Мультимовні сайти","Блоги","Онлайн-сервіси"],curOpen:"Відкрити",tgFab:"Написати в Telegram",curDrag:"Гортай",curScroll:"Гортай",curChat:"Написати",curCopy:"Копіювати",tgbots:"Telegram-боти",avail:"Доступна для співпраці",tGithub:"Код і версії",tVercel:"Хостинг і деплой",tSupabase:"Бази даних і акаунти",tTelegram:"Боти й сповіщення",tgBot:"бот",tgOnline:"онлайн",
+start:"Обговорити проєкт",watch:"Дивитись портфоліо",branding:"Брендинг",design:"Дизайн",nocode:"No-code розробка",svcSub:["Проєктую UX і створюю макети у Figma під ваш запит або за технічним завданням. Немає ТЗ — сама продумаю архітектуру сайту.","Створюю готові інтерактивні сайти та адмін-панелі. Переношу на ваш домен або допомагаю підібрати оптимальний і розміщую на хостингу.","Проєктую бота індивідуально під ваш запит — від сценарію до запуску. Втілю будь-яку ідею."],ctaB:"Обговорити в Telegram",admS:"Адмін-панель",admT:"Керуйте сайтом|прямо з телефону",admP:"За запитом додаю до сайту власну адмінку — зручну, зрозумілу й адаптовану під мобільний. Тексти, ціни, фото, заявки й аналітика завжди під рукою, без програміста.",admChip:"За запитом · оцінюється окремо",admB:[["Тільки ваш контент","Жодних десятків пунктів меню й плагінів, як у старому WordPress. Лише те, що ви справді змінюєте."],["Працює з телефону","Повноцінна мобільна версія: оновити ціну чи фото можна за хвилину, просто в дорозі."],["Заявки й аналітика","Нові заявки, статуси й відвідуваність в одному місці, а сповіщення приходять у Telegram."],["Нічого не зламається","Без оновлень тем і плагінів, які кладуть сайт. Зміни з’являються на сайті одразу після збереження."],["Документація проєкту","Окремий розділ з усіма підключеннями: домен, хостинг, пошта, API-сервіси — де зареєстровано й на який email. Більше не треба шукати, де що лежить. Паролі й ключі там не зберігаються."]],admNote:"Приклад інтерфейсу · дані умовні",admTabs:["Аналітика","Заявки","Контент"],mq:["Корпоративні сайти","Інтернет-магазини","Лендинги","Сайти-візитки","Каталоги продукції","Портфоліо","Адмін-панелі","Telegram-боти","Сайти нерухомості","Мультимовні сайти","Блоги","Онлайн-сервіси"],curOpen:"Відкрити",tgFab:"Написати в Telegram",curDrag:"Гортай",curScroll:"Гортай",curChat:"Написати",curCopy:"Копіювати",tgbots:"Telegram-боти",avail:"Доступна для співпраці",tGithub:"Код і версії",tVercel:"Хостинг і деплой",tSupabase:"Бази даних і акаунти",tTelegram:"Боти й сповіщення",tgBot:"бот",tgOnline:"онлайн",
 quote:"Дизайн — це не лише те, як він виглядає, а й те, як він працює. Кожен проєкт починається з глибокої стратегії й закінчується відчутним результатом.",name:"Юлія Тарасенко",role:"UI/UX дизайнерка",
 aboutS:"Про мене",aboutT:"UI/UX дизайнерка|зі стратегічним мисленням.",aboutP:"Поєдную складні бізнес-цілі та інтуїтивні потреби користувачів через продуманий дизайн і чітку візуальну айдентику.",
 s1:"Задоволених клієнтів у цифрових продуктах і брендингу. Я фокусуюсь на конверсії та зручності — не лише на естетиці.",s2:"Роки в дизайні. Працюю зі стартапами й сталими бізнесами, створюючи візуальну мову, яка резонує та масштабується.",s3:"Запущених проєктів — від лендингів до інтернет-магазинів і веб-сервісів.",stK1:"Клієнти",stK2:"Досвід",stK3:"Проєкти",more:"Більше про мене",
@@ -1127,7 +1142,7 @@ legalE:"/Ліцензії та повідомлення",updated:"Оновлен
 nf:"Вибачте, такої сторінки зараз немає.",nf2:"Сторінка, яку ви шукаєте, не існує або була переміщена.",back:"На головну",langL:"Мова"},
 en:{home:"Home",tools:"Tools",process:"Process",miniY:"years in design",miniS:"screens designed",miniP:"projects launched",about:"About",work:"Work",services:"Services",blog:"Blog",contact:"Contact",contactMe:"Contact me",menu:"Menu",close:"Close",
 heroT:"UI/UX Design & No-code Development for the digital-first era.",heroP:"Transforming complex ideas into intuitive, high-impact interfaces. I help brands build meaningful connections with their audience through thoughtful design systems.",
-start:"Start your project",watch:"Watch portfolio",branding:"Branding",design:"Design",nocode:"No-code development",ctaB:"Discuss on Telegram",admS:"Admin panel",admT:"Run your website|right from your phone",admP:"On request, I add a custom admin panel to your site — clear, simple and made for mobile. Texts, prices, photos, leads and analytics are always at hand, no developer needed.",admChip:"On request · quoted separately",admB:[["Only your content","No endless menus and plugins like in old WordPress. Just the things you actually change."],["Works on your phone","A full mobile version: update a price or a photo in a minute, even on the go."],["Leads & analytics","New requests, statuses and traffic in one place, with notifications in Telegram."],["Nothing breaks","No theme or plugin updates that take the site down. Changes go live as soon as you save."],["Project documentation","A dedicated section listing every connection: domain, hosting, email, API services — where each is registered and under which email. No more hunting for where things live. Passwords and keys are never stored there."]],admNote:"Interface example · sample data",admTabs:["Analytics","Leads","Content"],mq:["Corporate websites","Online stores","Landing pages","Business card sites","Product catalogs","Portfolios","Admin panels","Telegram bots","Real estate sites","Multilingual sites","Blogs","Web services"],curOpen:"Open",tgFab:"Message me on Telegram",curDrag:"Drag",curScroll:"Scroll",curChat:"Message",curCopy:"Copy",tgbots:"Telegram bots",avail:"Available for work",tGithub:"Code & versions",tVercel:"Hosting & deploys",tSupabase:"Databases & auth",tTelegram:"Bots & notifications",tgBot:"bot",tgOnline:"online",
+start:"Start your project",watch:"Watch portfolio",branding:"Branding",design:"Design",nocode:"No-code development",svcSub:["I design the UX and create Figma layouts to your request or brief. No brief? I’ll plan the site architecture myself.","I build ready-to-use interactive websites and admin panels, move them to your domain or help you pick the right one, and set up hosting.","I design each bot around your request — from the script to launch. Any idea can be built."],ctaB:"Discuss on Telegram",admS:"Admin panel",admT:"Run your website|right from your phone",admP:"On request, I add a custom admin panel to your site — clear, simple and made for mobile. Texts, prices, photos, leads and analytics are always at hand, no developer needed.",admChip:"On request · quoted separately",admB:[["Only your content","No endless menus and plugins like in old WordPress. Just the things you actually change."],["Works on your phone","A full mobile version: update a price or a photo in a minute, even on the go."],["Leads & analytics","New requests, statuses and traffic in one place, with notifications in Telegram."],["Nothing breaks","No theme or plugin updates that take the site down. Changes go live as soon as you save."],["Project documentation","A dedicated section listing every connection: domain, hosting, email, API services — where each is registered and under which email. No more hunting for where things live. Passwords and keys are never stored there."]],admNote:"Interface example · sample data",admTabs:["Analytics","Leads","Content"],mq:["Corporate websites","Online stores","Landing pages","Business card sites","Product catalogs","Portfolios","Admin panels","Telegram bots","Real estate sites","Multilingual sites","Blogs","Web services"],curOpen:"Open",tgFab:"Message me on Telegram",curDrag:"Drag",curScroll:"Scroll",curChat:"Message",curCopy:"Copy",tgbots:"Telegram bots",avail:"Available for work",tGithub:"Code & versions",tVercel:"Hosting & deploys",tSupabase:"Databases & auth",tTelegram:"Bots & notifications",tgBot:"bot",tgOnline:"online",
 quote:"Design is not just what it looks like; it’s how it works. Every project starts with a deep strategy and ends with a measurable impact.",name:"Yuliia Tarasenko",role:"UI/UX designer",
 aboutS:"About me",aboutT:"UI/UX Designer|with a strategic edge.",aboutP:"I bridge the gap between complex business goals and intuitive user needs through purposeful design and clear visual identity.",
 s1:"Client satisfaction rate across diverse digital products and branding systems. I focus on conversion and usability — not just aesthetics.",s2:"Years of experience in the design industry. Working with startups and established businesses to create visual languages that resonate and scale.",s3:"Projects launched — from landing pages to online stores and web services.",stK1:"Clients",stK2:"Experience",stK3:"Projects",more:"More about me",
@@ -1335,7 +1350,7 @@ const TICK=[1,2,3,4,5,6,7];
 const cta=()=>`<section class="sec cta"><div class="wrap"><div class="cin"><div><p class="lbl ap">${t('ctaS')}</p><h2 class="ap">${t('ctaT')}</h2><p class="mut ap">${t('ctaP')}</p></div><div class="ap">${btn(t('ctaB'),TG,'',1)}</div></div>
 <div class="tick ap" aria-hidden="true"><ul>${[...TICK,...TICK].map(n=>`<li>${img('tick-'+n)}</li>`).join('')}</ul></div></div></section>`;
 function svcItem(s,i,open,page){return `<div class="si${open?' open':''}"><div class="no">${I.ast}<h4>0${i+1}</h4></div>
-<div class="mid"><div class="mc"><h4 class="ttl"${page?'':' role="button" tabindex="0"'}>${esc(s[0])} <span class="pp">${t('from')} $${Math.min(...s[7].map(x=>+x[1]))}</span></h4><div class="hid"><div>${PVS[i]?lvH(PVS[i][0],'im'):tgH('im')}<p class="mut">${esc(s[1])}</p></div></div></div>
+<div class="mid"><div class="mc"><h4 class="ttl"${page?'':' role="button" tabindex="0"'}>${esc(s[0])} <span class="pp">${t('from')} $${Math.min(...s[7].map(x=>+x[1]))}</span></h4>${(t('svcSub')||[])[i]?`<p class="svsub">${esc(t('svcSub')[i])}</p>`:''}<div class="hid"><div>${PVS[i]?lvH(PVS[i][0],'im'):tgH('im')}<p class="mut">${esc(s[1])}</p></div></div></div>
 <div class="inc hid"><div><p class="lead">${esc(s[4])}</p><div class="grp"><p class="sm mut">${t('includes')}</p><div class="chips">${s[2].map(c=>`<span>${esc(c)}</span>`).join('')}</div></div>
 <div class="g2c"><div class="grp"><p class="sm mut">${t('toolsL')}</p><div class="tch">${s[5].map(c=>`<span>${esc(c)}</span>`).join('')}</div></div><div class="grp"><p class="sm mut">${t('resultL')}</p><ul class="dl">${s[6].map(c=>`<li>${esc(c)}</li>`).join('')}</ul></div></div>${s[8]?`<p class="note"><span>i</span>${esc(s[8])}</p>`:''}<button type="button" class="more3" data-svc="${i}">${t('open')} ${I.arr2}</button></div></div></div>
 ${page?'':`<button class="tg" type="button" aria-expanded="${open}" aria-label="${esc(s[0])}">${I.tg}</button>`}</div>`}
@@ -1505,7 +1520,7 @@ function render(scroll){
     nav(h);foot();
     $('#app').innerHTML=`<div class="page">${html}</div>`;
     document.title=(ttl?ttl+' — ':'')+(L==='uk'?'Юлія Тарасенко · UI/UX дизайнерка':'Yuliia Tarasenko · UI/UX Designer');
-    curPage=page;reveal();slides();slider();spyOn();initPV();
+    curPage=page;reveal();slides();slider();spyOn();initPV();stackM();
     if(scroll==='keep')return;
     if(page!=='home'||h==='home'){window.scrollTo(0,0);if(page!=='home')return}
   }
@@ -1647,6 +1662,34 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-adt]');if(
  document.addEventListener('click',e=>{if(e.target.closest('[data-lang],.lang button'))setTimeout(setL,50)});
 }}
 
+
+/* mobile stacked cards */
+function MQ(){return window.__mqs||(window.__mqs=matchMedia('(max-width:809.98px)'))}
+function stackM(){
+  const ab=document.querySelector('.ab2'),ms=document.querySelector('.hero .mosaic');if(!ab||!ms)return;
+  const sl=document.getElementById('sld'),q=ms.querySelector('.mq')||ab.querySelector('.mq');
+  if(MQ().matches){
+    if(!ab.classList.contains('stk')){
+      if(sl&&!sl._h){sl._h=sl.parentNode;sl._n=sl.nextSibling}
+      if(q&&!q._h){q._h=q.parentNode;q._n=q.nextSibling}
+      [q,sl].forEach(c=>c&&ab.prepend(c));ab.classList.add('stk');ms.classList.add('emp');
+    }
+  }else if(ab.classList.contains('stk')){
+    [sl,q].forEach(c=>{if(c&&c._h){c._h.insertBefore(c,c._n&&c._n.parentNode===c._h?c._n:null)}});
+    ab.classList.remove('stk');ms.classList.remove('emp');[...ab.children].forEach(c=>{c.style.scale='';c.style.filter='';c.style.removeProperty('--i')});
+  }
+  stackFx();
+}
+function stackFx(){
+  const ab=document.querySelector('.ab2.stk');if(!ab)return;
+  const nav=document.querySelector('.nav');ab.style.setProperty('--stt',((nav?nav.offsetHeight:64)+12)+'px');
+  const cs=[...ab.children];cs.forEach((c,i)=>c.style.setProperty('--i',i));
+  for(let i=0;i<cs.length;i++){const c=cs[i],n=cs[i+1];let ov=0;
+    if(n){const r=c.getBoundingClientRect(),rn=n.getBoundingClientRect();ov=Math.max(0,Math.min(1,(r.bottom-rn.top)/r.height))}
+    c.style.scale=ov?String(1-.07*ov):'';c.style.filter=ov?`brightness(${1-.18*ov})`:'';}
+}
+{let rq=0;addEventListener('scroll',()=>{if(rq)return;rq=requestAnimationFrame(()=>{rq=0;stackFx()})},{passive:true});
+ addEventListener('resize',()=>stackFx());(MQ().addEventListener?MQ().addEventListener('change',stackM):MQ().addListener(stackM));}
 }
 
 </script>
