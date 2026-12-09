@@ -1072,6 +1072,9 @@ html.plk,html.plk body{overflow:hidden}
 .dl .opt i{margin-left:-6px}
 .note.opn span{border-color:rgba(139,92,246,.25);font-size:9px}
 
+.gw{transition:color .55s var(--ease2,ease)}
+.gw.on{color:var(--ink2,#000)}
+
 </style>
 </head>
 <body>
@@ -1528,7 +1531,7 @@ function render(scroll){
     nav(h);foot();
     $('#app').innerHTML=`<div class="page">${html}</div>`;
     document.title=(ttl?ttl+' — ':'')+(L==='uk'?'Юлія Тарасенко · UI/UX дизайнерка':'Yuliia Tarasenko · UI/UX Designer');
-    curPage=page;reveal();slides();slider();spyOn();initPV();stackM();
+    curPage=page;reveal();slides();slider();spyOn();initPV();stackM();txtFx();
     if(scroll==='keep')return;
     if(page!=='home'||h==='home'){window.scrollTo(0,0);if(page!=='home')return}
   }
@@ -1698,6 +1701,30 @@ function stackFx(){
 }
 {let rq=0;addEventListener('scroll',()=>{if(rq)return;rq=requestAnimationFrame(()=>{rq=0;stackFx()})},{passive:true});
  addEventListener('resize',()=>stackFx());(MQ().addEventListener?MQ().addEventListener('change',stackM):MQ().addListener(stackM));}
+
+/* grey-to-ink text on scroll */
+var TXF;
+function txtFx(){
+  TXF=[];
+  document.querySelectorAll('.sh h2,.svph h3,.qt,.wt').forEach(b=>{
+    const gs=[...b.querySelectorAll(':scope .mt,:scope>span')].filter(s=>!s.closest('.wc'));if(!gs.length)return;
+    const ink=getComputedStyle(b).color;const ws=[];
+    gs.forEach(s=>{if(!s.dataset.sp){s.dataset.sp=1;s.innerHTML=s.textContent.split(/(\s+)/).map(w=>/^\s+$/.test(w)||!w?w:`<span class="gw">${esc(w)}</span>`).join('')}
+      ws.push(...s.querySelectorAll('.gw'))});
+    b.style.setProperty('--ink2',ink);TXF.push({b,ws,n:-1});
+  });
+  txtTick();
+}
+function txtTick(){
+  const vh=innerHeight;
+  (TXF||[]).forEach(o=>{if(!o.b.isConnected)return;const r=o.b.getBoundingClientRect();
+    let p=0;if(r.bottom>0&&r.top<vh){const c=r.top+r.height/2;
+      const pin=(vh*.88-c)/(vh*.88-vh*.5),pout=(c-vh*.04)/(vh*.24-vh*.04);
+      p=Math.max(0,Math.min(1,pin,pout))}
+    const k=Math.round(p*o.ws.length);if(k===o.n)return;o.n=k;
+    o.ws.forEach((w,i)=>w.classList.toggle('on',i<k));});
+}
+{let rq=0;addEventListener('scroll',()=>{if(rq)return;rq=requestAnimationFrame(()=>{rq=0;txtTick()})},{passive:true});addEventListener('resize',()=>txtTick());}
 }
 
 </script>
