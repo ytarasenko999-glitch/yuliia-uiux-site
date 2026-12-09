@@ -1426,7 +1426,7 @@ const lvH=(k,cls='')=>{const p=PK(k);return `<div class="lv pv ${cls}" data-k="$
 <div class="lvv"><div class="lvf"></div><div class="lvl"><span></span></div></div><p class="lvh">${t(!CAN_EMBED?'lvHint3':(p.emb===false?'lvHint2':'lvHint'))}</p></div>`};
 function initLV(){document.querySelectorAll('.lv:not([data-run])').forEach(el=>{el.dataset.run=1;
   const k=el.dataset.k,p=PK(k),v=el.querySelector('.lvv'),f=el.querySelector('.lvf'),ld=el.querySelector('.lvl');
-  let mode=innerWidth<700?'m':'d',fr=null,started=false,auto=null;
+  let mode=(innerWidth<700&&!el.closest('#s-services'))?'m':'d',fr=null,started=false,auto=null;
   const live=CAN_EMBED&&p&&p.emb!==false;
   const fit=()=>{if(!fr)return;const W=v.clientWidth,H=v.clientHeight,m=mode==='m',vw=m?390:(W<700?1024:1280);fr.style.width=vw+'px';
     const s=Math.min(1,W/vw);fr.style.maxWidth=vw+'px';fr.style.minWidth=vw+'px';
