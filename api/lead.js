@@ -7,6 +7,22 @@ module.exports = async (req, res) => {
   res.setHeader('Access-Control-Allow-Methods', 'POST, OPTIONS');
   res.setHeader('Access-Control-Allow-Headers', 'Content-Type');
   if (req.method === 'OPTIONS') return res.status(204).end();
+  // One-time setup helper: GET /api/lead?setup=1 makes the bot send each person who
+  // pressed Start their own chat ID, in Telegram. Nothing is shown on the web.
+  if (req.method === 'GET' && req.query && req.query.setup === '1') {
+    const tk = String(process.env.TELEGRAM_BOT_TOKEN || '').trim();
+    if (!tk) return res.status(500).json({ ok: false, error: 'not_configured' });
+    try {
+      const u = await (await fetch(`https://api.telegram.org/bot${tk}/getUpdates`)).json();
+      if (!u.ok) return res.status(502).json({ ok: false, error: 'telegram', detail: String(u.description || '').slice(0, 120) });
+      const ids = [...new Set((u.result || []).map(x => (x.message || x.my_chat_member || {}).chat).filter(c => c && c.type === 'private').map(c => c.id))].slice(-3);
+      for (const id of ids) {
+        await fetch(`https://api.telegram.org/bot${tk}/sendMessage`, { method: 'POST', headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ chat_id: id, text: `✅ Бот на зв’язку!\n\nВаш Chat ID:\n${id}\n\nСкопіюйте це число у змінну TELEGRAM_CHAT_ID у Vercel.` }) });
+      }
+      return res.status(200).json({ ok: true, sent: ids.length });
+    } catch (_) { return res.status(502).json({ ok: false, error: 'telegram' }); }
+  }
   if (req.method !== 'POST') return res.status(405).json({ ok: false });
 
   let b = req.body;
