@@ -23,8 +23,8 @@ module.exports = async (req, res) => {
     return res.status(400).json({ ok: false, error: 'invalid' });
   }
 
-  const token = process.env.TELEGRAM_BOT_TOKEN;
-  const chat = process.env.TELEGRAM_CHAT_ID;
+  const token = String(process.env.TELEGRAM_BOT_TOKEN || '').trim();
+  const chat = String(process.env.TELEGRAM_CHAT_ID || '').trim();
   if (!token || !chat) return res.status(500).json({ ok: false, error: 'not_configured' });
 
   const time = new Date().toLocaleString('uk-UA', { timeZone: 'Europe/Kyiv', dateStyle: 'short', timeStyle: 'short' });
@@ -37,7 +37,7 @@ module.exports = async (req, res) => {
       body: JSON.stringify({ chat_id: chat, text, disable_web_page_preview: true }),
     });
     const j = await r.json().catch(() => ({}));
-    if (!r.ok || !j.ok) return res.status(502).json({ ok: false, error: 'telegram' });
+    if (!r.ok || !j.ok) return res.status(502).json({ ok: false, error: 'telegram', detail: String(j.description || r.status).slice(0, 120) });
     return res.status(200).json({ ok: true });
   } catch (_) {
     return res.status(502).json({ ok: false, error: 'telegram' });
